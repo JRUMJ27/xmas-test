@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c63">
+<meta name="description" content="2027년, 나와 찰떡인 여행지는 어디일까? 계획형·즉흥형·휴양형·맛집탐방형·탐험형 5가지 여행 DNA로 내 여행 스타일과 추천 여행지를 알아보는 30초 테스트.">
+<title>2027 나와 찰떡인 여행지 DNA 테스트 | 코지 테스트 랩</title>
+<style>
+
+  :root{
+    --bg:#e9f4f0;
+    --paper:#fffdf7;
+    --paper-2:#faf7ee;
+    --ink:#17313a;
+    --ink-2:#45616b;
+    --ink-3:#7f979d;
+    --accent:#0f5c63;
+    --accent-2:#c75e3c;
+    --gold:#c75e3c;
+    --line:#d6e6e0;
+    --accent-pale:#e3f4f1;
+    --accent-line:rgba(15,92,99,.3);
+    --warn-bg:#fdf0ea;
+    --warn-line:rgba(226,96,63,.28);
+    --warn-ink:#c75e3c;
+    --track:#d9eae5;
+    --halo:rgba(80,180,175,.25);
+    --receipt-bg:#ffffff;
+    --btn-shadow:0 10px 22px -12px rgba(15,92,99,.85), inset 0 1px 0 rgba(255,255,255,.18);
+    --opt-shadow:0 8px 18px -16px rgba(15,92,99,.75);
+    --ad-line:rgba(15,92,99,.28);
+    --ad-bg:repeating-linear-gradient(45deg, rgba(15,92,99,.04) 0 6px, rgba(15,92,99,0) 6px 13px);
+    --radius:12px;
+    --font-display:'Do Hyeon', 'Jua', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-label:'Barlow Condensed', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  }
+  body{
+    background-color:#e9f4f0;
+    background-image:
+      radial-gradient(120% 55% at 50% -10%, #f8fdfb 0%, rgba(248,253,251,0) 62%),
+      linear-gradient(115deg, rgba(15,92,99,.035) 0 2px, transparent 2px 12px);
+    background-size:auto, 12px 12px;
+  }
+  .sheet{border-top:6px solid var(--accent); box-shadow:0 22px 46px -26px rgba(15,70,75,.5), 0 2px 8px rgba(15,70,75,.06);}
+  .title{font-weight:400; font-size:27px; letter-spacing:-0.005em; line-height:1.32;}
+  .title .l1{font-family:var(--font-label); font-size:12px; letter-spacing:.1em; margin-bottom:6px;}
+  .q-text{font-weight:400; font-size:20px;}
+  .res-name{font-weight:400; font-size:24px;}
+  .duo .v{font-weight:400; font-size:16px;}
+  .quote{font-weight:400; font-size:15px;}
+  .kicker,.res-kicker,.block h3,.duo .k,.recs-title,.stepno{letter-spacing:.16em;}
+  .recs-title{font-weight:700;}
+
+  /* destination ticket + DNA bars */
+  .dest{
+    margin:13px auto 0; max-width:310px;
+    padding:11px 16px 12px;
+    border-radius:14px;
+    border:1px dashed var(--accent-line);
+    background:linear-gradient(180deg,#ffffff,#f1faf8);
+    position:relative;
+  }
+  .dest::before, .dest::after{
+    content:""; position:absolute; top:50%; width:12px; height:12px;
+    border-radius:50%; background:var(--paper); border:1px solid var(--line);
+    transform:translateY(-50%);
+  }
+  .dest::before{left:-7px;}
+  .dest::after{right:-7px;}
+  .dest-k{font-family:var(--font-label); font-size:10px; letter-spacing:.16em; color:var(--accent); text-transform:uppercase;}
+  .dest-v{font-family:var(--font-display); font-size:21px; color:var(--accent); margin-top:2px; line-height:1.3;}
+  .dest-en{font-family:var(--font-label); font-size:10px; letter-spacing:.18em; color:var(--ink-3); margin-top:1px;}
+  .dna{margin:12px auto 0; max-width:310px; display:grid; gap:6px;}
+  .dna-row{display:flex; align-items:center; gap:8px;}
+  .dna-k{width:36px; text-align:left; font-size:11px; color:var(--ink-2);}
+  .dna-track{flex:1; height:7px; border-radius:99px; background:var(--track); overflow:hidden;}
+  .dna-fill{display:block; height:100%; border-radius:99px; background:var(--accent);}
+  .dna-fill.alt{background:var(--accent-2);}
+  .dna-n{width:24px; text-align:right; font-family:var(--font-label); font-size:12px; color:var(--ink-3);}
+
+
+  :root{
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Jua', serif;
+    --font-label:'Bodoni Moda', 'Times New Roman', serif;
+    --radius:16px;
+    --on-accent:#ffffff;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(16px + env(safe-area-inset-top)) 13px calc(34px + env(safe-area-inset-bottom));
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.62; letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .page{max-width:476px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .inner{position:relative; padding:18px 20px 26px;}
+
+  /* ---------- site nav ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:-2px 0 16px; padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .sitenav a{font-size:12px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{
+    font-family:var(--font-label); font-size:9px; letter-spacing:.22em;
+    color:var(--ink-3);
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:rise .42s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;}}
+  @keyframes pop{0%{opacity:0; transform:scale(.9);} 60%{opacity:1; transform:scale(1.02);} 100%{opacity:1; transform:scale(1);}}
+
+  /* ---------- start ---------- */
+  .kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:8px;
+  }
+  .title{
+    font-family:var(--font-display); font-weight:800;
+    font-size:27px; line-height:1.34; letter-spacing:-0.02em;
+    margin:0 0 10px; color:var(--accent);
+  }
+  .title .l1{
+    display:block; font-size:17px; font-weight:600;
+    letter-spacing:.01em; color:var(--ink-2); margin-bottom:4px;
+  }
+  .lede{margin:0; font-size:14.5px; color:var(--ink-2); line-height:1.66;}
+  .lede b{color:var(--ink); font-weight:700;}
+  .hero{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    margin:8px 0 2px; min-height:176px;
+  }
+  .hero > svg.hero-svg{width:176px; height:176px; position:relative; display:block;}
+  .facts{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin:4px 0 18px; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em;
+  }
+  .facts i{display:inline-block; width:3px; height:3px; border-radius:50%; background:var(--accent); opacity:.5; font-style:normal;}
+  .btn{
+    display:block; width:100%; border:0; cursor:pointer;
+    font-family:inherit; font-size:16px; font-weight:700; letter-spacing:.01em;
+    padding:16px 18px; border-radius:11px;
+    background:var(--accent); color:var(--on-accent);
+    box-shadow:var(--btn-shadow);
+    transition:transform .16s ease, box-shadow .16s ease, opacity .16s;
+  }
+  .btn:active{transform:translateY(1px) scale(.994);}
+  .btn.ghost{
+    background:transparent; color:var(--accent);
+    border:1px solid var(--accent-line);
+    box-shadow:none; font-weight:600; font-size:14.5px; padding:13px 16px;
+  }
+  .again[hidden]{display:none;}
+  .again{
+    margin-top:11px; display:block; width:100%;
+    background:none; border:0; padding:8px; cursor:pointer;
+    font-family:inherit; font-size:12.5px; color:var(--ink-3);
+    text-decoration:underline; text-underline-offset:3px;
+    text-decoration-color:var(--accent-line);
+  }
+  .again b{color:var(--accent); font-weight:600;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; min-height:24px;}
+  .back{
+    display:inline-flex; align-items:center; gap:3px;
+    background:none; border:0; padding:4px 2px; cursor:pointer;
+    font-family:inherit; font-size:13px; color:var(--ink-2);
+  }
+  .back[disabled]{opacity:0; pointer-events:none;}
+  .stepno{font-family:var(--font-label); font-size:12.5px; letter-spacing:.16em; color:var(--ink-3);}
+  .track{position:relative; height:5px; border-radius:99px; background:var(--track); overflow:hidden;}
+  .fill{
+    position:relative; height:100%; width:0; border-radius:99px;
+    background:var(--accent); transition:width .52s cubic-bezier(.22,.9,.32,1);
+  }
+  .q-wrap{padding-top:18px;}
+  .q-label{
+    font-family:var(--font-label); font-size:10px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:7px;
+  }
+  .q-text{
+    font-family:var(--font-display); font-weight:700;
+    font-size:19.5px; line-height:1.5; letter-spacing:-0.01em;
+    margin:0 0 15px; color:var(--ink);
+  }
+  .stage{min-height:120px;}
+  .stage.anim{animation:rise .34s cubic-bezier(.2,.8,.3,1) both;}
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%;
+    text-align:left; cursor:pointer;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:12px 13px;
+    font-family:inherit; font-size:14.5px; line-height:1.5; color:var(--ink);
+    transition:border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .opt .badge{
+    flex:0 0 auto; width:21px; height:21px; margin-top:1px;
+    display:grid; place-items:center; border-radius:50%;
+    border:1px solid var(--accent-line);
+    color:var(--accent); background:var(--paper);
+    font-family:var(--font-label); font-size:10.5px; line-height:1;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .opt:active{transform:scale(.988);}
+  .opt.sel{border-color:var(--accent); background:var(--accent-pale); box-shadow:var(--opt-shadow);}
+  .opt.sel .badge{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
+
+  /* ---------- ad slot ---------- */
+  .adslot{
+    position:relative; margin:16px 0 4px; padding:15px 12px 14px;
+    border:1.5px dashed var(--ad-line); border-radius:10px;
+    background:var(--ad-bg);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none;}
+  .adslot .ad-tag{
+    position:absolute; top:-8px; left:11px;
+    padding:0 5px; border-radius:3px;
+    background:var(--paper); border:1px solid var(--ad-line);
+    font-family:var(--font-label); font-size:9px; letter-spacing:.2em;
+    color:var(--accent); line-height:1.5;
+  }
+  .adslot .ad-txt{font-size:11px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center;}
+  .res-ill{
+    position:relative; display:flex; justify-content:center; align-items:center;
+    margin:2px 0 0;
+    animation:pop .55s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .res-ill::before{
+    content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:184px; height:184px; border-radius:50%;
+    background:radial-gradient(circle, var(--halo), transparent 70%);
+  }
+  .res-svg{width:164px; height:164px; position:relative; display:block;}
+  .res-kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); margin-top:4px;
+  }
+  .res-name{
+    font-family:var(--font-display); font-weight:800;
+    font-size:24px; line-height:1.34; letter-spacing:-0.015em;
+    margin:5px 0 3px; color:var(--accent);
+  }
+  .res-label{font-size:13px; color:var(--ink-2);}
+  .match{
+    display:inline-flex; align-items:baseline; gap:5px;
+    margin-top:11px; padding:5px 12px 6px;
+    border-radius:99px;
+    border:1px solid var(--accent-line);
+    background:var(--accent-pale);
+    font-size:11px; color:var(--ink-2); letter-spacing:.02em;
+  }
+  .match b{font-family:var(--font-label); font-size:15px; color:var(--accent); font-weight:700;}
+
+  .blocks{margin-top:18px;}
+  .block{padding:14px 0 2px; border-top:1px dashed var(--line);}
+  .block:first-child{border-top:0; padding-top:4px;}
+  .block h3{
+    margin:0 0 5px;
+    font-family:var(--font-label); font-size:9.5px; font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+  }
+  .block p{margin:0; font-size:14px; line-height:1.7; color:var(--ink-2);}
+
+  .duo{display:grid; gap:9px; margin-top:16px;}
+  .duo .card{border:1px solid var(--line); border-radius:12px; padding:12px 13px; background:var(--paper-2);}
+  .duo .card.warn{background:var(--warn-bg); border-color:var(--warn-line);}
+  .duo .k{
+    font-family:var(--font-label); font-size:9px; font-weight:700; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--accent-2);
+  }
+  .duo .card.warn .k{color:var(--warn-ink);}
+  .duo .v{
+    font-family:var(--font-display); font-size:15px; font-weight:700;
+    margin:3px 0 2px; color:var(--ink); line-height:1.42;
+  }
+  .duo .why{margin:0; font-size:12px; line-height:1.6; color:var(--ink-2);}
+
+  .quote{
+    position:relative; margin:20px 0 4px; padding:0 14px;
+    text-align:center;
+    font-family:var(--font-display); font-size:14.5px; color:var(--accent);
+    line-height:1.6;
+  }
+  .quote::before, .quote::after{
+    content:""; display:block; width:26px; height:1px; margin:0 auto 8px;
+    background:var(--accent-line);
+  }
+  .quote::after{margin:8px auto 0;}
+
+  .receipt{
+    margin-top:18px;
+    background:var(--receipt-bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px 11px;
+    user-select:text; -webkit-user-select:text;
+  }
+  .receipt pre{
+    margin:0;
+    font-family:var(--font-body);
+    font-size:12px; line-height:1.78; color:var(--ink-2);
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .copy-row{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .copy-btn{
+    flex:1; cursor:pointer; font-family:inherit;
+    font-size:12.5px; font-weight:600; color:var(--accent);
+    background:var(--accent-pale); border:1px solid var(--accent-line);
+    border-radius:9px; padding:9px 10px;
+    transition:background .16s ease;
+  }
+  .copy-btn:active{opacity:.8;}
+  .hint{font-size:10.5px; color:var(--ink-3); white-space:nowrap;}
+  .res-actions{margin-top:14px;}
+  .share-tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0;}
+
+  .recs{margin-top:22px;}
+  .recs-title{
+    font-family:var(--font-label); font-size:9.5px; font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold);
+    text-align:center; margin-bottom:9px;
+  }
+  .recs-grid{display:grid; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:12px;
+    background:var(--paper-2); padding:11px 12px;
+    text-decoration:none; color:var(--ink);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .rec:active{transform:scale(.99);}
+  .rec-ico{
+    flex:0 0 auto; width:36px; height:36px; border-radius:9px;
+    display:grid; place-items:center; background:var(--accent-pale);
+  }
+  .rec-ico svg{width:23px; height:23px; display:block;}
+  .rec-body{display:flex; flex-direction:column; min-width:0;}
+  .rec-body b{font-size:12.5px; font-weight:700; line-height:1.38; color:var(--ink);}
+  .rec-body span{font-size:10.5px; color:var(--ink-3); margin-top:2px; line-height:1.45;}
+  .rec-arrow{margin-left:auto; color:var(--accent); font-size:14px; flex:0 0 auto;}
+
+  .foot{
+    margin-top:18px; padding-top:12px;
+    border-top:1px solid var(--line);
+    font-size:10.5px; line-height:1.75; color:var(--ink-3);
+    text-align:center; letter-spacing:.01em;
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:var(--accent-line);}
+  .foot a:hover{color:var(--accent);}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    background:rgba(28,26,34,.94); color:#fff;
+    font-size:12.5px; padding:9px 16px; border-radius:99px;
+    opacity:0; pointer-events:none;
+    transition:opacity .24s ease, transform .24s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (min-width: 420px){
+    .duo{grid-template-columns:1fr 1fr;}
+    .recs-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (min-width: 700px){
+    html[data-wide] body{padding-top:34px; padding-bottom:44px;}
+    html[data-wide] .page{max-width:520px;}
+    html[data-wide] .inner{padding:24px 28px 30px;}
+    html[data-wide] .title{font-size:31px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important;}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============ inline SVG sprites ============ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <defs>
+<symbol id="tr-kyoto" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#fdeee4"/>
+      <circle cx="112" cy="50" r="11" fill="#ffd9b3"/>
+      <path d="M34 58 q46 -14 92 0 l-4 8 q-42 -11 -84 0z" fill="#d9532f"/>
+      <rect x="44" y="70" width="72" height="7" rx="2" fill="#d9532f"/>
+      <rect x="50" y="58" width="8" height="68" fill="#d9532f"/>
+      <rect x="102" y="58" width="8" height="68" fill="#d9532f"/>
+      <rect x="76" y="77" width="8" height="16" fill="#d9532f"/>
+      <path d="M26 126 h108" stroke="#c9a27a" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tr-bangkok" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#fff2d6"/>
+      <path d="M80 24 l7 26 h-14z" fill="#e0a83a"/>
+      <path d="M62 50 h36 l-5 14 h-26z" fill="#f0c05a" stroke="#b8862f" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M54 64 h52 l-6 16 h-40z" fill="#e8b14a" stroke="#b8862f" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="50" y="80" width="60" height="36" fill="#fff8e8" stroke="#b8862f" stroke-width="2.2"/>
+      <path d="M80 80 v36 M50 98 h60" stroke="#b8862f" stroke-width="2"/>
+      <path d="M62 116 v8 h36 v-8" fill="#d9532f"/>
+      <path d="M30 128 h100" stroke="#c9a27a" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tr-bali" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#e2f6ec"/>
+      <circle cx="108" cy="58" r="13" fill="#ffd166"/>
+      <path d="M26 118 q13 -8 27 0 t27 0 t27 0 t27 0" fill="none" stroke="#5cb8ab" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 126 q10 -6 20 0 t20 0 t20 0" fill="none" stroke="#9ad9cf" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M84 118 C80 98 82 82 88 64" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+      <g fill="none" stroke="#3f9a6a" stroke-width="4.4" stroke-linecap="round">
+        <path d="M88 64 q-18 -8 -34 0"/>
+        <path d="M88 64 q-6 -16 -24 -20"/>
+        <path d="M88 64 q18 -10 34 -2"/>
+        <path d="M88 64 q10 -16 26 -18"/>
+      </g>
+      <circle cx="88" cy="64" r="4" fill="#6a4a22"/>
+    </symbol>
+    <symbol id="tr-osaka" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#ffeae0"/>
+      <path d="M42 84 Q80 146 118 84 Z" fill="#d9532f" stroke="#a33a1f" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="52" y="78" width="56" height="7" rx="3.5" fill="#f7c98b" stroke="#a33a1f" stroke-width="1.6"/>
+      <path d="M62 92 q9 12 16 0 M86 92 q9 12 16 0" fill="none" stroke="#f7c98b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M64 66 q-5 -8 0 -16 M86 66 q-5 -8 0 -16" fill="none" stroke="#c98a6a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M98 42 L130 72 M106 38 L138 66" fill="none" stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M40 128 h80" stroke="#c9a27a" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tr-jeju" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#e6f2ff"/>
+      <circle cx="112" cy="52" r="11" fill="#ffd166"/>
+      <path d="M22 116 L68 58 Q80 46 92 58 L138 116z" fill="#6fb592" stroke="#2f6b50" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M68 58 Q80 46 92 58 L99 67 Q80 58 61 67z" fill="#ffffff"/>
+      <path d="M38 126 q10 -6 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#5aa6d6" stroke-width="3.6" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">Travel DNA 2027</div>
+        <h1 class="title"><span class="l1">2027년, 나와 찰떡인</span>여행지 DNA<br>테스트</h1>
+        <p class="lede">30초면 알 수 있는<br>내 <b>여행 스타일</b>과 2027 추천 여행지</p>
+
+        <div class="hero">
+<svg class="hero-svg" viewBox="0 0 180 180" role="img" aria-label="지구본과 비행기 일러스트">
+            <circle cx="90" cy="98" r="60" fill="#d9f0ec" stroke="#0f5c63" stroke-width="2.4"/>
+            <ellipse cx="90" cy="98" rx="25" ry="60" fill="none" stroke="#0f5c63" stroke-width="1.5" opacity=".45"/>
+            <path d="M30 98 h120 M90 38 v120" stroke="#0f5c63" stroke-width="1.4" opacity=".3"/>
+            <path d="M42 68 q48 -16 96 0 M42 128 q48 16 96 0" fill="none" stroke="#0f5c63" stroke-width="1.4" opacity=".3"/>
+            <path d="M16 62 C28 20 116 6 154 30" fill="none" stroke="#e2603f" stroke-width="2.6" stroke-dasharray="3 7" stroke-linecap="round"/>
+            <g transform="translate(146 30) rotate(52)">
+              <path d="M0 -13 L15 12 L0 6 L-15 12 Z" fill="#e2603f" stroke="#a33a1f" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+            <circle cx="52" cy="122" r="7" fill="#e2603f"/>
+            <circle cx="52" cy="122" r="2.4" fill="#ffffff"/>
+            <text x="90" y="107" text-anchor="middle" font-size="22" font-weight="800" fill="#0f5c63">2027</text>
+          </svg>
+        </div>
+
+        <div class="facts">
+          <span>총 7문항</span><i></i><span>약 30초</span><i></i><span>결과 5가지</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">테스트 시작하기</button>
+        <button class="again" id="lastBtn" type="button" hidden></button>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">
+            <span aria-hidden="true">&lsaquo;</span> 이전
+          </button>
+          <span class="stepno" id="stepNo">Q 01 / 07</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <div class="q-wrap">
+          <div class="adslot" id="quizAd" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+            <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="q-label" id="qLabel">QUESTION 01</div>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="opts" id="opts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="res-ill">
+            <svg class="res-svg" viewBox="0 0 160 160" id="resIll" role="img" aria-label="결과 일러스트">
+              <use href="#tr-kyoto" id="resUse" width="160" height="160"/>
+            </svg>
+          </div>
+          <div class="res-kicker">Your Travel DNA 2027</div>
+          <h2 class="res-name" id="resName"></h2>
+          <div class="res-label" id="resLabel"></div>
+          <div id="resExtra"></div>
+          <div class="match">여행 궁합 <b id="resMatch">92</b>%</div>
+        </div>
+
+        <div class="blocks" id="blocks"></div>
+
+        <div class="duo">
+          <div class="card">
+            <div class="k">함께 가면 찰떡</div>
+            <div class="v" id="resPair"></div>
+            <p class="why" id="resPairWhy"></p>
+          </div>
+          <div class="card warn">
+            <div class="k">함께 가면 피곤</div>
+            <div class="v" id="resAvoid"></div>
+            <p class="why" id="resAvoidWhy"></p>
+          </div>
+        </div>
+
+        <p class="quote" id="resQuote"></p>
+
+        <div class="receipt">
+          <pre id="resSummary"></pre>
+          <div class="copy-row">
+            <button class="copy-btn" id="copyBtn" type="button">결과 복사하기</button>
+            <span class="hint">카톡&middot;스레드에 붙여넣기</span>
+          </div>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn ghost" id="retryBtn" type="button">다시 하기</button>
+          <p class="share-tip">결과를 복사해 카톡&middot;스레드&middot;인스타에 공유해 보세요.</p>
+        </div>
+
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="love-vibe.html">
+              <span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="13" height="8.5" rx="4" fill="#fff" stroke="#e0456a" stroke-width="1.4"/><rect x="8.5" y="11" width="13" height="8.5" rx="4" fill="#e0456a"/><path d="M12.5 15.6c-.5-1-2-1-2 .3 0 1 2 2.9 2 2.9s2-1.9 2-2.9c0-1.3-1.5-1.3-2-.3z" fill="#fff"/></svg></span>
+              <span class="rec-body">
+                <b>내 연애·연락 텐션 테스트</b>
+                <span>답장 속도부터 표현 방식까지, 내 연애 텐션은 몇 도? · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="newyear-fortune.html">
+              <span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="16" rx="2.5" fill="#f6d27a" stroke="#b68a42" stroke-width="1.4"/><path d="M12 5V2.5M9 2.5h6" stroke="#b68a42" stroke-width="1.4" stroke-linecap="round"/><path d="M12 9.5l1 2.4 2.6.2-2 1.7.6 2.5-2.2-1.4-2.2 1.4.6-2.5-2-1.7 2.6-.2z" fill="#b68a42"/></svg></span>
+              <span class="rec-body">
+                <b>2027 내 새해 럭키 키워드 & 부적 테스트</b>
+                <span>2027년 내게 필요한 부적과 럭키 키워드 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미로 보는 테스트 &middot; 응답은 서버에 저장되지 않아요<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<script>
+
+(function () {
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var TYPES = {"planner": {"name": "계획형 · 스케줄 아키텍트", "label": "분 단위 동선을 짜는 · 여행 기획자", "icon": "#tr-kyoto", "extra": "<div class=\"dest\"><div class=\"dest-k\">2027 추천 여행지</div><div class=\"dest-v\">일본 · 교토</div><div class=\"dest-en\">KYOTO, JAPAN</div></div><div class=\"dna\" aria-label=\"여행 DNA 수치\"><div class=\"dna-row\"><span class=\"dna-k\">계획</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:96%\"></span></span><span class=\"dna-n\">96</span></div><div class=\"dna-row\"><span class=\"dna-k\">즉흥</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:18%\"></span></span><span class=\"dna-n\">18</span></div><div class=\"dna-row\"><span class=\"dna-k\">휴양</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:35%\"></span></span><span class=\"dna-n\">35</span></div><div class=\"dna-row\"><span class=\"dna-k\">미식</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:60%\"></span></span><span class=\"dna-n\">60</span></div><div class=\"dna-row\"><span class=\"dna-k\">탐험</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:45%\"></span></span><span class=\"dna-n\">45</span></div></div>", "blocks": [["여행 성향", "여행은 기획 단계부터가 시작이에요. 항공권·숙소·동선을 표로 정리하고, 첫날 아침 7시 조식 알람도 미리 맞춰 둬요. 계획대로 흘러갈 때 제일 짜릿하죠."], ["찰떡인 이유", "천천히 걸으라고 설계된 도시예요. 시간표대로 절과 정원을 도는 재미가 있고, 버스·기차 동선도 짜임새 있게 계획할수록 여행이 매끄러워요."], ["이건 꼭 해 보세요", "아침 일찍 후시미 이나리 → 오전 청수사 → 오후 아라시야마, 하루에 딱 세 곳."], ["현지 주의 포인트", "인기 절과 정원은 오전 일찍 가야 사람이 적어요. 예약제 식당은 미리 확인하세요."]], "pair": {"name": "맛집탐방형", "why": "내 동선에 최고의 한 끼를 끼워 넣어 주는 짝."}, "avoid": {"t": "즉흥형", "why": "숙소 앞에서 '이제 뭐 하지?'를 한 시간 토론하게 해요."}, "quote": "좋은 여행은, 출발 전에 절반쯤 완성돼요.", "summary": "✈️ 2027 나와 찰떡인 여행지 DNA 테스트\n나의 여행 DNA: 계획형 · 스케줄 아키텍트 — 분 단위 동선을 짜는 · 여행 기획자\n2027 추천 여행지: 일본 · 교토 (KYOTO, JAPAN)\n일치도: %PCT%\nDNA: 계획 96 / 즉흥 18 / 휴양 35 / 미식 60 / 탐험 45\n\n· 여행 성향: 여행은 기획 단계부터가 시작이에요. 항공권·숙소·동선을 표로 정리하고, 첫날 아침 7시 조식 알람도 미리 맞춰 둬요. 계획대로 흘러갈 때 제일 짜릿하죠.\n· 찰떡인 이유: 천천히 걸으라고 설계된 도시예요. 시간표대로 절과 정원을 도는 재미가 있고, 버스·기차 동선도 짜임새 있게 계획할수록 여행이 매끄러워요.\n· 이건 꼭 해 보세요: 아침 일찍 후시미 이나리 → 오전 청수사 → 오후 아라시야마, 하루에 딱 세 곳.\n· 현지 주의 포인트: 인기 절과 정원은 오전 일찍 가야 사람이 적어요. 예약제 식당은 미리 확인하세요.\n\n· 함께 가면 찰떡인 유형: 맛집탐방형 (내 동선에 최고의 한 끼를 끼워 넣어 주는 짝.)\n· 함께 가면 피곤한 유형: 즉흥형 — 숙소 앞에서 '이제 뭐 하지?'를 한 시간 토론하게 해요.\n\n\"좋은 여행은, 출발 전에 절반쯤 완성돼요.\"\n\n30초로 보는 2027 여행지 DNA 테스트 · 코지 테스트 랩"}, "spon": {"name": "즉흥형 · 발길 닿는 대로", "label": "숙소만 잡으면 끝 · 길 위의 모험가", "icon": "#tr-bangkok", "extra": "<div class=\"dest\"><div class=\"dest-k\">2027 추천 여행지</div><div class=\"dest-v\">태국 · 방콕</div><div class=\"dest-en\">BANGKOK, THAILAND</div></div><div class=\"dna\" aria-label=\"여행 DNA 수치\"><div class=\"dna-row\"><span class=\"dna-k\">계획</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:25%\"></span></span><span class=\"dna-n\">25</span></div><div class=\"dna-row\"><span class=\"dna-k\">즉흥</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:95%\"></span></span><span class=\"dna-n\">95</span></div><div class=\"dna-row\"><span class=\"dna-k\">휴양</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:45%\"></span></span><span class=\"dna-n\">45</span></div><div class=\"dna-row\"><span class=\"dna-k\">미식</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:70%\"></span></span><span class=\"dna-n\">70</span></div><div class=\"dna-row\"><span class=\"dna-k\">탐험</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:65%\"></span></span><span class=\"dna-n\">65</span></div></div>", "blocks": [["여행 성향", "숙소만 잡으면 끝! 현지에 도착해서 마음끄는 골목으로 들어가고, 길에서 만난 사람을 따라 야시장으로 흘러가요. 그게 제일 재밌어요."], ["찰떡인 이유", "낮에는 사원, 밤에는 야시장과 루프탑 바. 계획 없이 걸어도 매 순간 새로운 간판이 튀어나오는 도시예요."], ["이건 꼭 해 보세요", "카오산로드 근처 골목 산책 → 뚝뚝 야시장 → 배 타고 차오프라야강 야경."], ["현지 주의 포인트", "택시 요금은 타기 전에 흥정! 냉방이 센 실내에 오래 있으면 감기 조심하세요."]], "pair": {"name": "휴양형", "why": "내 즉흥 코스 사이사이에 쉴 곳을 마련해 주는 짝."}, "avoid": {"t": "계획형", "why": "여행 첫날부터 시간표를 들이미는 유혹."}, "quote": "계획에 없던 길이, 제일 기억에 남아요.", "summary": "✈️ 2027 나와 찰떡인 여행지 DNA 테스트\n나의 여행 DNA: 즉흥형 · 발길 닿는 대로 — 숙소만 잡으면 끝 · 길 위의 모험가\n2027 추천 여행지: 태국 · 방콕 (BANGKOK, THAILAND)\n일치도: %PCT%\nDNA: 계획 25 / 즉흥 95 / 휴양 45 / 미식 70 / 탐험 65\n\n· 여행 성향: 숙소만 잡으면 끝! 현지에 도착해서 마음끄는 골목으로 들어가고, 길에서 만난 사람을 따라 야시장으로 흘러가요. 그게 제일 재밌어요.\n· 찰떡인 이유: 낮에는 사원, 밤에는 야시장과 루프탑 바. 계획 없이 걸어도 매 순간 새로운 간판이 튀어나오는 도시예요.\n· 이건 꼭 해 보세요: 카오산로드 근처 골목 산책 → 뚝뚝 야시장 → 배 타고 차오프라야강 야경.\n· 현지 주의 포인트: 택시 요금은 타기 전에 흥정! 냉방이 센 실내에 오래 있으면 감기 조심하세요.\n\n· 함께 가면 찰떡인 유형: 휴양형 (내 즉흥 코스 사이사이에 쉴 곳을 마련해 주는 짝.)\n· 함께 가면 피곤한 유형: 계획형 — 여행 첫날부터 시간표를 들이미는 유혹.\n\n\"계획에 없던 길이, 제일 기억에 남아요.\"\n\n30초로 보는 2027 여행지 DNA 테스트 · 코지 테스트 랩"}, "relax": {"name": "휴양형 · 호캉스 수호자", "label": "쉬는 게 목적인 여행자", "icon": "#tr-bali", "extra": "<div class=\"dest\"><div class=\"dest-k\">2027 추천 여행지</div><div class=\"dest-v\">인도네시아 · 발리</div><div class=\"dest-en\">BALI, INDONESIA</div></div><div class=\"dna\" aria-label=\"여행 DNA 수치\"><div class=\"dna-row\"><span class=\"dna-k\">계획</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:45%\"></span></span><span class=\"dna-n\">45</span></div><div class=\"dna-row\"><span class=\"dna-k\">즉흥</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:40%\"></span></span><span class=\"dna-n\">40</span></div><div class=\"dna-row\"><span class=\"dna-k\">휴양</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:97%\"></span></span><span class=\"dna-n\">97</span></div><div class=\"dna-row\"><span class=\"dna-k\">미식</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:60%\"></span></span><span class=\"dna-n\">60</span></div><div class=\"dna-row\"><span class=\"dna-k\">탐험</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:20%\"></span></span><span class=\"dna-n\">20</span></div></div>", "blocks": [["여행 성향", "여행의 목적은 '쉬는 것'. 수영장에 누워 음료 한 잔, 룸서비스 한 번, 일몰 명소에 잠깐 나갔다 오는 게 딱 좋아요."], ["찰떡인 이유", "리조트 밖으로 나오지 않아도 충분히 좋은 곳. 울루와투 일몰처럼 하나만 나가도 여행이 완성돼요."], ["이건 꼭 해 보세요", "리조트 풀 + 마사지 + 사누르나 짐바란 해변의 일몰 한 번."], ["현지 주의 포인트", "시즌에 따라 비가 갑자기 내려요. 우산과 방수팩 한 줄은 챙기세요."]], "pair": {"name": "계획형", "why": "공항 이동과 예약을 내 몫까지 깔끔하게 해 주는 짝."}, "avoid": {"t": "탐험형", "why": "새벽 네 시 트레킹으로 나를 끌고 갈 수 있어요."}, "quote": "쉬는 것도 여행입니다, 아주 제대로.", "summary": "✈️ 2027 나와 찰떡인 여행지 DNA 테스트\n나의 여행 DNA: 휴양형 · 호캉스 수호자 — 쉬는 게 목적인 여행자\n2027 추천 여행지: 인도네시아 · 발리 (BALI, INDONESIA)\n일치도: %PCT%\nDNA: 계획 45 / 즉흥 40 / 휴양 97 / 미식 60 / 탐험 20\n\n· 여행 성향: 여행의 목적은 '쉬는 것'. 수영장에 누워 음료 한 잔, 룸서비스 한 번, 일몰 명소에 잠깐 나갔다 오는 게 딱 좋아요.\n· 찰떡인 이유: 리조트 밖으로 나오지 않아도 충분히 좋은 곳. 울루와투 일몰처럼 하나만 나가도 여행이 완성돼요.\n· 이건 꼭 해 보세요: 리조트 풀 + 마사지 + 사누르나 짐바란 해변의 일몰 한 번.\n· 현지 주의 포인트: 시즌에 따라 비가 갑자기 내려요. 우산과 방수팩 한 줄은 챙기세요.\n\n· 함께 가면 찰떡인 유형: 계획형 (공항 이동과 예약을 내 몫까지 깔끔하게 해 주는 짝.)\n· 함께 가면 피곤한 유형: 탐험형 — 새벽 네 시 트레킹으로 나를 끌고 갈 수 있어요.\n\n\"쉬는 것도 여행입니다, 아주 제대로.\"\n\n30초로 보는 2027 여행지 DNA 테스트 · 코지 테스트 랩"}, "foodie": {"name": "맛집탐방형 · 미식 원정대", "label": "여행 동선은 맛으로 잇는다", "icon": "#tr-osaka", "extra": "<div class=\"dest\"><div class=\"dest-k\">2027 추천 여행지</div><div class=\"dest-v\">일본 · 오사카</div><div class=\"dest-en\">OSAKA, JAPAN</div></div><div class=\"dna\" aria-label=\"여행 DNA 수치\"><div class=\"dna-row\"><span class=\"dna-k\">계획</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:60%\"></span></span><span class=\"dna-n\">60</span></div><div class=\"dna-row\"><span class=\"dna-k\">즉흥</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:55%\"></span></span><span class=\"dna-n\">55</span></div><div class=\"dna-row\"><span class=\"dna-k\">휴양</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:30%\"></span></span><span class=\"dna-n\">30</span></div><div class=\"dna-row\"><span class=\"dna-k\">미식</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:98%\"></span></span><span class=\"dna-n\">98</span></div><div class=\"dna-row\"><span class=\"dna-k\">탐험</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:50%\"></span></span><span class=\"dna-n\">50</span></div></div>", "blocks": [["여행 성향", "여행 계획을 짤 때도 숙소보다 맛집부터 정해요. 웨이팅 한 시간은 기본, 오늘 먹는 한 끼를 위해 하루 동선을 짜요."], ["찰떡인 이유", "'쿠이다오레'의 도시. 타코야키 숨은 가게부터 웨이팅 맛집까지, 하루 종일 먹어도 다음 날 메뉴가 기다려요."], ["이건 꼭 해 보세요", "도톤보리에서 가볍게 → 쿠시카츠 한 끼 → 구로몬시장 아침 식사."], ["현지 주의 포인트", "맛집 웨이팅은 오픈 전에 도착하기. 현금만 받는 가게가 많아요."]], "pair": {"name": "즉흥형", "why": "길에서 찾은 숨은 맛집을 내게 가져다주는 짝."}, "avoid": {"t": "휴양형", "why": "맛집 가자는 말에 '리조트에서 먹자'라고 할 수 있어요."}, "quote": "여행의 동선은, 아침부터 저녁까지 맛으로 잇는다.", "summary": "✈️ 2027 나와 찰떡인 여행지 DNA 테스트\n나의 여행 DNA: 맛집탐방형 · 미식 원정대 — 여행 동선은 맛으로 잇는다\n2027 추천 여행지: 일본 · 오사카 (OSAKA, JAPAN)\n일치도: %PCT%\nDNA: 계획 60 / 즉흥 55 / 휴양 30 / 미식 98 / 탐험 50\n\n· 여행 성향: 여행 계획을 짤 때도 숙소보다 맛집부터 정해요. 웨이팅 한 시간은 기본, 오늘 먹는 한 끼를 위해 하루 동선을 짜요.\n· 찰떡인 이유: '쿠이다오레'의 도시. 타코야키 숨은 가게부터 웨이팅 맛집까지, 하루 종일 먹어도 다음 날 메뉴가 기다려요.\n· 이건 꼭 해 보세요: 도톤보리에서 가볍게 → 쿠시카츠 한 끼 → 구로몬시장 아침 식사.\n· 현지 주의 포인트: 맛집 웨이팅은 오픈 전에 도착하기. 현금만 받는 가게가 많아요.\n\n· 함께 가면 찰떡인 유형: 즉흥형 (길에서 찾은 숨은 맛집을 내게 가져다주는 짝.)\n· 함께 가면 피곤한 유형: 휴양형 — 맛집 가자는 말에 '리조트에서 먹자'라고 할 수 있어요.\n\n\"여행의 동선은, 아침부터 저녁까지 맛으로 잇는다.\"\n\n30초로 보는 2027 여행지 DNA 테스트 · 코지 테스트 랩"}, "explore": {"name": "탐험형 · 로컬 아드레날린", "label": "지도에 없는 길을 찾는 사람", "icon": "#tr-jeju", "extra": "<div class=\"dest\"><div class=\"dest-k\">2027 추천 여행지</div><div class=\"dest-v\">한국 · 제주</div><div class=\"dest-en\">JEJU, KOREA</div></div><div class=\"dna\" aria-label=\"여행 DNA 수치\"><div class=\"dna-row\"><span class=\"dna-k\">계획</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:50%\"></span></span><span class=\"dna-n\">50</span></div><div class=\"dna-row\"><span class=\"dna-k\">즉흥</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:70%\"></span></span><span class=\"dna-n\">70</span></div><div class=\"dna-row\"><span class=\"dna-k\">휴양</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:25%\"></span></span><span class=\"dna-n\">25</span></div><div class=\"dna-row\"><span class=\"dna-k\">미식</span><span class=\"dna-track\"><span class=\"dna-fill alt\" style=\"width:55%\"></span></span><span class=\"dna-n\">55</span></div><div class=\"dna-row\"><span class=\"dna-k\">탐험</span><span class=\"dna-track\"><span class=\"dna-fill\" style=\"width:97%\"></span></span><span class=\"dna-n\">97</span></div></div>", "blocks": [["여행 성향", "사람 많은 관광지보다 한적한 오름과 해안 절벽, 이름 없는 카페를 찾아가요. 등산화와 우비가 캐리어의 절반을 차지해요."], ["찰떡인 이유", "오름을 오르고, 해안 도로를 따라 걷고, 숨은 마을에 멈추는 여행이 가능한 섬. 계절마다 풍경이 완전히 달라져요."], ["이건 꼭 해 보세요", "한라산이나 오름 트레킹 → 해안 산책길 → 한적한 마을 카페."], ["현지 주의 포인트", "바람과 날씨 변수가 커요. 일정은 하루 여유 있게, 렌터카·버스 시간은 미리 확인하세요."]], "pair": {"name": "휴양형", "why": "탐험 후 지친 나를 리조트로 달래 주는 짝."}, "avoid": {"t": "계획형", "why": "하루에 여덟 곳을 도는 시간표에 지칠 수 있어요."}, "quote": "지도에 없는 길이, 제일 기억에 남습니다.", "summary": "✈️ 2027 나와 찰떡인 여행지 DNA 테스트\n나의 여행 DNA: 탐험형 · 로컬 아드레날린 — 지도에 없는 길을 찾는 사람\n2027 추천 여행지: 한국 · 제주 (JEJU, KOREA)\n일치도: %PCT%\nDNA: 계획 50 / 즉흥 70 / 휴양 25 / 미식 55 / 탐험 97\n\n· 여행 성향: 사람 많은 관광지보다 한적한 오름과 해안 절벽, 이름 없는 카페를 찾아가요. 등산화와 우비가 캐리어의 절반을 차지해요.\n· 찰떡인 이유: 오름을 오르고, 해안 도로를 따라 걷고, 숨은 마을에 멈추는 여행이 가능한 섬. 계절마다 풍경이 완전히 달라져요.\n· 이건 꼭 해 보세요: 한라산이나 오름 트레킹 → 해안 산책길 → 한적한 마을 카페.\n· 현지 주의 포인트: 바람과 날씨 변수가 커요. 일정은 하루 여유 있게, 렌터카·버스 시간은 미리 확인하세요.\n\n· 함께 가면 찰떡인 유형: 휴양형 (탐험 후 지친 나를 리조트로 달래 주는 짝.)\n· 함께 가면 피곤한 유형: 계획형 — 하루에 여덟 곳을 도는 시간표에 지칠 수 있어요.\n\n\"지도에 없는 길이, 제일 기억에 남습니다.\"\n\n30초로 보는 2027 여행지 DNA 테스트 · 코지 테스트 랩"}};
+  var ORDER = ["planner", "spon", "relax", "foodie", "explore"];
+  var QUESTIONS = [{"q": "여행 전, 내 폴더나 주머니에 있는 것은?", "opts": [{"t": "날짜별 일정표와 예약 스크린샷", "w": {"planner": 2, "foodie": 1}}, {"t": "숙소 주소만 캡처해 둔 메모", "w": {"spon": 2, "relax": 1}}, {"t": "가고 싶은 맛집 리스트", "w": {"foodie": 2, "planner": 1}}, {"t": "한적한 오름·해안 산책로 저장 목록", "w": {"explore": 2, "spon": 1}}, {"t": "리조트 후기와 수영장 사진", "w": {"relax": 2, "planner": 1}}]}, {"q": "여행지 첫날 아침, 나는?", "opts": [{"t": "알람 7시, 조식 후 첫 번째 목적지로 출발", "w": {"planner": 2, "foodie": 1}}, {"t": "일단 늦잠, 눈 뜨는 대로 숙소 근처를 걷는다", "w": {"spon": 2, "relax": 1}}, {"t": "조식은 건너뛰고 첫 끼부터 맛집으로", "w": {"foodie": 2, "spon": 1}}, {"t": "해 뜰 때쯤 등산화 신고 나선다", "w": {"explore": 2, "planner": 1}}, {"t": "아침은 룸서비스, 오전은 수영장", "w": {"relax": 2, "foodie": 1}}]}, {"q": "길을 가다 지하철 노선도가 눈에 들어왔다.", "opts": [{"t": "미리 봐 둔 동선대로 환승한다", "w": {"planner": 2}}, {"t": "탈 수 있는 거 아무거나 타 본다", "w": {"spon": 2, "explore": 1}}, {"t": "역 근처 맛집을 검색한다", "w": {"foodie": 2, "spon": 1}}, {"t": "사람 많은 노선은 피하고 해안 쪽 버스로", "w": {"explore": 2, "spon": 1}}, {"t": "택시 불러서 리조트로 복귀", "w": {"relax": 2, "planner": 1}}]}, {"q": "여행 중 가장 행복한 순간은?", "opts": [{"t": "계획한 동선대로 딱 맞아떨어질 때", "w": {"planner": 2}}, {"t": "예정에 없던 골목에서 보물을 발견했을 때", "w": {"spon": 2, "explore": 1}}, {"t": "오션뷰 숙소에서 아무것도 안 할 때", "w": {"relax": 2, "planner": 1}}, {"t": "첫 입에 눈이 커질 때", "w": {"foodie": 2, "spon": 1}}, {"t": "트레킹 꼭대기에서 제일 높은 곳을 내려다볼 때", "w": {"explore": 2, "planner": 1}}]}, {"q": "여행 중 일정이 틀어졌을 때, 나는?", "opts": [{"t": "준비해 둔 플랜 B를 꺼낸다", "w": {"planner": 2, "explore": 1}}, {"t": "오히려 좋아! 그 자리에서 새 길을 찾는다", "w": {"spon": 2, "explore": 1}}, {"t": "상관없어요, 어디든 맛있는 걸 먹으면 돼", "w": {"foodie": 2, "spon": 1}}, {"t": "여유 있게 다음 날로 미룬다, 쉬어야죠", "w": {"relax": 2, "planner": 1}}, {"t": "날씨 탓이라 하고 동선을 바꿔 본다", "w": {"explore": 2, "planner": 1}}]}, {"q": "숙소를 고를 때 제일 중요한 기준은?", "opts": [{"t": "이동하기 좋은 위치와 깔끔한 구조", "w": {"planner": 2}}, {"t": "그날 밤 어디로 튈지 모르니 번화가 근처", "w": {"spon": 2, "foodie": 1}}, {"t": "수영장·조식·오션뷰가 있는지", "w": {"relax": 2}}, {"t": "숙소 근처에 맛집이 몇 개나 있는지", "w": {"foodie": 2, "spon": 1}}, {"t": "한적한 마을의 독채나 캠핑장", "w": {"explore": 2, "spon": 1}}]}, {"q": "친구가 여행지를 추천해 달라고 한다. 내 첫마디는?", "opts": [{"t": "\"일정표부터 짜 줄게. 몇 박 며칠?\"", "w": {"planner": 2, "explore": 1}}, {"t": "\"일단 가서 정하자, 비행기만 예약해!\"", "w": {"spon": 2, "relax": 1}}, {"t": "\"너 일정은 너무 빡세, 쉬어 가는 곳으로\"", "w": {"relax": 2, "planner": 1}}, {"t": "\"이 링크 봐, 이런 거 꼭 먹어 봐\"", "w": {"foodie": 2, "spon": 1}}, {"t": "\"사람 별로 없는 한적한 섬 알아?\"", "w": {"explore": 2, "spon": 1}}]}];
+  var STORE_KEY = "cozyLab.travelDNA.v1";
+  var LETTERS = ["A", "B", "C", "D", "E"];
+
+  /* ---------------- element refs ---------------- */
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    startBtn: document.getElementById("startBtn"),
+    lastBtn: document.getElementById("lastBtn"),
+    backBtn: document.getElementById("backBtn"),
+    stepNo: document.getElementById("stepNo"),
+    fill: document.getElementById("fill"),
+    stage: document.getElementById("stage"),
+    qLabel: document.getElementById("qLabel"),
+    qText: document.getElementById("qText"),
+    opts: document.getElementById("opts"),
+    quizAd: document.getElementById("quizAd"),
+    resIll: document.getElementById("resIll"),
+    resUse: document.getElementById("resUse"),
+    resName: document.getElementById("resName"),
+    resLabel: document.getElementById("resLabel"),
+    resExtra: document.getElementById("resExtra"),
+    resMatch: document.getElementById("resMatch"),
+    blocks: document.getElementById("blocks"),
+    resPair: document.getElementById("resPair"),
+    resPairWhy: document.getElementById("resPairWhy"),
+    resAvoid: document.getElementById("resAvoid"),
+    resAvoidWhy: document.getElementById("resAvoidWhy"),
+    resQuote: document.getElementById("resQuote"),
+    resSummary: document.getElementById("resSummary"),
+    copyBtn: document.getElementById("copyBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var idx = 0;
+  var current = null;
+  var advanceTimer = null;
+
+  /* ---------------- helpers ---------------- */
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------------- start ---------------- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !TYPES[data.type]) return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function paintLastButton() {
+    var last = readLast();
+    if (!last) { el.lastBtn.hidden = true; return; }
+    var t = TYPES[last.type];
+    el.lastBtn.hidden = false;
+    el.lastBtn.textContent = "지난번 결과 다시 보기 · ";
+    var b = document.createElement("b");
+    b.textContent = t.name;
+    el.lastBtn.appendChild(b);
+  }
+
+  el.startBtn.addEventListener("click", function () { startQuiz(); });
+
+  el.lastBtn.addEventListener("click", function () {
+    var last = readLast();
+    if (!last) return;
+    renderResult(TYPES[last.type], last.match || 90, false);
+    show(el.result);
+  });
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz() {
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    renderQuestion(true);
+    show(el.quiz);
+  }
+
+  function renderQuestion(fresh) {
+    var q = QUESTIONS[idx];
+    el.stepNo.textContent = "Q " + pad(idx + 1) + " / " + pad(QUESTIONS.length);
+    el.qLabel.textContent = "QUESTION " + pad(idx + 1);
+    el.qText.textContent = q.q;
+    el.fill.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el.backBtn.disabled = idx === 0;
+    el.quizAd.hidden = idx !== 4;
+
+    el.opts.innerHTML = "";
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = LETTERS[i];
+      var txt = document.createElement("span");
+      txt.textContent = o.t;
+      b.appendChild(badge);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+
+    if (fresh) window.scrollTo(0, 0);
+    var stage = el.stage;
+    stage.classList.remove("anim");
+    void stage.offsetWidth;
+    stage.classList.add("anim");
+  }
+
+  function pick(i) {
+    answers[idx] = i;
+    var nodes = el.opts.querySelectorAll(".opt");
+    for (var k = 0; k < nodes.length; k++) {
+      var on = k === i;
+      nodes[k].classList.toggle("sel", on);
+      nodes[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (idx === QUESTIONS.length - 1) {
+        finish();
+      } else {
+        idx += 1;
+        renderQuestion(false);
+      }
+    }, 280);
+  }
+
+  el.backBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    window.clearTimeout(advanceTimer);
+    idx -= 1;
+    renderQuestion(false);
+  });
+
+  /* ---------------- scoring ---------------- */
+  function score() {
+    var s = {};
+    ORDER.forEach(function (k) { s[k] = 0; });
+    answers.forEach(function (a, qi) {
+      if (a === null) return;
+      var w = QUESTIONS[qi].opts[a].w;
+      for (var key in w) {
+        if (Object.prototype.hasOwnProperty.call(w, key)) s[key] += w[key];
+      }
+    });
+    return s;
+  }
+
+  function winner(s) {
+    var sorted = ORDER.slice().sort(function (a, b) { return s[b] - s[a]; });
+    var top = sorted[0];
+    var ties = ORDER.filter(function (k) { return s[k] === s[top]; });
+    if (ties.length === 1) return top;
+
+    var lastAnswer = answers[answers.length - 1];
+    if (lastAnswer !== null) {
+      var lw = QUESTIONS[QUESTIONS.length - 1].opts[lastAnswer].w;
+      var best = null, bestVal = -1;
+      for (var key in lw) {
+        if (lw[key] > bestVal && ties.indexOf(key) > -1) { best = key; bestVal = lw[key]; }
+      }
+      if (best) return best;
+    }
+    return ties[0];
+  }
+
+  function matchPercent(s) {
+    var sorted = ORDER.slice().sort(function (a, b) { return s[b] - s[a]; });
+    var top = s[sorted[0]];
+    var second = s[sorted[1]] || 0;
+    if (top === 0) return 88;
+    var margin = top / (top + second);
+    return Math.round(72 + margin * 26);
+  }
+
+  function finish() {
+    var s = score();
+    var id = winner(s);
+    var pct = matchPercent(s);
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ type: id, match: pct, at: new Date().toISOString() }));
+    } catch (e) { /* storage may be blocked; the test still works */ }
+
+    renderResult(TYPES[id], pct, true);
+    paintLastButton();
+    show(el.result);
+  }
+
+  /* ---------------- result ---------------- */
+  function renderResult(t, pct, fresh) {
+    current = t;
+    el.resUse.setAttribute("href", t.icon);
+    el.resIll.setAttribute("aria-label", t.name + " 일러스트");
+    el.resName.textContent = t.name;
+    el.resLabel.textContent = t.label;
+    el.resExtra.innerHTML = t.extra || "";
+    el.resMatch.textContent = String(pct);
+    var html = "";
+    t.blocks.forEach(function (b) {
+      html += '<div class="block"><h3>' + b[0] + '</h3><p>' + b[1] + '</p></div>';
+    });
+    el.blocks.innerHTML = html;
+    el.resPair.textContent = t.pair.name;
+    el.resPairWhy.textContent = t.pair.why;
+    el.resAvoid.textContent = t.avoid.t;
+    el.resAvoidWhy.textContent = t.avoid.why;
+    el.resQuote.textContent = t.quote;
+    el.resSummary.textContent = t.summary.replace("%PCT%", String(pct));
+  }
+
+  el.retryBtn.addEventListener("click", function () { startQuiz(); });
+
+  /* ---------------- copy ---------------- */
+  function selectSummary() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.resSummary);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fallbackCopy() {
+    if (!selectSummary()) { toast("요약 박스를 길게 눌러 주세요"); return; }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    toast(ok ? "복사했어요!" : "길게 눌러 복사해 주세요");
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!current) return;
+    var text = el.resSummary.textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("복사했어요!"); }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  paintLastButton();
+})();
+
+</script>
+</body>
+</html>
