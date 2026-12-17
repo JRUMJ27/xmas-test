@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e7d9c0">
+<meta name="description" content="엄마·아빠 생년월일과 임신 시기를 넣으면 음양 비율과 오행 분포, 전통 청나라 태아성별표(청구표)를 결합해 공주님 기운 vs 왕자님 기운 확률 게이지, 아기 예상 성향, 태명 추천 3개, 어울리는 컬러·소품까지 알려 드려요.">
+<title>사주·음양오행 아들일까 딸일까? 성별 예측 테스트 | 코지 테스트 랩</title>
+<style>
+  :root{
+    --bg:#e7d9c0;
+    --paper:#fbf5e8;
+    --paper-2:#f4ead6;
+    --card:#fffaf0;
+    --ink:#221a14;
+    --ink-2:#57483b;
+    --ink-3:#8b7862;
+    --seal:#a62b1f;
+    --seal-deep:#7c1b13;
+    --seal-soft:#f6e2d8;
+    --gold:#a97b2c;
+    --gold-2:#d9b566;
+    --line:rgba(84,60,36,.17);
+    --line-2:rgba(84,60,36,.09);
+    --e-mok:#4f8a5d; --e-mok-soft:#e4f0e3; --e-mok-ink:#285336;
+    --e-hwa:#c74a33; --e-hwa-soft:#f8e2da; --e-hwa-ink:#8a2317;
+    --e-to:#bd8c3c; --e-to-soft:#f6ead2; --e-to-ink:#74501a;
+    --e-geum:#808899; --e-geum-soft:#e9ebf1; --e-geum-ink:#474e61;
+    --e-su:#3a6594; --e-su-soft:#dee9f5; --e-su-ink:#1e3f65;
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Noto Serif CJK KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    --font-hj:'Hahmlet', 'Noto Serif CJK KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(42px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(120% 52% at 50% -8%, #fdf8ec 0%, rgba(253,248,236,0) 62%),
+      radial-gradient(rgba(120,85,45,.10) .8px, transparent 1.2px),
+      repeating-linear-gradient(0deg, rgba(120,88,48,.028) 0 1px, transparent 1px 6px);
+    background-size:auto, 15px 15px, auto;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    background:var(--paper);
+    border:1px solid rgba(160,120,60,.5);
+    border-radius:20px;
+    box-shadow:0 26px 58px -30px rgba(60,35,15,.6), 0 2px 6px rgba(60,35,15,.06);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:6px;
+    border:1px solid rgba(169,123,44,.3); border-radius:14px;
+    pointer-events:none; z-index:0;
+  }
+  .inner{position:relative; z-index:1; padding:15px 18px 24px;}
+  @media (min-width:480px){ .inner{padding:19px 26px 28px;} }
+
+  /* ---------- site nav ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:9px; margin-bottom:14px;
+    border-bottom:1px dashed var(--line);
+  }
+  .sitenav a{font-size:11.5px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--seal);}
+  .sitenav .brand{font-size:9.5px; letter-spacing:.22em; color:var(--gold); font-weight:700;}
+
+  /* ---------- masthead / hero ---------- */
+  .masthead{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding-bottom:7px; margin-bottom:16px;
+    border-bottom:3px double var(--line);
+    font-size:9.5px; letter-spacing:.2em; color:var(--ink-3); font-weight:600;
+  }
+  .masthead .m-right{color:var(--seal);}
+  .hero{text-align:center; padding:2px 2px 0;}
+  .emblem{width:150px; height:150px; display:block; margin:0 auto 6px;}
+  .kicker{
+    font-size:9.5px; letter-spacing:.24em; color:var(--gold); font-weight:700;
+    text-transform:uppercase; margin-bottom:6px;
+  }
+  .hero h1{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(27px, 7.4vw, 36px); line-height:1.3; letter-spacing:-0.025em;
+    margin:0 0 10px; color:var(--ink);
+  }
+  .hero h1 em{font-style:normal; color:var(--seal);}
+  .lede{
+    margin:0 auto; max-width:430px;
+    font-size:13.5px; line-height:1.72; color:var(--ink-2);
+  }
+
+  /* ---------- form ---------- */
+  .form-card{
+    margin-top:18px; padding:17px 14px 14px;
+    background:linear-gradient(180deg, #fffaf0, #f8f0de);
+    border:1px solid var(--line); border-radius:16px;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.5), 0 10px 24px -22px rgba(80,50,25,.5);
+  }
+  @media (min-width:480px){ .form-card{padding:19px 18px 16px;} }
+  .field{margin-bottom:15px;}
+  .field-label{
+    display:flex; align-items:center; gap:7px;
+    font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:7px;
+  }
+  .field-label .num{
+    display:inline-grid; place-items:center; width:20px; height:20px; flex:0 0 auto;
+    border-radius:50%; background:var(--seal); color:#fdf1dc;
+    font-size:9.5px; font-weight:700; letter-spacing:0;
+  }
+  .field-label small{
+    margin-left:auto; font-size:9.5px; font-weight:600; color:var(--ink-3);
+    letter-spacing:.1em; text-transform:uppercase;
+  }
+  select{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:46px; padding:0 32px 0 11px;
+    font:inherit; font-size:14.5px; font-weight:600; color:var(--ink);
+    background-color:#fffdf6; border:1px solid #d9c9ad; border-radius:10px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23806a4f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 11px center;
+    cursor:pointer;
+  }
+  select:focus-visible{outline:2px solid var(--seal); outline-offset:2px; border-color:var(--seal);}
+  .date-row{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:7px;}
+  .date-row select{padding-left:9px; padding-right:26px;}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:7px;}
+  .seg-btn{
+    height:46px; border-radius:10px; border:1px solid #d9c9ad; background:#fffdf6;
+    color:var(--ink-2); font:inherit; font-size:14px; font-weight:600;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    cursor:pointer; transition:background .15s, color .15s, border-color .15s;
+  }
+  .seg-btn small{font-size:10px; font-weight:500; color:var(--ink-3);}
+  .seg-btn.on{background:#241c16; color:#fbf1dd; border-color:#241c16; box-shadow:inset 0 0 0 1px rgba(217,181,102,.45);}
+  .seg-btn.on small{color:var(--gold-2);}
+  .err{color:var(--seal); font-size:11.5px; font-weight:600; margin:6px 2px 0;}
+  .hint{font-size:11px; color:var(--ink-3); margin:6px 2px 0; line-height:1.55;}
+  .btn-primary{
+    width:100%; height:54px; margin-top:3px;
+    border-radius:12px; border:1px solid #7a1911;
+    background:linear-gradient(180deg, #b63726, #8c2117);
+    color:#fff7e6; font:inherit; font-size:16px; font-weight:700; letter-spacing:.02em;
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    cursor:pointer;
+    box-shadow:0 14px 26px -16px rgba(122,25,17,.95), inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 2px rgba(250,226,170,.16);
+  }
+  .btn-primary:hover{filter:brightness(1.05);}
+  .btn-primary:active{transform:translateY(1px);}
+  .btn-primary svg{width:17px; height:17px;}
+  .privacy-note{font-size:10.5px; color:var(--ink-3); text-align:center; margin:10px 0 0; line-height:1.55;}
+  .last-link{
+    display:block; margin:12px auto 0; padding:7px 14px;
+    background:none; border:1px dashed var(--line); border-radius:99px;
+    color:var(--ink-2); font:inherit; font-size:11.5px; font-weight:600; cursor:pointer;
+  }
+  .last-link:hover{color:var(--seal); border-color:var(--seal);}
+
+  /* ---------- ad slot ---------- */
+  .adslot{
+    position:relative; margin:16px 0 6px; padding:22px 12px;
+    border:1.5px dashed rgba(169,123,44,.45); border-radius:12px;
+    background:repeating-linear-gradient(45deg, rgba(166,43,31,.035) 0 6px, rgba(166,43,31,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot .ad-tag{
+    position:absolute; top:-8px; left:12px; padding:0 6px; border-radius:3px;
+    background:var(--paper); border:1px solid rgba(169,123,44,.5);
+    font-size:8.5px; letter-spacing:.2em; font-weight:700; color:var(--gold); line-height:1.55;
+  }
+  .adslot .ad-txt{font-size:11px; color:var(--ink-3);}
+
+  /* ---------- result head ---------- */
+  .report-head{position:relative; padding:4px 2px 0; margin-bottom:4px;}
+  .report-head .mast{
+    font-size:9.5px; letter-spacing:.2em; color:var(--gold); font-weight:700;
+    padding-right:64px;
+  }
+  .report-title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(24px, 6.8vw, 31px); line-height:1.32; letter-spacing:-0.025em;
+    margin:5px 0 10px; color:var(--ink); padding-right:56px;
+  }
+  .report-title em{font-style:normal; color:var(--seal);}
+  .seal-stamp{
+    position:absolute; right:0; top:22px;
+    width:52px; height:52px; border-radius:8px;
+    background:var(--seal); color:#fdf1dc;
+    display:grid; place-items:center; transform:rotate(-5deg);
+    font-family:var(--font-hj); font-size:18px; font-weight:700; line-height:1.05; letter-spacing:.02em;
+    box-shadow:inset 0 0 0 2px rgba(253,241,220,.55), inset 0 0 0 4px var(--seal), 0 6px 12px -6px rgba(122,25,17,.7);
+  }
+  .meta-row{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:2px;}
+  .meta-chip{
+    font-size:10.5px; color:var(--ink-2); font-weight:600;
+    background:var(--paper-2); border:1px solid var(--line);
+    border-radius:99px; padding:2px 9px 3px;
+  }
+  .meta-chip.accent{color:var(--seal); border-color:rgba(166,43,31,.3); background:var(--seal-soft);}
+
+  /* ---------- sections ---------- */
+  .sec{margin-top:24px;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:9px;
+    padding-bottom:7px; margin-bottom:11px;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-no{font-size:10.5px; letter-spacing:.14em; color:var(--seal); font-weight:700;}
+  .sec-head h3{font-family:var(--font-display); font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:0; line-height:1.3;}
+  .sec-head .sec-hj{margin-left:auto; font-size:12px; color:var(--ink-3); letter-spacing:.18em; font-family:var(--font-hj);}
+  .sec-sub{font-size:12.5px; line-height:1.68; color:var(--ink-2); margin:-4px 0 11px;}
+
+  /* ---------- pillars ---------- */
+  .pillars{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px;}
+  .pillar{
+    position:relative; min-width:0; text-align:center;
+    display:flex; flex-direction:column;
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:8px 4px 8px;
+  }
+  .pillar.is-day{
+    border-color:var(--seal); background:linear-gradient(180deg, #fff7ec, #fbeadb);
+    box-shadow:0 0 0 1px rgba(166,43,31,.22), 0 8px 16px -14px rgba(122,25,17,.6);
+  }
+  .pillar.is-day::after{
+    content:"나"; position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    background:var(--seal); color:#fdf1dc; font-size:9px; font-weight:700;
+    padding:0 7px 1px; border-radius:99px; letter-spacing:.05em;
+    box-shadow:0 0 0 2px var(--paper);
+  }
+  .pillar-label{font-size:11px; font-weight:700; color:var(--ink-2); margin-bottom:5px; line-height:1.25;}
+  .pillar-label span{display:block; font-size:9px; font-weight:500; color:var(--ink-3); letter-spacing:.1em;}
+  .glyph{
+    padding:6px 2px 5px; border-radius:9px;
+    background:rgba(255,255,255,.6); border:1px solid var(--line-2);
+  }
+  .glyph + .glyph{margin-top:5px;}
+  .glyph .hj{
+    font-family:var(--font-hj); font-size:clamp(23px, 7vw, 29px); font-weight:700;
+    line-height:1.12; color:var(--ink);
+  }
+  .glyph .ko{font-size:11px; color:var(--ink-2); line-height:1.3;}
+  .glyph .badge{
+    display:inline-block; margin-top:3px; padding:1px 6px 2px;
+    border-radius:99px; font-size:9px; font-weight:700; line-height:1.4;
+  }
+  .glyph .ten{display:block; margin-top:3px; font-size:9px; color:var(--ink-3); line-height:1.3;}
+  .glyph.unknown{padding:16px 2px 15px; border-style:dashed; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; align-items:center;}
+  .glyph.unknown .hj{color:var(--ink-3); opacity:.55;}
+  .el-mok{background:var(--e-mok-soft); color:var(--e-mok-ink);}
+  .el-hwa{background:var(--e-hwa-soft); color:var(--e-hwa-ink);}
+  .el-to{background:var(--e-to-soft); color:var(--e-to-ink);}
+  .el-geum{background:var(--e-geum-soft); color:var(--e-geum-ink);}
+  .el-su{background:var(--e-su-soft); color:var(--e-su-ink);}
+  .pillar-note{font-size:11px; color:var(--ink-3); line-height:1.6; margin:9px 2px 0;}
+
+  /* ---------- five elements ---------- */
+  .elem-wrap{
+    display:flex; align-items:center; gap:12px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:12px 11px;
+  }
+  .donut{position:relative; flex:0 0 auto; width:128px; height:128px;}
+  .donut svg{display:block; width:100%; height:100%;}
+  .donut-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; line-height:1.18; pointer-events:none;
+  }
+  .donut-center .dc-top{font-size:8.5px; color:var(--ink-3); letter-spacing:.04em;}
+  .donut-center .dc-num{font-family:var(--font-display); font-size:26px; font-weight:700; color:var(--ink);}
+  .donut-center .dc-bot{font-size:9px; color:var(--ink-2); font-weight:600;}
+  .bars{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:7px;}
+  .bar-row{display:grid; grid-template-columns:46px minmax(0,1fr) 52px; align-items:center; gap:5px; font-size:11px;}
+  .bar-name{display:flex; align-items:center; gap:4px; font-weight:700; color:var(--ink-2); white-space:nowrap;}
+  .bar-dot{width:8px; height:8px; border-radius:50%; flex:0 0 auto;}
+  .bar-track{height:8px; border-radius:99px; background:#eadfc9; overflow:hidden; min-width:0;}
+  .bar-fill{height:100%; border-radius:99px; min-width:0;}
+  .bar-val{text-align:right; color:var(--ink-2); white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .elem-notes{display:grid; grid-template-columns:1fr; gap:8px; margin-top:9px;}
+  @media (min-width:430px){ .elem-notes{grid-template-columns:1fr 1fr;} }
+  .enote{border:1px solid var(--line); border-radius:12px; padding:10px 11px; background:var(--card); min-width:0;}
+  .enote.strong{border-top:3px solid var(--seal);}
+  .enote.weak{border-top:3px solid var(--e-su);}
+  .enote h4{margin:0 0 6px; font-size:12px; font-weight:700; display:flex; align-items:center; gap:6px;}
+  .enote h4 i{width:6px; height:6px; border-radius:50%; display:inline-block; flex:0 0 auto;}
+  .enote.strong h4 i{background:var(--seal);}
+  .enote.weak h4 i{background:var(--e-su);}
+  .enote .chips{display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;}
+  .ec{border-radius:99px; padding:1px 8px 2px; font-size:10.5px; font-weight:700;}
+  .enote p{margin:0 0 4px; font-size:12px; line-height:1.62; color:var(--ink-2);}
+  .enote .remedy{margin:5px 0 0; padding-top:5px; border-top:1px dashed var(--line); font-size:11px; color:var(--ink-3);}
+
+  /* ---------- day master ---------- */
+  .day-card{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .day-hero{
+    display:flex; align-items:center; gap:13px; padding:15px 13px 13px;
+    background:linear-gradient(135deg, rgba(166,43,31,.09), rgba(169,123,44,.12));
+    border-bottom:1px solid var(--line);
+  }
+  .day-glyph{
+    flex:0 0 auto; width:72px; height:72px; border-radius:15px;
+    display:grid; place-items:center;
+    font-family:var(--font-hj); font-size:42px; font-weight:700; line-height:1;
+    border:1px solid currentColor;
+  }
+  .day-id{min-width:0;}
+  .day-id .k{font-size:9.5px; letter-spacing:.16em; color:var(--seal); font-weight:700;}
+  .day-id h4{margin:2px 0 2px; font-family:var(--font-display); font-size:21px; font-weight:700; line-height:1.25; letter-spacing:-0.01em;}
+  .day-id h4 span{font-size:11.5px; font-weight:500; color:var(--ink-2); margin-left:4px; letter-spacing:0; font-family:var(--font-body);}
+  .day-id .tagline{font-size:13px; color:var(--ink-2); margin:0; line-height:1.5;}
+  .kw-chips{display:flex; flex-wrap:wrap; gap:5px; padding:11px 13px 0;}
+  .kw{
+    font-size:11px; padding:2px 9px 3px; border-radius:99px;
+    background:var(--paper-2); border:1px solid var(--line); color:var(--ink-2); font-weight:600;
+  }
+  .editorial{padding:2px 13px 12px;}
+  .ed-block{padding:11px 0; border-bottom:1px dashed var(--line);}
+  .ed-block:last-child{border-bottom:0; padding-bottom:2px;}
+  .ed-block h5{margin:0 0 4px; display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink);}
+  .ed-block h5 em{
+    font-style:normal; font-size:9px; font-weight:700; color:var(--seal);
+    border:1px solid rgba(166,43,31,.38); border-radius:4px; padding:0 4px; line-height:1.6; flex:0 0 auto;
+  }
+  .ed-block p{margin:0; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+
+  /* ---------- 2027 fortune ---------- */
+  .year-banner{
+    position:relative; display:flex; gap:12px; align-items:center;
+    background:#241c16; color:#f7ecd7; border-radius:16px; padding:14px 14px; overflow:hidden;
+  }
+  .year-banner::before{content:""; position:absolute; inset:5px; border:1px solid rgba(217,181,102,.32); border-radius:12px; pointer-events:none;}
+  .year-hj{
+    flex:0 0 auto; text-align:center; padding-right:12px;
+    border-right:1px solid rgba(217,181,102,.28);
+    font-family:var(--font-hj); font-size:29px; font-weight:700; line-height:1.1;
+    color:#e8c377; letter-spacing:.02em;
+  }
+  .year-hj small{display:block; margin-top:3px; font-family:var(--font-body); font-size:8.5px; letter-spacing:.16em; color:#c9b38a; font-weight:600;}
+  .year-banner .yk{font-size:9px; letter-spacing:.18em; color:#e0b86b; font-weight:700; margin:0 0 1px;}
+  .year-banner h4{font-family:var(--font-display); margin:0 0 3px; font-size:15.5px; font-weight:700; line-height:1.4; color:#fbf1dd;}
+  .year-banner p{margin:0; font-size:11px; line-height:1.62; color:#cbbba0;}
+  .rel-card{
+    display:flex; align-items:center; justify-content:space-between; gap:6px;
+    margin-top:9px; padding:10px 8px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+  }
+  .rel-side{text-align:center; min-width:0; flex:1 1 0;}
+  .rel-side small{display:block; font-size:9px; letter-spacing:.06em; color:var(--ink-3); margin-bottom:2px; white-space:nowrap;}
+  .rel-side b{display:block; font-family:var(--font-display); font-size:18px; font-weight:700; line-height:1.2; white-space:nowrap;}
+  .rel-side b i{font-style:normal; font-family:var(--font-body); font-size:10.5px; font-weight:600; color:var(--ink-2); margin-left:2px;}
+  .rel-mid{flex:0 0 auto; text-align:center; padding:0 2px;}
+  .rel-mid .rel-tag{display:block; font-size:8.5px; letter-spacing:.08em; color:var(--ink-3);}
+  .rel-mid .arrow{display:block; font-size:13px; color:var(--gold); line-height:1.1;}
+  .rel-mid .rel-name{
+    display:inline-block; margin-top:1px; font-size:11.5px; font-weight:700; color:var(--seal);
+    border:1px solid rgba(166,43,31,.35); border-radius:99px; padding:1px 8px 2px;
+    background:rgba(166,43,31,.06); white-space:nowrap;
+  }
+  .rel-title{font-family:var(--font-display); font-size:17px; font-weight:700; line-height:1.42; margin:14px 0 3px; letter-spacing:-0.01em;}
+  .rel-desc{font-size:12.5px; line-height:1.65; color:var(--ink-2); margin:0 0 10px;}
+  .score-card{
+    display:flex; align-items:center; gap:13px;
+    background:linear-gradient(135deg, #fff8ea, #f7ead0);
+    border:1px solid rgba(169,123,44,.42); border-radius:16px;
+    padding:12px 14px; margin-bottom:9px;
+  }
+  .score-num{flex:0 0 auto; font-family:var(--font-display); font-weight:700; font-size:36px; line-height:1; color:var(--seal); white-space:nowrap;}
+  .score-num span{font-size:12px; margin-left:2px; color:var(--ink-2); font-weight:600;}
+  .score-body{flex:1 1 auto; min-width:0;}
+  .score-k{font-size:10px; letter-spacing:.1em; color:var(--ink-3); font-weight:700;}
+  .score-track{height:9px; border-radius:99px; background:#e9d9bb; margin:5px 0 4px; overflow:hidden;}
+  .score-fill{height:100%; border-radius:99px; background:linear-gradient(90deg, #b23325, #d9a441);}
+  .score-label{font-size:11px; color:var(--ink-2); margin:0; line-height:1.5;}
+  .f-block{border:1px solid var(--line); border-radius:14px; background:var(--card); padding:12px 13px; margin-top:8px;}
+  .f-block h4{display:flex; align-items:center; gap:8px; margin:0 0 5px; font-family:var(--font-display); font-size:16px; font-weight:700; line-height:1.35;}
+  .f-block h4 .fj{
+    display:inline-grid; place-items:center; width:25px; height:25px; flex:0 0 auto;
+    border-radius:8px; background:rgba(166,43,31,.08); color:var(--seal);
+    border:1px solid rgba(166,43,31,.25); font-size:11px; font-weight:700;
+  }
+  .f-block h4 small{margin-left:auto; font-family:var(--font-body); font-size:9px; letter-spacing:.1em; color:var(--ink-3); font-weight:500; white-space:nowrap;}
+  .f-block p{margin:0; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+  .lucky-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:5px;}
+  .lucky-item{border:1px solid var(--line); border-radius:10px; padding:7px 9px; background:#fffdf7; min-width:0;}
+  .lucky-item.wide{grid-column:1 / -1;}
+  .lucky-item .lk{display:block; font-size:9px; letter-spacing:.1em; color:var(--ink-3); font-weight:700;}
+  .lucky-item .lv{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink); line-height:1.45; margin-top:1px;}
+  .swatch{width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.16); flex:0 0 auto;}
+  .remedy-box{
+    margin-top:8px; border:1px dashed rgba(58,101,148,.45); border-radius:12px;
+    background:rgba(58,101,148,.05); padding:10px 12px;
+  }
+  .remedy-box h5{margin:0 0 3px; font-size:12px; font-weight:700; color:var(--e-su-ink);}
+  .remedy-box p{margin:0; font-size:12px; line-height:1.65; color:var(--ink-2);}
+  .year-tip{
+    margin-top:10px; border-radius:14px; padding:12px 14px;
+    background:#241c16; color:#f4e7cd; text-align:center;
+    font-family:var(--font-display); font-size:14.5px; line-height:1.62; font-weight:600;
+  }
+  .year-tip small{display:block; font-family:var(--font-body); font-size:9px; letter-spacing:.16em; color:#d0a85a; font-weight:700; margin-bottom:3px;}
+
+  /* ---------- actions ---------- */
+  .actions{display:grid; grid-template-columns:1fr; gap:7px; margin-top:16px;}
+  @media (min-width:420px){ .actions{grid-template-columns:1.45fr 1fr;} }
+  .btn-copy{
+    height:50px; border-radius:12px; border:1px solid #7a1911;
+    background:linear-gradient(180deg, #b63726, #8c2117); color:#fff7e6;
+    font:inherit; font-weight:700; font-size:15px; cursor:pointer;
+    box-shadow:0 12px 22px -16px rgba(122,25,17,.95), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn-copy:active{transform:translateY(1px);}
+  .btn-ghost{
+    height:50px; border-radius:12px; border:1px solid #cdbb9c; background:var(--card);
+    color:var(--ink-2); font:inherit; font-weight:700; font-size:14px; cursor:pointer;
+  }
+  .btn-ghost:hover{color:var(--seal); border-color:var(--seal);}
+  .copy-plain{
+    margin-top:9px; border:1px solid var(--line); border-radius:12px;
+    background:#fffdf7; padding:0 12px;
+  }
+  .copy-plain summary{
+    cursor:pointer; list-style:none; padding:10px 2px;
+    font-size:12px; font-weight:700; color:var(--ink-2);
+    display:flex; align-items:center; gap:6px;
+  }
+  .copy-plain summary::-webkit-details-marker{display:none;}
+  .copy-plain summary::before{content:"+"; color:var(--seal); font-weight:700; font-size:14px; line-height:1;}
+  .copy-plain[open] summary::before{content:"−";}
+  .copy-plain pre{
+    margin:0 0 8px; padding:10px 11px; border-radius:9px;
+    background:var(--paper-2); border:1px solid var(--line-2);
+    font-family:var(--font-body); font-size:12px; line-height:1.7; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+    -webkit-user-select:text; user-select:text; touch-action:manipulation;
+  }
+  .copy-plain .copy-tip{margin:0 2px 10px; font-size:10.5px; color:var(--ink-3); line-height:1.55;}
+
+  /* ---------- recs + footer ---------- */
+  .recs{margin-top:18px;}
+  .recs-title{font-size:10px; letter-spacing:.12em; color:var(--ink-3); font-weight:700; margin-bottom:6px;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:6px;}
+  @media (min-width:420px){ .recs-grid{grid-template-columns:1fr 1fr;} }
+  .rec{
+    display:flex; align-items:center; gap:8px; padding:9px 10px;
+    border:1px solid var(--line); border-radius:11px; background:var(--card);
+    text-decoration:none; color:var(--ink); min-width:0;
+  }
+  .rec:hover{border-color:var(--gold);}
+  .rec .rec-t{min-width:0;}
+  .rec b{display:block; font-size:11.5px; line-height:1.4;}
+  .rec span{font-size:9.5px; color:var(--ink-3); display:block; line-height:1.4;}
+  .rec .arrow{margin-left:auto; color:var(--gold); font-size:13px; flex:0 0 auto;}
+  .foot{
+    margin:20px 0 0; padding-top:13px; border-top:1px solid var(--line);
+    text-align:center; font-size:10.5px; line-height:1.75; color:var(--ink-3);
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(166,43,31,.3);}
+  .foot a:hover{color:var(--seal);}
+  .foot p{margin:3px 0;}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px); opacity:0; pointer-events:none;
+    background:#241c16; color:#fbf1dd; font-size:12.5px; font-weight:600;
+    padding:10px 18px; border-radius:99px; z-index:30;
+    box-shadow:0 12px 24px -10px rgba(0,0,0,.55);
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  .screen[hidden]{display:none;}
+  .screen.on{animation:fadeIn .28s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.001s !important; animation-duration:.001s !important;}
+    html{scroll-behavior:auto;}
+  }
+
+
+  /* ---------- baby gender test additions ---------- */
+  .seg.seg-cal{grid-template-columns:1fr 1fr;}
+  .info-card{
+    border:1px solid var(--line); border-radius:14px; background:var(--card);
+    padding:12px 13px; margin-top:9px;
+  }
+  .card-title{
+    display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+    margin:0 0 8px; font-family:var(--font-display); font-size:15.5px; font-weight:700; line-height:1.35;
+  }
+  .card-title span{margin-left:auto; font-family:var(--font-body); font-size:9.5px; color:var(--ink-3); font-weight:600; letter-spacing:.08em; white-space:nowrap;}
+  .card-note{font-size:11.5px; color:var(--ink-3); line-height:1.62; margin:8px 0 0;}
+  .parents-grid{display:grid; grid-template-columns:1fr; gap:9px;}
+  .parent-block{border:1px solid var(--line); border-radius:14px; background:var(--card); padding:11px 11px 12px;}
+  .parent-head{display:flex; align-items:center; gap:7px; margin-bottom:8px; flex-wrap:wrap;}
+  .parent-head .who{
+    display:inline-grid; place-items:center; height:22px; padding:0 9px; border-radius:99px;
+    font-size:10.5px; font-weight:700; background:var(--seal); color:#fdf1dc; white-space:nowrap;
+  }
+  .parent-block.dad .parent-head .who{background:#2f4b57;}
+  .parent-head b{font-size:12.5px; font-weight:700; line-height:1.35;}
+  .parent-head span{margin-left:auto; font-size:10px; color:var(--ink-3); font-weight:600; text-align:right;}
+  .parent-block .pillars{grid-template-columns:repeat(3, minmax(0,1fr));}
+  .parent-block .pillar.is-day::after{content:"일간";}
+  .parent-block .pl-note{font-size:11px; color:var(--ink-3); margin:8px 2px 0; line-height:1.55;}
+  .yy-bar{display:flex; height:16px; border-radius:99px; overflow:hidden; background:#eadfc9;}
+  .yy-bar .yy-yang{height:100%; background:linear-gradient(90deg,#c74a33,#e08a4a);}
+  .yy-bar .yy-yin{height:100%; background:linear-gradient(90deg,#7fa8d8,#3a6594);}
+  .yy-legend{display:flex; justify-content:space-between; gap:8px; margin-top:6px; font-size:11px; color:var(--ink-2);}
+  .yy-legend b{font-weight:700;}
+  .yy-legend .y{color:#8a2317;} .yy-legend .n{color:#1e3f65;}
+  .yy-detail{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;}
+  .yy-cell{border:1px solid var(--line); border-radius:10px; padding:7px 9px; background:#fffdf7; min-width:0;}
+  .yy-cell .lk{display:block; font-size:9px; letter-spacing:.1em; color:var(--ink-3); font-weight:700;}
+  .yy-cell b{display:block; font-size:12.5px; color:var(--ink); line-height:1.45; margin-top:1px;}
+  .info-note{font-size:12px; color:var(--ink-2); line-height:1.65; margin:8px 0 0;}
+
+  /* gauge hero */
+  .gauge-hero{
+    margin-top:2px; border-radius:18px; overflow:hidden;
+    border:1px solid rgba(169,123,44,.42);
+    background:linear-gradient(135deg, #fff8ea, #f6e8cd);
+    box-shadow:0 14px 26px -26px rgba(90,55,25,.9);
+    padding:14px 14px 12px;
+  }
+  .gauge-top{display:flex; align-items:flex-end; justify-content:space-between; gap:8px;}
+  .g-side{flex:1 1 0; min-width:0;}
+  .g-side.princess{text-align:left;}
+  .g-side.prince{text-align:right;}
+  .g-side .g-lab{font-size:11px; font-weight:700; color:var(--ink-2); line-height:1.4;}
+  .g-side .g-num{font-family:var(--font-display); font-size:38px; font-weight:700; line-height:1.08; letter-spacing:-0.02em;}
+  .g-side.princess .g-num{color:#c0395a;}
+  .g-side.prince .g-num{color:#2f5e9e;}
+  .g-side .g-num span{font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--ink-2); margin-left:1px;}
+  .g-vs{align-self:center; flex:0 0 auto; font-family:var(--font-hj); font-size:14px; font-weight:700; color:var(--gold); padding:0 3px 8px;}
+  .gauge-track{position:relative; display:flex; height:20px; border-radius:99px; overflow:hidden; background:#eadfc9; margin:9px 0 5px; box-shadow:inset 0 1px 3px rgba(0,0,0,.08);}
+  .gauge-track .gp{height:100%; background:linear-gradient(90deg,#e889a8,#d4577d);}
+  .gauge-track .gb{height:100%; background:linear-gradient(90deg,#5e8fd8,#3a6594);}
+  .gauge-track .mid-mark{position:absolute; left:50%; top:0; bottom:0; width:1px; background:rgba(255,255,255,.8);}
+  .gauge-caption{display:flex; justify-content:space-between; font-size:9.5px; color:var(--ink-3); font-weight:600; margin:0 2px;}
+  .verdict-line{
+    font-family:var(--font-display); font-size:16.5px; font-weight:700; line-height:1.5;
+    text-align:center; margin:12px 2px 0; color:var(--ink);
+  }
+  .verdict-line em{font-style:normal; color:var(--seal);}
+
+  .bd-list{list-style:none; margin:0; padding:0;}
+  .bd-list li{display:flex; align-items:flex-start; gap:8px; padding:7px 0; border-top:1px dashed var(--line);}
+  .bd-list li:first-child{border-top:0; padding-top:2px;}
+  .bd-list .bd-k{flex:1 1 auto; min-width:0; font-size:12px; line-height:1.55; color:var(--ink-2);}
+  .bd-list .bd-k b{display:block; font-size:11.5px; color:var(--ink); font-weight:700;}
+  .bd-list .bd-v{flex:0 0 auto; font-size:11px; font-weight:700; white-space:nowrap; padding-top:2px; font-variant-numeric:tabular-nums;}
+  .bd-v.plus{color:#8a2317;}
+  .bd-v.minus{color:#1e3f65;}
+  .bd-v.zero{color:var(--ink-3);}
+  .bd-sum{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:5px; padding-top:8px; border-top:1px solid var(--line); font-size:12px; font-weight:700; flex-wrap:wrap;}
+  .bd-sum span:last-child{color:var(--seal);}
+  .cheonggu-row{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:4px 0 2px;}
+  .cheonggu-cell{
+    font-family:var(--font-display); font-size:23px; font-weight:700; line-height:1.2;
+    color:var(--seal); border:1px solid rgba(166,43,31,.35); border-radius:10px;
+    background:var(--seal-soft); padding:3px 12px 5px; white-space:nowrap;
+  }
+  .cheonggu-cell.girl{color:#a02d5a; border-color:rgba(192,57,90,.4); background:#fbe6ee;}
+  .cheonggu-cell.boy{color:#1e3f65; border-color:rgba(47,94,158,.4); background:#e2ecf8;}
+  .cheonggu-meta{font-size:11.5px; color:var(--ink-2); line-height:1.6; min-width:0; flex:1 1 140px;}
+  .cheonggu-meta b{color:var(--ink);}
+
+  /* baby vibe */
+  .baby-card{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  .baby-hero{
+    display:flex; align-items:center; gap:12px; padding:14px 13px 12px;
+    background:linear-gradient(135deg, rgba(232,137,168,.14), rgba(58,101,148,.10));
+    border-bottom:1px solid var(--line);
+  }
+  .baby-glyph{
+    flex:0 0 auto; width:64px; height:64px; border-radius:50%;
+    display:grid; place-items:center;
+    font-family:var(--font-hj); font-size:32px; font-weight:700; line-height:1;
+    border:1px solid currentColor;
+  }
+  .baby-hero .k{font-size:9.5px; letter-spacing:.16em; color:var(--seal); font-weight:700;}
+  .baby-hero h4{margin:2px 0 2px; font-family:var(--font-display); font-size:20px; font-weight:700; line-height:1.3; letter-spacing:-0.01em;}
+  .baby-hero .tagline{font-size:12.5px; color:var(--ink-2); margin:0; line-height:1.5;}
+  .baby-card .kw-chips{padding:11px 13px 0;}
+  .baby-card .editorial{padding:2px 13px 12px;}
+
+  /* taemyeong */
+  .taemyeong-grid{display:grid; grid-template-columns:1fr; gap:7px;}
+  @media (min-width:430px){ .taemyeong-grid{grid-template-columns:repeat(3, minmax(0,1fr));} }
+  .tm-card{border:1px solid var(--line); border-radius:14px; background:var(--card); padding:12px 9px 11px; text-align:center; min-width:0;}
+  .tm-card:first-child{border-color:rgba(166,43,31,.4); background:linear-gradient(180deg,#fff8ea,#f8ecd6);}
+  .tm-tag{display:inline-block; font-size:9px; font-weight:700; letter-spacing:.05em; border-radius:99px; padding:1px 8px 2px; border:1px solid currentColor; margin-bottom:6px; white-space:nowrap;}
+  .tm-tag.elem{color:#74501a; background:#f6ead2;}
+  .tm-tag.girl{color:#a02d5a; background:#fbe6ee;}
+  .tm-tag.boy{color:#1e3f65; background:#e2ecf8;}
+  .tm-tag.gen{color:#285336; background:#e4f0e3;}
+  .tm-name{font-family:var(--font-display); font-size:22px; font-weight:700; line-height:1.2; letter-spacing:-0.01em;}
+  .tm-mean{font-size:11px; color:var(--ink-2); line-height:1.55; margin-top:5px;}
+
+  /* lucky */
+  .lucky-cols{display:grid; grid-template-columns:1fr; gap:10px;}
+  @media (min-width:430px){ .lucky-cols{grid-template-columns:1fr 1fr;} }
+  .lucky-col .lk-t{font-size:10px; letter-spacing:.1em; color:var(--ink-3); font-weight:700; margin-bottom:5px;}
+  .swatches{display:flex; gap:6px; flex-wrap:wrap;}
+  .swatch-item{display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:10px; padding:6px 9px; background:#fffdf7; font-size:11.5px; font-weight:600; color:var(--ink); min-width:0;}
+  .swatch-item .sw{width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.12); flex:0 0 auto;}
+  .item-list{margin:0; padding:0; list-style:none;}
+  .item-list li{position:relative; padding:4px 0 4px 15px; font-size:12px; line-height:1.55; color:var(--ink-2);}
+  .item-list li::before{content:"\2726"; position:absolute; left:0; top:4px; color:var(--gold); font-size:9px;}
+
+  .disclaimer{
+    margin:18px 0 0; padding:11px 13px; border:1px dashed rgba(166,43,31,.42); border-radius:12px;
+    background:rgba(166,43,31,.045); font-size:11.5px; line-height:1.68; color:var(--ink-2); text-align:center;
+  }
+  .disclaimer b{color:var(--seal);}
+  .hero .emblem{width:152px; height:152px;}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="masthead">
+          <span>VOL. 18 &middot; 陰陽</span>
+          <span class="m-right">사주 &middot; 음양오행 &middot; 청구표</span>
+        </div>
+
+        <div class="hero">
+          <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="음양오행 문양">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(169,123,44,.45)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(169,123,44,.28)" stroke-width="1" stroke-dasharray="1 5"/>
+            <g stroke="rgba(84,60,36,.28)" stroke-width="1.2">
+              <line x1="100" y1="15" x2="100" y2="25"/><line x1="142" y1="27" x2="137" y2="36"/>
+              <line x1="173" y1="58" x2="164" y2="63"/><line x1="185" y1="100" x2="175" y2="100"/>
+              <line x1="173" y1="142" x2="164" y2="137"/><line x1="142" y1="173" x2="137" y2="164"/>
+              <line x1="100" y1="185" x2="100" y2="175"/><line x1="58" y1="173" x2="63" y2="164"/>
+              <line x1="27" y1="142" x2="36" y2="137"/><line x1="15" y1="100" x2="25" y2="100"/>
+              <line x1="27" y1="58" x2="36" y2="63"/><line x1="58" y1="27" x2="63" y2="36"/>
+            </g>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="rgba(169,123,44,.3)" stroke-width="1" stroke-dasharray="1.5 5"/>
+            <g transform="rotate(-4 100 100)">
+              <circle cx="100" cy="100" r="44" fill="#fbf5e8" stroke="#a97b2c" stroke-width="1.2"/>
+              <path d="M100 56 A44 44 0 0 0 100 144 A22 22 0 0 0 100 100 A22 22 0 0 1 100 56 Z" fill="#a62b1f"/>
+              <path d="M100 56 A44 44 0 0 1 100 144 A22 22 0 0 1 100 100 A22 22 0 0 0 100 56 Z" fill="#3a6594"/>
+              <circle cx="100" cy="78" r="6.5" fill="#3a6594"/>
+              <circle cx="100" cy="122" r="6.5" fill="#a62b1f"/>
+              <text x="66" y="104" text-anchor="middle" font-family="'Hahmlet','Noto Serif CJK KR','Nanum Myeongjo',serif" font-size="11" font-weight="700" fill="#fdf3dd">陰</text>
+              <text x="134" y="104" text-anchor="middle" font-family="'Hahmlet','Noto Serif CJK KR','Nanum Myeongjo',serif" font-size="11" font-weight="700" fill="#fdf3dd">陽</text>
+            </g>
+            <text x="38" y="44" text-anchor="middle" font-family="'Hahmlet','Noto Serif CJK KR',serif" font-size="12" font-weight="700" fill="#a02d5a">女</text>
+            <text x="162" y="44" text-anchor="middle" font-family="'Hahmlet','Noto Serif CJK KR',serif" font-size="12" font-weight="700" fill="#1e3f65">男</text>
+          </svg>
+          <div class="kicker">Saju Yin &amp; Yang &middot; Baby Gender</div>
+          <h1>공주님 기운일까,<br><em>왕자님 기운</em>일까?</h1>
+          <p class="lede">엄마&middot;아빠 생년월일의 음양 비율과 오행 분포, 전통 청구표(청궁도)까지 합쳐 아기천사의 기운을 가늠해 보는 재미 테스트예요.</p>
+        </div>
+
+        <form class="form-card" id="genderForm" novalidate>
+          <div class="field">
+            <div class="field-label"><span class="num">01</span> 엄마 생년월일 <small>Mother</small></div>
+            <div class="seg seg-cal" id="momCal" role="group" aria-label="엄마 달력 종류 선택">
+              <button type="button" class="seg-btn on" data-cal="solar" aria-pressed="true">양력 <small>陽曆</small></button>
+              <button type="button" class="seg-btn" data-cal="lunar" aria-pressed="false">음력 <small>陰曆</small></button>
+            </div>
+            <div class="date-row" style="margin-top:7px;">
+              <select id="momYear" aria-label="엄마 출생 연도"></select>
+              <select id="momMonth" aria-label="엄마 출생 월"></select>
+              <select id="momDay" aria-label="엄마 출생 일"></select>
+            </div>
+            <p class="err" id="momErr" hidden>엄마 생년월일을 모두 선택해 주세요.</p>
+            <p class="hint">음력을 고르면 윤달은 월 목록에 따로 표시돼요.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">02</span> 아빠 생년월일 <small>선택 &middot; Optional</small></div>
+            <div class="seg seg-cal" id="dadCal" role="group" aria-label="아빠 달력 종류 선택">
+              <button type="button" class="seg-btn on" data-cal="solar" aria-pressed="true">양력 <small>陽曆</small></button>
+              <button type="button" class="seg-btn" data-cal="lunar" aria-pressed="false">음력 <small>陰曆</small></button>
+            </div>
+            <div class="date-row" style="margin-top:7px;">
+              <select id="dadYear" aria-label="아빠 출생 연도"></select>
+              <select id="dadMonth" aria-label="아빠 출생 월"></select>
+              <select id="dadDay" aria-label="아빠 출생 일"></select>
+            </div>
+            <p class="err" id="dadErr" hidden>아빠 생년월일은 년&middot;월&middot;일을 모두 고르거나 비워 주세요.</p>
+            <p class="hint">모르거나 비워 두면 엄마 사주만으로 풀어요. 넣으면 음양&middot;오행을 함께 합산해 확률이 더 정교해져요.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">03</span> 임신 예정&middot;현재 연&middot;월 <small>선택 &middot; Optional</small></div>
+            <div class="date-row" style="grid-template-columns:1fr 1fr;">
+              <select id="conYear" aria-label="임신 연도"></select>
+              <select id="conMonth" aria-label="임신 월"></select>
+            </div>
+            <p class="err" id="conErr" hidden>임신 연&middot;월은 둘 다 고르거나 비워 주세요.</p>
+            <p class="hint">비워 두면 오늘 달을 기준으로 참고해요. 전통 청구표와 월운 기운에 쓰여요.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">04</span> 기준 선택 <small>나이 &middot; 달력</small></div>
+            <div class="hint" style="margin:0 2px 5px;">엄마 나이 기준</div>
+            <div class="seg" id="ageSeg" role="group" aria-label="엄마 나이 기준 선택">
+              <button type="button" class="seg-btn" data-age="man" aria-pressed="true">만 나이 <small>표 조회 +1</small></button>
+              <button type="button" class="seg-btn" data-age="se" aria-pressed="false">세는나이 <small>음력 연도 기준</small></button>
+            </div>
+            <div class="hint" style="margin:11px 2px 5px;">임신 월 기준</div>
+            <div class="seg" id="monthSeg" role="group" aria-label="임신 월 기준 선택">
+              <button type="button" class="seg-btn" data-month="lunar" aria-pressed="true">음력으로 변환 <small>전통 방식</small></button>
+              <button type="button" class="seg-btn" data-month="solar" aria-pressed="false">양력 그대로 <small>간단 조회</small></button>
+            </div>
+            <p class="hint">전통 청구표는 음력 나이(세는나이)와 음력 월로 보는 표예요. 만 나이를 고르면 +1 해서 표에 맞춰요.</p>
+          </div>
+
+          <button class="btn-primary" id="submitBtn" type="submit">
+            <span>공주님? 왕자님? 기운 풀어보기</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="#fff7e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="privacy-note">입력한 정보는 이 화면 안에서만 계산되고 서버로 저장&middot;전송되지 않아요.</p>
+        </form>
+
+        <!-- ===== ① 시작 화면 하단 AD 배너 자리 ===== -->
+        <div class="adslot" id="startAd" role="complementary" aria-label="시작 화면 하단 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result" hidden>
+        <div class="report-head">
+          <div class="mast">SAJU REPORT &middot; 陰陽 兒夢</div>
+          <h2 class="report-title" id="reportTitle"></h2>
+          <div class="seal-stamp" id="sealStamp" aria-hidden="true">兒</div>
+          <div class="meta-row" id="metaRow"></div>
+        </div>
+
+        <!-- 01 부모 사주 · 음양오행 -->
+        <section class="sec" aria-labelledby="h-parents">
+          <div class="sec-head">
+            <span class="sec-no">01</span>
+            <h3 id="h-parents">부모 사주와 음양오행</h3>
+            <span class="sec-hj">父母 &middot; 陰陽五行</span>
+          </div>
+          <p class="sec-sub">엄마(그리고 아빠)의 생년월일로 사주 세 기둥을 뽑고, 천간&middot;지지 여섯 글자씩의 음기(陰)와 양기(陽), 오행 분포를 세어요.</p>
+          <div class="parents-grid" id="parentsPillars"></div>
+          <div class="info-card" id="yinYangCard"></div>
+          <div class="info-card" id="elemCard"></div>
+        </section>
+
+        <!-- ===== ② 부모 사주 · 음양오행 아래 AD 배너 자리 ===== -->
+        <div class="adslot" id="parentsAd" role="complementary" aria-label="부모 사주 아래 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">부모 사주 아래 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <!-- 02 성별 예측 확률 -->
+        <section class="sec" aria-labelledby="h-gauge">
+          <div class="sec-head">
+            <span class="sec-no">02</span>
+            <h3 id="h-gauge">공주님 기운 vs 왕자님 기운</h3>
+            <span class="sec-hj">陰陽 占</span>
+          </div>
+          <p class="sec-sub">음양 비율&middot;오행 분포&middot;부모 일간&middot;전통 청구표를 합산해 아기천사의 기운을 확률 게이지로 풀었어요.</p>
+          <div class="gauge-hero" id="gaugeCard">
+            <div class="gauge-top">
+              <div class="g-side princess">
+                <div class="g-lab">공주님 기운</div>
+                <div class="g-num"><b id="girlPct">-</b><span>%</span></div>
+              </div>
+              <div class="g-vs">vs</div>
+              <div class="g-side prince">
+                <div class="g-lab">왕자님 기운</div>
+                <div class="g-num"><b id="boyPct">-</b><span>%</span></div>
+              </div>
+            </div>
+            <div class="gauge-track" role="img" id="gaugeTrack" aria-label="공주님 기운과 왕자님 기운 확률 게이지">
+              <div class="gp" id="gaugeGirlBar"></div>
+              <div class="gb" id="gaugeBoyBar"></div>
+              <div class="mid-mark"></div>
+            </div>
+            <div class="gauge-caption"><span>공주님 기운</span><span>50% 기준</span><span>왕자님 기운</span></div>
+          </div>
+          <p class="verdict-line" id="verdictLine"></p>
+          <div class="info-card" id="breakdownCard"></div>
+          <div class="info-card" id="cheongguCard"></div>
+        </section>
+
+        <!-- ===== ③ 확률 게이지 아래 AD 배너 자리 ===== -->
+        <div class="adslot" id="gaugeAd" role="complementary" aria-label="확률 게이지 아래 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">확률 게이지 아래 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <!-- 03 아기 예상 성향 -->
+        <section class="sec" aria-labelledby="h-baby">
+          <div class="sec-head">
+            <span class="sec-no">03</span>
+            <h3 id="h-baby">아기 예상 성향</h3>
+            <span class="sec-hj">氣質</span>
+          </div>
+          <p class="sec-sub">부모 사주에서 가장 두터운 오행과 예측된 기운을 바탕으로 아기천사의 기질을 미리 그려 보았어요.</p>
+          <div class="baby-card" id="babyCard"></div>
+        </section>
+
+        <!-- 04 태명 추천 -->
+        <section class="sec" aria-labelledby="h-name">
+          <div class="sec-head">
+            <span class="sec-no">04</span>
+            <h3 id="h-name">태명 추천 3개</h3>
+            <span class="sec-hj">胎名</span>
+          </div>
+          <p class="sec-sub">아기천사의 오행 기운과 예측된 기운에 어울리는 예쁜 한글&middot;감성 태명을 골라 보았어요.</p>
+          <div class="taemyeong-grid" id="taemyeongList"></div>
+          <p class="card-note" id="taemyeongNote"></p>
+        </section>
+
+        <!-- ===== ④ 태명 추천 아래 AD 배너 자리 ===== -->
+        <div class="adslot" id="babyAd" role="complementary" aria-label="태명 추천 아래 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">태명 추천 아래 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <!-- 05 어울리는 컬러·소품 -->
+        <section class="sec" aria-labelledby="h-lucky">
+          <div class="sec-head">
+            <span class="sec-no">05</span>
+            <h3 id="h-lucky">어울리는 컬러&middot;소품</h3>
+            <span class="sec-hj">幸運</span>
+          </div>
+          <p class="sec-sub">아기천사의 기운을 북돋는 컬러와 태교&middot;출산 준비에 곁들이기 좋은 소품이에요.</p>
+          <div class="info-card" id="luckyCard"></div>
+        </section>
+
+        <p class="disclaimer" id="disclaimer"><b>안내</b> · 본 테스트는 사주·음양오행과 전통 민속을 바탕으로 한 재미용 콘텐츠이며, 의학적 성별 판별과는 무관합니다.</p>
+
+        <div class="actions">
+          <button class="btn-copy" id="copyBtn" type="button">결과 공유하기 &middot; URL 복사</button>
+          <button class="btn-ghost" id="retryBtn" type="button">다시 보기</button>
+        </div>
+
+        <details class="copy-plain" id="copyDetails">
+          <summary>결과 텍스트 펼쳐서 직접 복사하기</summary>
+          <pre id="summaryText" tabindex="0" aria-label="복사할 결과 텍스트"></pre>
+          <p class="copy-tip">복사 버튼이 동작하지 않는 앱에서는 이 텍스트를 길게 눌러 '모두 선택 &rarr; 복사'할 수 있어요.</p>
+        </details>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="saju-pregnancy.html">
+              <span class="rec-t"><b>사주&middot;오행 임신운 &amp; 아기천사 테스트</b><span>자식궁과 2027 세운으로 보는 임신운 황금기와 태몽</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="saju-match.html">
+              <span class="rec-t"><b>사주&middot;오행 케미 궁합 테스트</b><span>두 사람의 사주로 보는 궁합 점수와 케미</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="saju-2027.html">
+              <span class="rec-t"><b>2027 사주&middot;오행 신년운세</b><span>내 사주팔자와 2027 정미년 맞춤 운세</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="newyear-fortune.html">
+              <span class="rec-t"><b>2027 내 새해 럭키 키워드 &amp; 부적</b><span>5가지 부적 유형으로 보는 2027 키워드</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ===== ⑤ 결과 맨 아래 AD 배너 자리 ===== -->
+        <div class="adslot" id="bottomAd" role="complementary" aria-label="결과 맨 아래 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 맨 아래 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미와 참고를 위한 전통 명리&middot;민속 해석입니다. 과학적 검증이나 의학적 성별 판별이 아니에요.<br>
+        사주는 율리우스 적일(JDN) 60갑자 공식과 절입일 근사로 계산하고, 음력은 한국천문연구원 음양력 기준 표로 변환해요. 입력한 정보는 이 화면 밖으로 나가지 않아요.<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과와 URL을 복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ======================= 기본 상수 ======================= */
+  var STEMS = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  var STEMS_KO = ["갑","을","병","정","무","기","경","신","임","계"];
+  var BRANCHES = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var BRANCHES_KO = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  var STEM_ELEM = [0,0,1,1,2,2,3,3,4,4];
+  var BRANCH_ELEM = [4,2,0,0,2,1,1,2,3,3,2,4];
+  var BRANCH_MAIN = [9,5,0,1,4,2,3,5,6,7,4,8];
+
+  var ELEMS = [
+    { key:"mok", hj:"木", ko:"목", name:"나무", color:"#4f8a5d", ink:"#285336" },
+    { key:"hwa", hj:"火", ko:"화", name:"불", color:"#c74a33", ink:"#8a2317" },
+    { key:"to", hj:"土", ko:"토", name:"흙", color:"#bd8c3c", ink:"#74501a" },
+    { key:"geum", hj:"金", ko:"금", name:"쇠", color:"#808899", ink:"#474e61" },
+    { key:"su", hj:"水", ko:"수", name:"물", color:"#3a6594", ink:"#1e3f65" }
+  ];
+
+  /* 전통 청구표(청나라 태아성별표) — 18~45세 × 음력 1~12월, B=왕자님(남아) G=공주님(여아) */
+  var CHONGGU = [
+    "GBGBBBBBBBBB",
+    "BGBGGBBBBBGG",
+    "GBGBBBBBBGBB",
+    "BGGGGGGGGGGG",
+    "GBBGBGGBGGGG",
+    "BBGBBGBGBBBG",
+    "BGBBGBBGGGGG",
+    "GBBGGBGBBBBB",
+    "BGBGGBGBGGGG",
+    "GBGBGGBBBBGB",
+    "BGBGGGBBBBGG",
+    "GBGGBBBBBGGG",
+    "BGGGGGGGGGBB",
+    "BGBGGGGGGGGB",
+    "BGBGGGGGGGGB",
+    "GBGBGGGBGGGB",
+    "BGBGGGGGGGBB",
+    "BBGBGGGBGGBB",
+    "GBBGBGGGBBBB",
+    "BGBBGBGBGBGB",
+    "GBGBBGBGBGBG",
+    "BGBBBGGBGBGG",
+    "GBGBGBBGBGBG",
+    "BGBGBGBBGBGB",
+    "GBGBGBGBBGBG",
+    "BGBGBGBGBBBB",
+    "BBGBBBGBGBGG",
+    "GBBGGGBGBGBB"
+  ];
+
+  var BABY_TRAIT = [
+    { title:"호기심 많은 새싹 기질", tagline:"쑥쑥 자라고 궁금한 게 많은 아이", keywords:["호기심","성장","도전"],
+      desc:"새로운 것을 배우는 걸 즐기고 낯선 곳에서도 금세 적응하는 기질이에요. 질문이 많은 만큼 함께 찾아보는 시간을 늘려 주면 재능이 쑥쑥 자라요.",
+      tip:"초록빛 그림책과 바깥 산책으로 호기심을 채워 주세요. 스스로 해 보게 기다려 주는 것이 가장 좋은 밑거름이 돼요." },
+    { title:"햇살 같은 표현 기질", tagline:"웃음과 말이 많은 활발한 아이", keywords:["활발","표현","열정"],
+      desc:"기쁨을 크게 표현하고 사람을 웃게 하는 힘이 있어요. 감정이 솟구칠 때 차분히 들어주고 말로 풀어 주게 하면 표현력이 더 반짝여요.",
+      tip:"따뜻한 조명 아래서 낮잠 전 노래를 불러 주세요. 기분이 오르면 춤추고 노래하는 시간을 마음껏 즐기게 해 주세요." },
+    { title:"포근한 안정 기질", tagline:"천천히 익어 가는 든든한 아이", keywords:["포근","안정","신뢰"],
+      desc:"낯을 가리지만 한 번 마음을 열면 정이 깊고 주변을 잘 챙기는 기질이에요. 일정한 생활 리듬이 안정감을 키워 주고 의젓한 아이로 자라요.",
+      tip:"노란빛&middot;황토빛 소품과 규칙적인 식사&middot;수면 리듬이 잘 맞아요. 손으로 만지는 촉감 놀이를 좋아해요." },
+    { title:"반짝이는 정리 기질", tagline:"원하는 것이 분명하고 의젓한 아이", keywords:["단단","정리","집중"],
+      desc:"좋아하는 것과 싫어하는 것이 분명하고 한 가지에 집중하는 힘이 좋아요. 예민해질 땐 부드럽게 안아 주는 말이 큰 힘이 돼요.",
+      tip:"흰색&middot;은빛&middot;파스텔 소품이 잘 어울려요. 정돈된 공간과 좋아하는 물건 하나 곁에 두기로 안심감을 주세요." },
+    { title:"총명한 감수성 기질", tagline:"눈치 빠르고 마음이 깊은 아이", keywords:["총명","감수성","상상력"],
+      desc:"주변을 잘 관찰하고 사람의 마음을 잘 읽는 기질이에요. 조용한 시간과 독서&middot;음악 같은 자극이 상상력을 키워 주고 마음을 편안하게 해요.",
+      tip:"파랑&middot;하늘색 소품, 물가 산책, 잔잔한 음악이 잘 어울려요. 잠들기 전 조용히 마음을 가라앉히는 시간을 주세요." }
+  ];
+
+  /* 태명 풀 — 오행별 / 예측 기운별 / 감성 한글 */
+  var TM_ELEM = [
+    [ {n:"새싹이", m:"쑥쑥 자라라는 새싹 같은 기운"}, {n:"하람", m:"하늘처럼 넓고 푸르게 자라라는 뜻"}, {n:"라온", m:"즐겁고 행복하게 크라는 우리말"}, {n:"그루", m:"큰 나무 그루처럼 든든하게"} ],
+    [ {n:"햇살이", m:"따뜻한 햇살처럼 주변을 밝히라는 뜻"}, {n:"온유", m:"따뜻하고 온화한 아이로 크라는 뜻"}, {n:"홍시", m:"가을 햇살처럼 달콤하게 익으라는 뜻"}, {n:"노을이", m:"따뜻한 노을처럼 정다운 아이"} ],
+    [ {n:"도담", m:"야무지고 든든하게 자라라는 순우리말"}, {n:"콩이", m:"동글동글 콩처럼 건강하게 크라는 뜻"}, {n:"보듬", m:"포근히 안아 주는 마음이 큰 아이"}, {n:"해오름", m:"새로운 아침처럼 힘차게 자라라는 뜻"} ],
+    [ {n:"별이", m:"반짝반짝 빛나는 아이로 크라는 뜻"}, {n:"슬기", m:"슬기롭게 자라라는 순우리말"}, {n:"은이", m:"은빛처럼 맑고 깨끗한 아이"}, {n:"단단", m:"씩씩하고 단단하게 자라라는 뜻"} ],
+    [ {n:"윤슬", m:"물빛 반짝이는 윤슬처럼 빛나라는 뜻"}, {n:"이슬", m:"맑은 아침 이슬처럼 순수한 아이"}, {n:"하온", m:"하늘처럼 맑고 온화한 아이"}, {n:"몽글이", m:"구름처럼 몽글몽글 포근한 아이"} ]
+  ];
+  var TM_GIRL = [
+    {n:"꽃님이", m:"꽃처럼 예쁘게 자라라는 다정한 태명"}, {n:"달님이", m:"달처럼 환하고 은은한 아이"},
+    {n:"봄이", m:"봄 햇살처럼 따뜻한 아이"}, {n:"공주", m:"우리 집 작은 공주님"},
+    {n:"예솔", m:"예쁘고 푸르게 자라라는 뜻"}, {n:"다온", m:"좋은 일이 다 다가오라는 뜻"}
+  ];
+  var TM_BOY = [
+    {n:"씩씩이", m:"씩씩하게 자라라는 기운찬 태명"}, {n:"튼튼이", m:"건강하게 튼튼히 자라라는 뜻"},
+    {n:"왕자", m:"우리 집 작은 왕자님"}, {n:"준이", m:"반듯하고 준수하게 자라라는 뜻"},
+    {n:"로이", m:"나답게, 바르게 자라라는 뜻"}, {n:"힘찬", m:"힘차고 씩씩한 아이"}
+  ];
+  var TM_GEN = [
+    {n:"세아", m:"세상에서 가장 사랑스러운 아이"}, {n:"아린", m:"아름답고 곱게 자라라는 뜻"},
+    {n:"보람", m:"살아가는 보람이 가득하라는 뜻"}, {n:"다은", m:"다정하고 은은한 아이"},
+    {n:"온누리", m:"온 세상을 품는 큰 아이"}, {n:"소율", m:"소중하고 율동감 넘치는 아이"}
+  ];
+
+  var LUCKY = [
+    { colors:[ {n:"연두", hex:"#a9c97c"}, {n:"초록", hex:"#4f8a5d"} ], items:["나무 오르골","새싹 모빌","면 손수건"] },
+    { colors:[ {n:"코랄", hex:"#e07a5f"}, {n:"주홍", hex:"#c74a33"} ], items:["해님 모빌","딸랑이","따뜻한 스탠드"] },
+    { colors:[ {n:"황토", hex:"#d9b24a"}, {n:"머스터드", hex:"#bd8c3c"} ], items:["도자기 식기","곡물 인형","흙빛 담요"] },
+    { colors:[ {n:"아이보리", hex:"#e6dfd3"}, {n:"실버", hex:"#c9cbd4"} ], items:["별 모빌","은빛 풍경","오르골"] },
+    { colors:[ {n:"스카이", hex:"#7fb6d8"}, {n:"네이비", hex:"#2f4b74"} ], items:["물결 모빌","구름 담요","유리 장난감"] }
+  ];
+  var ACCENT = {
+    girl: { n:"로즈핑크", hex:"#e889a8", item:"리본 손수건&middot;꽃 머리띠" },
+    boy: { n:"스카이블루", hex:"#6f9fe8", item:"별자리 모빌&middot;작은 공" }
+  };
+
+  /* ======================= 음력 변환 표 (1935~2049) ======================= */
+  var LUNAR_DATA = "193502040001010110110;1936012431001010101110;193702110100100101110;1938013171100100101101;193902190110010010101;194002080110101001010;1941012761101101001010;194202150101101101001;194302050010101101101;1944012640010101011011;194502130001001011101;194602020100100101101;1947012221100100101011;194802100101010010101;1949012971101010010101;195002170101101001010;195102060101101010101;1952012750101011010101;195302140010011011011;195402040001001011011;1955012431001001010111;195602120010100101011;1957013181010100101011;195802190011010010101;195902080011010101010;1960012861010110101010;196102150101010110101;196202050010010110110;1963012541010010101110;196402130101001010111;196502020010100100111;1966012230110100100110;196702090110110010101;1968013070110101010101;196902170010101101010;197002060100110101101;1971012750100101011101;197202150010010101110;197302030101001001110;1974012341101001001101;197502110110100100101;1976013181101010101001;197702180101101010100;197802070110101101010;1979012861001011011010;198002160100101011011;198102050010010011011;1982012541010010011011;198302130101001001011;19840202101011001001011;198502200011010100101;198602090011011010100;1987012961011010110101;198802180001010110110;198902060100101011011;1990012750100100110111;199102150010010010111;199202040011001001011;1993012330110101001010;199402100111010100101;1995013180110110101001;199602190010110101101;199702080001010110110;1998012851001001101110;199902160100100101110;200002050110010010110;2001012441110010010101;200202120110101001010;200302010110110100101;2004012220101101010101;200502090010101101100;2006012971010101011011;200702180001001011101;200802070100100101101;2009012651100100101011;201002140101010010101;201102030101101001010;2012012331011101001010;201302100101101010101;2014013190101010110101;201502190010010111010;201602080101001011011;2017012850101001010111;201802160010100101011;201902050101010010101;2020012541011010010101;202102120011010101010;202202010101011010101;2023012220101010110101;202402100010010110110;2025012961010010101110;202602170101001010111;202702070010100100111;2028012750110100100110;202902130110110010011;203002030010110101010;2031012331010101101010;203202110100101101101;20330131110100101011101;203402190010010101110;203502080101001001101;2036012861101001001101;203702150110100100101;203802040110101010010;2039012451101101010100;204002120101101101010;204102010100101101101;2042012220100101011011;204302100010010011011;2044013071010010010111;204502170101001001011;204602060101100100101;2047012651011010100101;204802140011011010100;204902020101011011010";
+  var LUNAR_ROWS = [];
+  LUNAR_DATA.split(";").forEach(function (s) {
+    var y = parseInt(s.slice(0, 4), 10);
+    LUNAR_ROWS.push({
+      y: y,
+      ny: [y, parseInt(s.slice(4, 6), 10), parseInt(s.slice(6, 8), 10)],
+      leap: parseInt(s.charAt(8), 10),
+      lens: s.slice(9).split("").map(function (c) { return 29 + parseInt(c, 10); })
+    });
+  });
+
+  function jdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+  function jdnToYMD(J) {
+    var a = J + 32044;
+    var b = Math.floor((4 * a + 3) / 146097);
+    var c = a - Math.floor(146097 * b / 4);
+    var dd = Math.floor((4 * c + 3) / 1461);
+    var e = c - Math.floor(1461 * dd / 4);
+    var m = Math.floor((5 * e + 2) / 153);
+    var day = e - Math.floor((153 * m + 2) / 5) + 1;
+    var month = m + 3 - 12 * Math.floor(m / 10);
+    var year = 100 * b + dd - 4800 + Math.floor(m / 10);
+    return { y: year, m: month, d: day };
+  }
+  function lunarRow(ly) {
+    for (var i = 0; i < LUNAR_ROWS.length; i++) if (LUNAR_ROWS[i].y === ly) return LUNAR_ROWS[i];
+    return null;
+  }
+  function lunarSeq(row) {
+    var seq = [];
+    for (var m = 1; m <= 12; m++) {
+      seq.push([m, false]);
+      if (row.leap === m) seq.push([m, true]);
+    }
+    return seq;
+  }
+  function lunarMonthDays(ly, lm, leap) {
+    var row = lunarRow(ly);
+    if (!row) return 0;
+    var seq = lunarSeq(row);
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i][0] === lm && seq[i][1] === !!leap) return row.lens[i];
+    }
+    return 0;
+  }
+  function lunarToSolar(ly, lm, ld, leap) {
+    var row = lunarRow(ly);
+    if (!row) return null;
+    var seq = lunarSeq(row), idx = -1;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i][0] === lm && seq[i][1] === !!leap) { idx = i; break; }
+    }
+    if (idx < 0) return null;
+    if (ld < 1 || ld > row.lens[idx]) return null;
+    var days = 0;
+    for (var j = 0; j < idx; j++) days += row.lens[j];
+    return jdnToYMD(jdn(row.ny[0], row.ny[1], row.ny[2]) + days + (ld - 1));
+  }
+  function solarToLunar(y, m, d) {
+    var J = jdn(y, m, d);
+    for (var i = 0; i < LUNAR_ROWS.length - 1; i++) {
+      var r = LUNAR_ROWS[i], nx = LUNAR_ROWS[i + 1];
+      var a = jdn(r.ny[0], r.ny[1], r.ny[2]);
+      var b = jdn(nx.ny[0], nx.ny[1], nx.ny[2]);
+      if (J >= a && J < b) {
+        var seq = lunarSeq(r), off = J - a;
+        for (var k = 0; k < seq.length; k++) {
+          if (off < r.lens[k]) return { y: r.y, m: seq[k][0], d: off + 1, leap: seq[k][1] };
+          off -= r.lens[k];
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ======================= 사주 계산 ======================= */
+  function tenGod(dayStem, targetStem) {
+    var de = STEM_ELEM[dayStem], te = STEM_ELEM[targetStem];
+    var same = (dayStem % 2) === (targetStem % 2);
+    if (de === te) return same ? "비견" : "겁재";
+    if ((de + 1) % 5 === te) return same ? "식신" : "상관";
+    if ((te + 1) % 5 === de) return same ? "편인" : "정인";
+    if ((de + 2) % 5 === te) return same ? "편재" : "정재";
+    return same ? "편관" : "정관";
+  }
+  function calcSaju(y, m, d) {
+    var termDays = [0, 6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+    var afterTerm = d >= termDays[m];
+    var beforeIpchun = (m < 2) || (m === 2 && d < termDays[2]);
+    var sajuYear = beforeIpchun ? y - 1 : y;
+
+    var yIdx = (((sajuYear - 4) % 60) + 60) % 60;
+    var yStem = yIdx % 10, yBranch = yIdx % 12;
+
+    var effMonth = afterTerm ? m : m - 1;
+    var mSeq;
+    if (effMonth <= 0) mSeq = 11;
+    else if (effMonth === 1) mSeq = 12;
+    else mSeq = effMonth - 1;
+    var mBranch = (mSeq + 1) % 12;
+    var firstMonthStem = ((yStem % 5) * 2 + 2) % 10;
+    var mStem = (firstMonthStem + (mSeq - 1)) % 10;
+
+    var J = jdn(y, m, d);
+    var dayIdx = (((J + 49) % 60) + 60) % 60;
+    var dStem = dayIdx % 10, dBranch = dayIdx % 12;
+
+    var pillars = [
+      { key: "year", stem: yStem, branch: yBranch },
+      { key: "month", stem: mStem, branch: mBranch },
+      { key: "day", stem: dStem, branch: dBranch }
+    ];
+    var counts = [0, 0, 0, 0, 0];
+    pillars.forEach(function (p) {
+      counts[STEM_ELEM[p.stem]]++;
+      counts[BRANCH_ELEM[p.branch]]++;
+    });
+    var total = 12;
+    return {
+      pillars: pillars, counts: counts, total: total,
+      sajuYear: sajuYear, yStem: yStem, yBranch: yBranch,
+      mSeq: mSeq, dStem: dStem, dBranch: dBranch
+    };
+  }
+
+  function countYY(res) {
+    var yang = 0, yin = 0;
+    res.pillars.forEach(function (p) {
+      if (p.stem % 2 === 0) yang++; else yin++;
+      if (p.branch % 2 === 0) yang++; else yin++;
+    });
+    return { yang: yang, yin: yin };
+  }
+
+  /* ======================= 청구표 조회 ======================= */
+  function cheongguLookup(mom, conY, conM, ageMode, monthMode) {
+    var conL = solarToLunar(conY, conM, 15);
+    var momL = solarToLunar(mom.y, mom.m, mom.d);
+    var manAge = conY - mom.y;
+    if (conM < mom.m || (conM === mom.m && 15 < mom.d)) manAge--;
+    var seAge = (conL ? conL.y : conY) - (momL ? momL.y : mom.y) + 1;
+    var tableAge = ageMode === "se" ? seAge : (manAge + 1);
+    var monthForTable = monthMode === "solar" ? conM : (conL ? conL.m : conM);
+    var inRange = tableAge >= 18 && tableAge <= 45 && monthForTable >= 1 && monthForTable <= 12;
+    var cell = inRange ? CHONGGU[tableAge - 18].charAt(monthForTable - 1) : null;
+    return {
+      manAge: manAge, seAge: seAge, tableAge: tableAge,
+      conLunar: conL, momLunar: momL, monthForTable: monthForTable,
+      inRange: inRange, valid: cell === "B" || cell === "G", boy: cell === "B"
+    };
+  }
+
+  /* ======================= DOM · 폼 ======================= */
+  var $ = function (id) { return document.getElementById(id); };
+  var screenStart = $("screen-start"), screenResult = $("screen-result");
+  var momYear = $("momYear"), momMonth = $("momMonth"), momDay = $("momDay");
+  var dadYear = $("dadYear"), dadMonth = $("dadMonth"), dadDay = $("dadDay");
+  var conYear = $("conYear"), conMonth = $("conMonth");
+  var momErr = $("momErr"), dadErr = $("dadErr"), conErr = $("conErr");
+  var ageBtns = Array.prototype.slice.call(document.querySelectorAll("#ageSeg .seg-btn"));
+  var monthBtns = Array.prototype.slice.call(document.querySelectorAll("#monthSeg .seg-btn"));
+  var toastTimer = null;
+  var current = null;
+  var PAGE_URL = "https://jrumj27.github.io/saju-baby-gender.html";
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function getCal(prefix) {
+    var root = prefix === "mom" ? $("momCal") : $("dadCal");
+    var on = root.querySelector(".seg-btn.on");
+    return on ? on.getAttribute("data-cal") : "solar";
+  }
+  function setCal(prefix, cal) {
+    var root = prefix === "mom" ? $("momCal") : $("dadCal");
+    var btns = Array.prototype.slice.call(root.querySelectorAll(".seg-btn"));
+    btns.forEach(function (b) {
+      var on = b.getAttribute("data-cal") === cal;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var ySel = prefix === "mom" ? momYear : dadYear;
+    var mSel = prefix === "mom" ? momMonth : dadMonth;
+    fillMonths(mSel, ySel.value ? parseInt(ySel.value, 10) : null, cal, mSel.value);
+    fillDays(prefix, null);
+  }
+  function getSeg(btns) {
+    var on = btns.filter(function (b) { return b.classList.contains("on"); })[0];
+    return on ? on.getAttribute("data-age") || on.getAttribute("data-month") : null;
+  }
+  function setSeg(btns, attr, val) {
+    btns.forEach(function (b) {
+      var on = b.getAttribute(attr) === val;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function fillYears(sel, from, to, placeholder) {
+    sel.innerHTML = "";
+    var p = document.createElement("option");
+    p.value = ""; p.textContent = placeholder; p.disabled = true; p.selected = true;
+    sel.appendChild(p);
+    for (var y = from; y <= to; y++) {
+      var o = document.createElement("option");
+      o.value = String(y); o.textContent = y + "년";
+      sel.appendChild(o);
+    }
+    sel.value = "";
+  }
+  function fillMonths(sel, year, cal, preferred) {
+    sel.innerHTML = "";
+    var p = document.createElement("option");
+    p.value = ""; p.textContent = "월"; p.disabled = true; p.selected = true;
+    sel.appendChild(p);
+    var opts = [];
+    if (cal === "lunar" && year) {
+      var row = lunarRow(year);
+      for (var m = 1; m <= 12; m++) {
+        opts.push({ v: String(m), t: m + "월" });
+        if (row && row.leap === m) opts.push({ v: m + "L", t: "윤" + m + "월" });
+      }
+    } else {
+      for (var mm = 1; mm <= 12; mm++) opts.push({ v: String(mm), t: mm + "월" });
+    }
+    opts.forEach(function (o) {
+      var el = document.createElement("option");
+      el.value = o.v; el.textContent = o.t;
+      sel.appendChild(el);
+    });
+    var ok = false;
+    opts.forEach(function (o) { if (o.v === preferred) ok = true; });
+    sel.value = ok ? preferred : "";
+  }
+  function fillDays(prefix, preferred) {
+    var ySel = prefix === "mom" ? momYear : dadYear;
+    var mSel = prefix === "mom" ? momMonth : dadMonth;
+    var dSel = prefix === "mom" ? momDay : dadDay;
+    var cal = getCal(prefix);
+    dSel.innerHTML = "";
+    var p = document.createElement("option");
+    p.value = ""; p.textContent = "일"; p.disabled = true; p.selected = true;
+    dSel.appendChild(p);
+    var y = parseInt(ySel.value, 10), mv = mSel.value;
+    if (!y || !mv) { dSel.value = ""; return; }
+    var max;
+    if (cal === "lunar") {
+      var leap = mv.charAt(mv.length - 1) === "L";
+      var m = parseInt(mv, 10);
+      max = lunarMonthDays(y, m, leap);
+      if (!max) { dSel.value = ""; return; }
+    } else {
+      max = new Date(y, parseInt(mv, 10), 0).getDate();
+    }
+    var prev = preferred ? parseInt(preferred, 10) : null;
+    if (prev && prev > max) prev = max;
+    for (var d = 1; d <= max; d++) {
+      var od = document.createElement("option");
+      od.value = String(d); od.textContent = d + "일";
+      dSel.appendChild(od);
+    }
+    dSel.value = prev ? String(prev) : "";
+  }
+
+  (function initForm() {
+    fillYears(momYear, 1940, 2012, "년도"); fillYears(dadYear, 1940, 2012, "년도");
+    fillMonths(momMonth, null, "solar", null); fillMonths(dadMonth, null, "solar", null);
+    fillDays("mom", null); fillDays("dad", null);
+    fillYears(conYear, 2015, 2035, "연도 (선택)");
+    conMonth.innerHTML = "";
+    var pc = document.createElement("option");
+    pc.value = ""; pc.textContent = "월 (선택)"; pc.disabled = true; pc.selected = true;
+    conMonth.appendChild(pc);
+    for (var m = 1; m <= 12; m++) {
+      var om = document.createElement("option");
+      om.value = String(m); om.textContent = m + "월";
+      conMonth.appendChild(om);
+    }
+    conMonth.value = "";
+
+    /* 기본 선택: 만 나이 + 음력 변환 (전통 방식) */
+    setSeg(ageBtns, "data-age", "man");
+    setSeg(monthBtns, "data-month", "lunar");
+
+    ["momCal", "dadCal"].forEach(function (id) {
+      var root = $(id), prefix = id === "momCal" ? "mom" : "dad";
+      Array.prototype.slice.call(root.querySelectorAll(".seg-btn")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          setCal(prefix, b.getAttribute("data-cal"));
+          if (prefix === "mom") momErr.hidden = true; else dadErr.hidden = true;
+        });
+      });
+    });
+    momYear.addEventListener("change", function () {
+      fillMonths(momMonth, parseInt(momYear.value, 10) || null, getCal("mom"), null);
+      fillDays("mom", null); momErr.hidden = true;
+    });
+    momMonth.addEventListener("change", function () { fillDays("mom", null); momErr.hidden = true; });
+    momDay.addEventListener("change", function () { momErr.hidden = true; });
+    dadYear.addEventListener("change", function () {
+      fillMonths(dadMonth, parseInt(dadYear.value, 10) || null, getCal("dad"), null);
+      fillDays("dad", null); dadErr.hidden = true;
+    });
+    dadMonth.addEventListener("change", function () { fillDays("dad", null); dadErr.hidden = true; });
+    dadDay.addEventListener("change", function () { dadErr.hidden = true; });
+    conYear.addEventListener("change", function () { conErr.hidden = true; });
+    conMonth.addEventListener("change", function () { conErr.hidden = true; });
+
+    ageBtns.forEach(function (b) {
+      b.addEventListener("click", function () { setSeg(ageBtns, "data-age", b.getAttribute("data-age")); });
+    });
+    monthBtns.forEach(function (b) {
+      b.addEventListener("click", function () { setSeg(monthBtns, "data-month", b.getAttribute("data-month")); });
+    });
+  })();
+
+  function readPerson(prefix) {
+    var ySel = prefix === "mom" ? momYear : dadYear;
+    var mSel = prefix === "mom" ? momMonth : dadMonth;
+    var dSel = prefix === "mom" ? momDay : dadDay;
+    if (!ySel.value || !mSel.value || !dSel.value) return null;
+    var y = parseInt(ySel.value, 10);
+    var mv = mSel.value;
+    var leap = mv.charAt(mv.length - 1) === "L";
+    var m = parseInt(mv, 10);
+    var d = parseInt(dSel.value, 10);
+    var cal = getCal(prefix);
+    var solar = { y: y, m: m, d: d };
+    if (cal === "lunar") {
+      solar = lunarToSolar(y, m, d, leap);
+      if (!solar) return { invalid: true };
+    }
+    return { y: solar.y, m: solar.m, d: solar.d, cal: cal, lunar: cal === "lunar" ? { y: y, m: m, d: d, leap: leap } : null };
+  }
+  function birthText(p) {
+    if (p.cal === "lunar" && p.lunar) {
+      return "음력 " + p.lunar.y + "." + pad2(p.lunar.m) + "." + pad2(p.lunar.d) + (p.lunar.leap ? " (윤달)" : "") +
+        " → 양력 " + p.y + "." + pad2(p.m) + "." + pad2(p.d);
+    }
+    return p.y + "." + pad2(p.m) + "." + pad2(p.d) + " (양력)";
+  }
+
+  /* ======================= 렌더링 ======================= */
+  function pillars3HTML(res) {
+    var labels = ["년주", "월주", "일주"];
+    var hjLabels = ["年柱", "月柱", "日柱"];
+    var html = "";
+    res.pillars.forEach(function (p, idx) {
+      var isDay = idx === 2;
+      var se = STEM_ELEM[p.stem], be = BRANCH_ELEM[p.branch];
+      var sten = isDay ? "일간" : tenGod(res.dStem, p.stem);
+      var bten = tenGod(res.dStem, BRANCH_MAIN[p.branch]);
+      html += '<div class="pillar' + (isDay ? " is-day" : "") + '">';
+      html += '<div class="pillar-label">' + labels[idx] + "<span>" + hjLabels[idx] + "</span></div>";
+      html += '<div class="glyph"><div class="hj">' + STEMS[p.stem] + '</div><div class="ko">' + STEMS_KO[p.stem] + "</div>" +
+        '<span class="badge el-' + ELEMS[se].key + '">' + ELEMS[se].hj + " " + ELEMS[se].ko + "</span>" +
+        '<span class="ten">' + sten + "</span></div>";
+      html += '<div class="glyph"><div class="hj">' + BRANCHES[p.branch] + '</div><div class="ko">' + BRANCHES_KO[p.branch] + "</div>" +
+        '<span class="badge el-' + ELEMS[be].key + '">' + ELEMS[be].hj + " " + ELEMS[be].ko + "</span>" +
+        '<span class="ten">' + bten + "</span></div>";
+      html += "</div>";
+    });
+    return html;
+  }
+
+  function computeAnalysis(mom, dad, conY, conM, ageMode, monthMode) {
+    var momRes = calcSaju(mom.y, mom.m, mom.d);
+    var dadRes = dad ? calcSaju(dad.y, dad.m, dad.d) : null;
+    var momYY = countYY(momRes), dadYY = dadRes ? countYY(dadRes) : { yang: 0, yin: 0 };
+    var yang = momYY.yang + dadYY.yang, yin = momYY.yin + dadYY.yin;
+    var totalYY = yang + yin;
+    var yangPct = totalYY ? (yang / totalYY) * 100 : 50;
+
+    var c = [0, 0, 0, 0, 0];
+    for (var i = 0; i < 5; i++) c[i] = momRes.counts[i] + (dadRes ? dadRes.counts[i] : 0);
+    var totalEl = c.reduce(function (a, b) { return a + b; }, 0);
+    var yangElem = c[0] * 0.7 + c[1] * 1.0;   /* 목·화 = 양(陽) 쪽 기운 */
+    var yinElem = c[3] * 0.7 + c[4] * 1.0;    /* 금·수 = 음(陰) 쪽 기운 (대칭 가중치) */
+
+    var cg = cheongguLookup(mom, conY, conM, ageMode, monthMode);
+
+    var momDayYang = (momRes.dStem % 2 === 0);
+    var dadDayYang = dadRes ? (dadRes.dStem % 2 === 0) : null;
+
+    var cYY = (yangPct - 50) * 0.30;
+    var cElem = totalEl ? ((yangElem - yinElem) / totalEl) * 18 : 0;
+    var cMom = momDayYang ? 3 : -3;
+    var cDad = dadRes ? (dadDayYang ? 2 : -2) : 0;
+    var cCheong = cg.valid ? (cg.boy ? 7 : -7) : 0;
+
+    var rawBoy = 50 + cYY + cElem + cMom + cDad + cCheong;
+    var clampedBoy = Math.max(15, Math.min(85, rawBoy));
+    var boyPct = Math.round(clampedBoy);
+    var girlPct = 100 - boyPct;
+
+    var seedStr = [mom.y, mom.m, mom.d, dad ? dad.y + "" + dad.m + "" + dad.d : "x", conY, conM, ageMode, monthMode, boyPct].join("-");
+    var seed = 7;
+    for (var si = 0; si < seedStr.length; si++) seed = (seed * 31 + seedStr.charCodeAt(si)) % 100000007;
+
+    /* 50:50 동률이면 seed로 기운을 살짝 기울여 태명·소품이 팽팽해도 한쪽으로 정리되게 */
+    var leanKey = boyPct > 50 ? "boy" : (girlPct > 50 ? "girl" : (seed % 2 === 0 ? "boy" : "girl"));
+
+    /* 아기 기운 오행: 합산 오행 최다 + 예측 기운 순서로 동점 보정 */
+    var order = leanKey === "boy" ? [1, 0, 2, 3, 4] : [4, 3, 2, 0, 1];
+    var maxC = Math.max.apply(null, c);
+    var babyElem = order.filter(function (e) { return c[e] === maxC; })[0];
+    if (babyElem === undefined) babyElem = order[0];
+
+    var p1 = TM_ELEM[babyElem][seed % TM_ELEM[babyElem].length];
+    var leanPool = leanKey === "boy" ? TM_BOY : TM_GIRL;
+    var p2 = leanPool[Math.floor(seed / 3) % leanPool.length];
+    var p3 = TM_GEN[Math.floor(seed / 7) % TM_GEN.length];
+    var picks = [];
+    function addPick(p, cls, tag) {
+      for (var pi = 0; pi < picks.length; pi++) if (picks[pi].name === p.n) return false;
+      picks.push({ name: p.n, meaning: p.m, cls: cls, tag: tag });
+      return true;
+    }
+    addPick(p1, "elem", ELEMS[babyElem].hj + " " + ELEMS[babyElem].ko + " 기운 태명");
+    if (!addPick(p2, leanKey === "boy" ? "boy" : "girl", leanKey === "boy" ? "왕자님 감성 태명" : "공주님 감성 태명")) {
+      for (var li = 0; li < leanPool.length; li++) { if (addPick(leanPool[li], leanKey === "boy" ? "boy" : "girl", "감성 태명")) break; }
+    }
+    if (!addPick(p3, "gen", "감성 한글 태명")) {
+      for (var gi = 0; gi < TM_GEN.length; gi++) { if (addPick(TM_GEN[gi], "gen", "감성 한글 태명")) break; }
+    }
+
+    var lk = LUCKY[babyElem];
+    var accent = ACCENT[leanKey];
+    var items = [];
+    items.push(lk.items[seed % lk.items.length]);
+    var second = lk.items[(seed + 1) % lk.items.length];
+    if (second !== items[0]) items.push(second); else items.push(lk.items[(seed + 2) % lk.items.length]);
+    items.push(accent.item);
+
+    return {
+      momRes: momRes, dadRes: dadRes,
+      momYY: momYY, dadYY: dadYY, yang: yang, yin: yin, totalYY: totalYY, yangPct: yangPct,
+      counts: c, totalEl: totalEl, yangElem: yangElem, yinElem: yinElem,
+      cheonggu: cg, momDayYang: momDayYang, dadDayYang: dadDayYang,
+      contrib: { yy: cYY, elem: cElem, mom: cMom, dad: cDad, cheong: cCheong },
+      rawBoy: rawBoy, clamped: Math.abs(rawBoy - clampedBoy) > 0.05,
+      boyPct: boyPct, girlPct: girlPct, babyElem: babyElem, leanKey: leanKey,
+      picks: picks, colors: [lk.colors[0], lk.colors[1], { n: accent.n, hex: accent.hex }], items: items
+    };
+  }
+
+  function renderResult(info) {
+    current = { info: info };
+    var a = computeAnalysis(info.mom, info.dad, info.conY, info.conM, info.ageMode, info.monthMode);
+    current.a = a;
+    var girlWins = a.girlPct > a.boyPct;
+    var boyWins = a.boyPct > a.girlPct;
+
+    /* --- 헤더 --- */
+    var title;
+    if (boyWins) title = "왕자님 기운이<br><em>" + a.boyPct + "%</em> 더 강한 아기예요";
+    else if (girlWins) title = "공주님 기운이<br><em>" + a.girlPct + "%</em> 더 강한 아기예요";
+    else title = "공주님 <em>50%</em> &middot; 왕자님 <em>50%</em><br>팽팽한 아기예요";
+    $("reportTitle").innerHTML = title;
+    $("sealStamp").textContent = boyWins ? "男" : (girlWins ? "女" : "兒");
+
+    var conLabel = info.conAuto ? "임신 시기 " + info.conY + "년 " + info.conM + "월 (오늘 기준)" : "임신 시기 " + info.conY + "년 " + info.conM + "월";
+    var meta = [
+      "엄마 " + birthText(info.mom),
+      info.dad ? "아빠 " + birthText(info.dad) : "아빠 미입력",
+      conLabel,
+      "표 조회 " + a.cheonggu.tableAge + "세 (" + (info.ageMode === "man" ? "만 나이+1" : "세는나이") + ")",
+      (info.monthMode === "lunar" ? "음력 " : "양력 ") + a.cheonggu.monthForTable + "월 기준"
+    ];
+    $("metaRow").innerHTML = meta.map(function (t, i) {
+      return '<span class="meta-chip' + (i === 4 ? " accent" : "") + '">' + t + "</span>";
+    }).join("");
+
+    /* --- 01 부모 사주 --- */
+    var momDayKo = STEMS_KO[a.momRes.dStem] + BRANCHES_KO[a.momRes.dBranch] + "일";
+    var momHead = '<div class="parent-head"><span class="who">엄마</span><b>母 &middot; ' + STEMS[a.momRes.dStem] + BRANCHES[a.momRes.dBranch] + " " + momDayKo + '</b><span>' + birthText(info.mom) + "</span></div>";
+    var parentsHtml = '<div class="parent-block mom">' + momHead + '<div class="pillars">' + pillars3HTML(a.momRes) + "</div>" +
+      '<p class="pl-note">일간 ' + STEMS[a.momRes.dStem] + "(" + STEMS_KO[a.momRes.dStem] + ") · " + ELEMS[STEM_ELEM[a.momRes.dStem]].ko + " 기운 · 양기 " + a.momYY.yang + " / 음기 " + a.momYY.yin + "</p></div>";
+    if (a.dadRes) {
+      var dadDayKo = STEMS_KO[a.dadRes.dStem] + BRANCHES_KO[a.dadRes.dBranch] + "일";
+      var dadHead = '<div class="parent-head"><span class="who">아빠</span><b>父 &middot; ' + STEMS[a.dadRes.dStem] + BRANCHES[a.dadRes.dBranch] + " " + dadDayKo + '</b><span>' + birthText(info.dad) + "</span></div>";
+      parentsHtml += '<div class="parent-block dad">' + dadHead + '<div class="pillars">' + pillars3HTML(a.dadRes) + "</div>" +
+        '<p class="pl-note">일간 ' + STEMS[a.dadRes.dStem] + "(" + STEMS_KO[a.dadRes.dStem] + ") · " + ELEMS[STEM_ELEM[a.dadRes.dStem]].ko + " 기운 · 양기 " + a.dadYY.yang + " / 음기 " + a.dadYY.yin + "</p></div>";
+    } else {
+      parentsHtml += '<p class="empty-note">아빠 생년월일을 비워 두어 엄마 사주 6글자만으로 풀었어요. 아빠 생년월일을 넣으면 두 사람의 음양&middot;오행을 함께 합산해 더 정교하게 볼 수 있어요.</p>';
+    }
+    $("parentsPillars").innerHTML = parentsHtml;
+
+    var yangPctR = Math.round(a.yangPct), yinPctR = 100 - yangPctR;
+    var yinHtml =
+      '<h4 class="card-title">음양(陰陽) 비율 <span>' + (info.dad ? "엄마 6글자 + 아빠 6글자 = 12글자" : "엄마 6글자") + "</span></h4>" +
+      '<div class="yy-bar" role="img" aria-label="양기 ' + yangPctR + '%, 음기 ' + yinPctR + '%">' +
+        '<div class="yy-yang" style="width:' + (a.yangPct).toFixed(1) + '%"></div>' +
+        '<div class="yy-yin" style="width:' + (100 - a.yangPct).toFixed(1) + '%"></div>' +
+      "</div>" +
+      '<div class="yy-legend"><span class="y">양기(陽) <b>' + yangPctR + "%</b> &middot; " + a.yang + "개</span><span class=\"n\">음기(陰) <b>" + yinPctR + "%</b> &middot; " + a.yin + "개</span></div>" +
+      '<div class="yy-detail">' +
+        '<div class="yy-cell"><span class="lk">엄마 사주</span><b>양기 ' + a.momYY.yang + " · 음기 " + a.momYY.yin + "</b></div>" +
+        '<div class="yy-cell"><span class="lk">아빠 사주</span><b>' + (a.dadRes ? "양기 " + a.dadYY.yang + " · 음기 " + a.dadYY.yin : "미입력 — 제외") + "</b></div>" +
+      "</div>" +
+      '<p class="info-note">' + (a.yangPct >= 55 ? "양기(陽)가 더 두터운 사주예요. 전통 음양론에서는 양기가 강할수록 왕자님 기운이, 음기가 강할수록 공주님 기운이 크다고 봐요." :
+        (a.yangPct <= 45 ? "음기(陰)가 더 두터운 사주예요. 전통 음양론에서는 음기가 강할수록 공주님 기운이 크다고 봐요." :
+          "양기와 음기가 팽팽하게 균형을 이룬 사주예요. 다른 지표가 방향을 결정하게 돼요.")) + "천간의 양음(갑&middot;병&middot;무&middot;경&middot;임=양)과 지지의 양음(자&middot;인&middot;진&middot;오&middot;신&middot;술=양)을 그대로 세었어요.</p>";
+    $("yinYangCard").innerHTML = yinHtml;
+
+    var barsHtml = '<h4 class="card-title">오행 분포 <span>' + (info.dad ? "엄마 + 아빠 합산 " + a.totalEl + "글자" : "엄마 사주 " + a.totalEl + "글자") + "</span></h4><div class=\"bars\">";
+    a.counts.forEach(function (cnt, i) {
+      var pct = Math.round(cnt / a.totalEl * 100);
+      barsHtml += '<div class="bar-row">' +
+        '<div class="bar-name"><span class="bar-dot" style="background:' + ELEMS[i].color + '"></span>' + ELEMS[i].hj + " " + ELEMS[i].ko + "</div>" +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + (cnt / a.totalEl * 100).toFixed(1) + "%;background:" + ELEMS[i].color + '"></div></div>' +
+        '<div class="bar-val">' + cnt + "개 · " + pct + "%</div></div>";
+    });
+    barsHtml += "</div>";
+    var maxEl = Math.max.apply(null, a.counts), minEl = Math.min.apply(null, a.counts);
+    var maxNames = [], minNames = [];
+    a.counts.forEach(function (cnt, i) { if (cnt === maxEl) maxNames.push(ELEMS[i].hj + ELEMS[i].ko); if (cnt === minEl) minNames.push(ELEMS[i].hj + ELEMS[i].ko); });
+    var yangElemPct = Math.round(a.yangElem / (a.yangElem + a.yinElem || 1) * 100);
+    barsHtml += '<p class="info-note">가장 많은 오행은 <b>' + maxNames.join("&middot;") + "</b>, 가장 적은 오행은 <b>" + minNames.join("&middot;") + "</b>이에요. 양(陽) 쪽 기운인 목(木)&middot;화(火)는 " + yangElemPct + "%, 음(陰) 쪽 기운인 금(金)&middot;수(水)는 " + (100 - yangElemPct) + "% 비중이에요. 토(土)는 양과 음을 이어 주는 중립 기운으로 보았어요.</p>";
+    $("elemCard").innerHTML = barsHtml;
+
+    /* --- 02 확률 게이지 --- */
+    $("girlPct").textContent = a.girlPct;
+    $("boyPct").textContent = a.boyPct;
+    $("gaugeGirlBar").style.width = a.girlPct + "%";
+    $("gaugeBoyBar").style.width = a.boyPct + "%";
+    $("gaugeTrack").setAttribute("aria-label", "공주님 기운 " + a.girlPct + "%, 왕자님 기운 " + a.boyPct + "%");
+    var verdict;
+    if (boyWins) {
+      verdict = "예측된 기운은 <em>왕자님 " + a.boyPct + "%</em> &middot; 공주님 " + a.girlPct + "% — 씩씩한 기운이 " + a.boyPct + "% 담겨 있어요.";
+    } else if (girlWins) {
+      verdict = "예측된 기운은 <em>공주님 " + a.girlPct + "%</em> &middot; 왕자님 " + a.boyPct + "% — 사랑스러운 기운이 " + a.girlPct + "% 담겨 있어요.";
+    } else {
+      verdict = "공주님 기운과 왕자님 기운이 <em>50%씩</em> 팽팽하게 맞서는 아기예요.";
+    }
+    $("verdictLine").innerHTML = verdict;
+
+    function fmtV(v) {
+      if (Math.abs(v) < 0.05) return { txt: "0", cls: "zero" };
+      return { txt: (v > 0 ? "+" : "&minus;") + Math.abs(v).toFixed(1), cls: v > 0 ? "plus" : "minus" };
+    }
+    var bdRows = [
+      { name: "음양 비율", desc: "양기 " + yangPctR + "% &middot; 음기 " + yinPctR + "% (" + a.yang + " : " + a.yin + ")", v: a.contrib.yy },
+      { name: "오행 분포", desc: "목&middot;화 " + yangElemPct + "% vs 금&middot;수 " + (100 - yangElemPct) + "% (합산 " + a.totalEl + "글자)", v: a.contrib.elem },
+      { name: "엄마 일간", desc: STEMS[a.momRes.dStem] + "(" + STEMS_KO[a.momRes.dStem] + ") &middot; " + (a.momDayYang ? "양(陽) 기운" : "음(陰) 기운"), v: a.contrib.mom },
+      { name: "아빠 일간", desc: a.dadRes ? STEMS[a.dadRes.dStem] + "(" + STEMS_KO[a.dadRes.dStem] + ") &middot; " + (a.dadDayYang ? "양(陽) 기운" : "음(陰) 기운") : "미입력 — 제외", v: a.contrib.dad },
+      { name: "전통 청구표", desc: a.cheonggu.valid ? "표 조회 " + a.cheonggu.tableAge + "세 × " + (info.monthMode === "lunar" ? "음력 " : "양력 ") + a.cheonggu.monthForTable + "월 → " + (a.cheonggu.boy ? "왕자님" : "공주님") : "표 범위(18~45세) 밖 — 제외", v: a.contrib.cheong }
+    ];
+    var bdHtml = '<h4 class="card-title">확률은 이렇게 나왔어요 <span>＋ 왕자님 &middot; － 공주님</span></h4><ul class="bd-list">';
+    bdRows.forEach(function (r) {
+      var f = fmtV(r.v);
+      bdHtml += '<li><span class="bd-k"><b>' + r.name + "</b>" + r.desc + '</span><span class="bd-v ' + f.cls + '">' + f.txt + "</span></li>";
+    });
+    bdHtml += "</ul>" +
+      '<div class="bd-sum"><span>기본 50% + 지표 합산 ' + (a.rawBoy - 50 >= 0 ? "+" : "&minus;") + Math.abs(a.rawBoy - 50).toFixed(1) +
+      (a.clamped ? ' <small style="font-weight:500;color:var(--ink-3)">(표시 범위 15~85%로 보정)</small>' : "") + "</span><span>왕자님 " + a.boyPct + "% &middot; 공주님 " + a.girlPct + "%</span></div>" +
+      '<p class="card-note">음양&middot;오행&middot;일간&middot;청구표를 각각 가중치로 더한 재미용 계산이에요. 같은 생년월일이면 언제나 같은 결과가 나와요.</p>';
+    $("breakdownCard").innerHTML = bdHtml;
+
+    var cg = a.cheonggu;
+    var cgHtml = "";
+    if (cg.valid) {
+      var cgCellCls = cg.boy ? "boy" : "girl";
+      cgHtml = '<h4 class="card-title">전통 청구표 참고 <span>QING DYNASTY CHART</span></h4>' +
+        '<div class="cheonggu-row"><span class="cheonggu-cell ' + cgCellCls + '">' + (cg.boy ? "왕자님" : "공주님") + "</span>" +
+        '<div class="cheonggu-meta"><b>엄마 표 조회 나이 ' + cg.tableAge + "세 × " + (info.monthMode === "lunar" ? "음력 " : "양력 ") + cg.monthForTable + "월</b><br>" +
+        "만 나이 " + cg.manAge + "세" + (info.ageMode === "man" ? " + 1 = " + cg.tableAge + "세" : " → 세는나이 " + cg.seAge + "세") +
+        " &middot; 임신 시기 양력 " + info.conY + "." + pad2(info.conM) + " → 음력 " + (cg.conLunar ? cg.conLunar.y + "." + pad2(cg.conLunar.m) + "월" : "-") +
+        (cg.conLunar && cg.conLunar.leap ? " (윤달 → 같은 번호 월로 조회)" : "") + "</div></div>" +
+        '<p class="card-note">청구표(청궁도)는 중국 청나라 궁중에서 전해졌다고 알려진 전통 표예요. 만 나이와 양력 월이 아니라 <b>음력 나이와 음력 월</b>로 보고, 엄마 나이 18~45세만 표가 있어요. 오늘 달 15일을 기준으로 음력 변환했어요.</p>';
+    } else {
+      cgHtml = '<h4 class="card-title">전통 청구표 참고 <span>QING DYNASTY CHART</span></h4>' +
+        '<p class="info-note">청구표는 엄마의 표 조회 나이 18~45세만 표가 있는데, 이번 계산은 <b>' + cg.tableAge + "세</b>로 표 범위를 벗어나서 청구표는 건너뛰었어요. 음양&middot;오행&middot;일간 지표만으로 확률을 냈어요.</p>";
+    }
+    $("cheongguCard").innerHTML = cgHtml;
+
+    /* --- 03 아기 예상 성향 --- */
+    var trait = BABY_TRAIT[a.babyElem], be = ELEMS[a.babyElem];
+    $("babyCard").innerHTML =
+      '<div class="baby-hero">' +
+        '<div class="baby-glyph el-' + be.key + '">' + be.hj + "</div>" +
+        '<div><div class="k">BABY VIBE &middot; 氣質</div><h4>' + trait.title + '</h4><p class="tagline">' + trait.tagline + "</p></div>" +
+      "</div>" +
+      '<div class="kw-chips">' + trait.keywords.map(function (k) { return '<span class="kw">#' + k + "</span>"; }).join("") + "</div>" +
+      '<div class="editorial">' +
+        '<div class="ed-block"><h5><em>氣</em>가장 두터운 ' + be.hj + " " + be.ko + " 기운</h5><p>" + trait.desc + "</p></div>" +
+        '<div class="ed-block"><h5><em>養</em>기질 살려 주는 팁</h5><p>' + trait.tip + "</p></div>" +
+      "</div>";
+
+    /* --- 04 태명 --- */
+    $("taemyeongList").innerHTML = a.picks.map(function (p) {
+      return '<div class="tm-card"><span class="tm-tag ' + p.cls + '">' + p.tag + '</span><div class="tm-name">' + p.name + '</div><div class="tm-mean">' + p.meaning + "</div></div>";
+    }).join("");
+    $("taemyeongNote").textContent = "부모 사주의 " + be.hj + " " + be.ko + " 기운과 예측된 " + (boyWins ? "왕자님" : (girlWins ? "공주님" : (a.leanKey === "boy" ? "왕자님" : "공주님"))) + " 기운에 맞춰 고른 재미용 태명이에요. 실제 이름은 가족과 함께 천천히 정해 보세요.";
+
+    /* --- 05 컬러·소품 --- */
+    var swHtml = a.colors.map(function (c) {
+      return '<span class="swatch-item"><i class="sw" style="background:' + c.hex + '"></i>' + c.n + "</span>";
+    }).join("");
+    $("luckyCard").innerHTML =
+      '<div class="lucky-cols">' +
+        '<div class="lucky-col"><div class="lk-t">BABY COLOR</div><div class="swatches">' + swHtml + "</div></div>" +
+        '<div class="lucky-col"><div class="lk-t">BABY ITEM</div><ul class="item-list">' + a.items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul></div>" +
+      "</div>" +
+      '<p class="card-note">아기천사의 ' + be.hj + " " + be.ko + " 기운을 북돋는 컬러와 소품, 그리고 예측된 " + (a.leanKey === "boy" ? "왕자님" : "공주님") + " 기운의 포인트 컬러를 함께 담았어요. 태교&middot;출산 준비의 참고로만 가볍게 봐 주세요.</p>";
+
+    $("summaryText").textContent = buildSummary();
+    $("copyDetails").open = false;
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function showResult(info) {
+    renderResult(info);
+    screenStart.hidden = true; screenStart.classList.remove("on");
+    screenResult.hidden = false; screenResult.classList.add("on");
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var btn = $("copyBtn");
+    if (btn && btn.focus) btn.focus({ preventScroll: true });
+  }
+  function showStart() {
+    screenResult.hidden = true; screenResult.classList.remove("on");
+    screenStart.hidden = false; screenStart.classList.add("on");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ---------- 제출 ---------- */
+  $("genderForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var mom = readPerson("mom");
+    if (!mom) {
+      momErr.textContent = "엄마 생년월일을 모두 선택해 주세요.";
+      momErr.hidden = false;
+      if (!momYear.value) momYear.focus(); else if (!momMonth.value) momMonth.focus(); else momDay.focus();
+      return;
+    }
+    if (mom.invalid) {
+      momErr.textContent = "음력 날짜를 확인해 주세요. 그 달에 없는 날짜예요.";
+      momErr.hidden = false; return;
+    }
+    momErr.hidden = true;
+
+    var dad = null;
+    var dv = dadYear.value || dadMonth.value || dadDay.value;
+    if (dv) {
+      if (!dadYear.value || !dadMonth.value || !dadDay.value) {
+        dadErr.textContent = "아빠 생년월일은 년·월·일을 모두 고르거나 비워 주세요.";
+        dadErr.hidden = false; return;
+      }
+      dad = readPerson("dad");
+      if (!dad || dad.invalid) {
+        dadErr.textContent = "아빠 음력 날짜를 확인해 주세요. 그 달에 없는 날짜예요.";
+        dadErr.hidden = false; return;
+      }
+      dadErr.hidden = true;
+    } else {
+      dadErr.hidden = true;
+    }
+
+    var cv = conYear.value, cmv = conMonth.value;
+    if ((cv && !cmv) || (!cv && cmv)) {
+      conErr.hidden = false; return;
+    }
+    conErr.hidden = true;
+    var conAuto = false, conY, conM;
+    if (cv && cmv) {
+      conY = parseInt(cv, 10); conM = parseInt(cmv, 10);
+    } else {
+      var now = new Date();
+      conY = now.getFullYear(); conM = now.getMonth() + 1; conAuto = true;
+    }
+
+    var info = {
+      mom: mom, dad: dad, conY: conY, conM: conM, conAuto: conAuto,
+      ageMode: getSeg(ageBtns) || "man",
+      monthMode: getSeg(monthBtns) || "lunar"
+    };
+    showResult(info);
+  });
+
+  $("retryBtn").addEventListener("click", function () { showStart(); });
+
+  /* ---------- 결과 텍스트 / 공유 ---------- */
+  function buildSummary() {
+    if (!current) return "";
+    var info = current.info, a = current.a;
+    var be = ELEMS[a.babyElem], trait = BABY_TRAIT[a.babyElem];
+    var topName = a.boyPct > a.girlPct ? "왕자님" : (a.girlPct > a.boyPct ? "공주님" : "중립");
+    var L = [];
+    L.push("👶 사주·음양오행 아들일까 딸일까? 성별 예측 테스트");
+    L.push("공주님 기운 " + a.girlPct + "% vs 왕자님 기운 " + a.boyPct + "% → " + topName + " 기운 우세");
+    L.push("");
+    L.push("【음양오행】 양기 " + Math.round(a.yangPct) + "% · 음기 " + (100 - Math.round(a.yangPct)) + "% / 오행 " +
+      a.counts.map(function (cnt, i) { return ELEMS[i].ko + " " + cnt + "(" + Math.round(cnt / a.totalEl * 100) + "%)"; }).join(" · "));
+    L.push("【청구표】 " + (a.cheonggu.valid ? "표 조회 " + a.cheonggu.tableAge + "세 × " + (info.monthMode === "lunar" ? "음력 " : "양력 ") + a.cheonggu.monthForTable + "월 → " + (a.cheonggu.boy ? "왕자님" : "공주님") : "표 범위(18~45세) 밖 — 제외"));
+    L.push("");
+    L.push("【아기 예상 성향 — " + trait.title + "】");
+    L.push("· " + trait.desc);
+    L.push("· 기질 팁: " + trait.tip);
+    L.push("");
+    L.push("【태명 추천 3개】");
+    a.picks.forEach(function (p) { L.push("· " + p.name + " (" + p.tag + ") — " + p.meaning); });
+    L.push("");
+    L.push("【어울리는 컬러·소품】");
+    L.push("· 컬러: " + a.colors.map(function (c) { return c.n + "(" + c.hex + ")"; }).join(" · "));
+    L.push("· 소품: " + a.items.join(" · "));
+    L.push("");
+    L.push("본 테스트는 사주·음양오행과 전통 민속을 바탕으로 한 재미용 콘텐츠이며, 의학적 성별 판별과는 무관합니다.");
+    L.push(PAGE_URL);
+    return L.join("\n");
+  }
+
+  function shareText() {
+    if (!current) return "";
+    var a = current.a;
+    var topName = a.boyPct > a.girlPct ? "왕자님" : (a.girlPct > a.boyPct ? "공주님" : "중립");
+    var L = [];
+    L.push("👶 사주·음양오행 아들일까 딸일까? 결과");
+    L.push("공주님 기운 " + a.girlPct + "% vs 왕자님 기운 " + a.boyPct + "% → " + topName + " 기운 우세!");
+    L.push("아기 기질: " + BABY_TRAIT[a.babyElem].title);
+    L.push("태명 추천: " + a.picks.map(function (p) { return p.name; }).join(" · "));
+    L.push("재미용 콘텐츠 · 의학적 성별 판별과 무관");
+    L.push(PAGE_URL);
+    return L.join("\n");
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+    ta.style.width = "1px"; ta.style.height = "1px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2100);
+  }
+  $("copyBtn").addEventListener("click", function () {
+    var text = shareText();
+    var showPlain = function () {
+      var d = $("copyDetails");
+      d.open = true;
+      var pre = $("summaryText");
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(pre);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+      try { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      showToast("펼쳐진 텍스트를 길게 눌러 복사해 주세요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast("결과와 URL을 복사했어요!"); }, function () {
+        if (fallbackCopy(text)) showToast("결과와 URL을 복사했어요!"); else showPlain();
+      });
+    } else {
+      if (fallbackCopy(text)) showToast("결과와 URL을 복사했어요!"); else showPlain();
+    }
+  });
+
+  /* 테스트/검증용 훅 */
+  window.__gender = {
+    jdn: jdn, jdnToYMD: jdnToYMD, lunarToSolar: lunarToSolar, solarToLunar: solarToLunar,
+    calcSaju: calcSaju, tenGod: tenGod, cheongguLookup: cheongguLookup, CHONGGU: CHONGGU,
+    computeAnalysis: computeAnalysis, buildSummary: buildSummary, shareText: shareText
+  };
+})();
+</script>
+</body>
+</html>
