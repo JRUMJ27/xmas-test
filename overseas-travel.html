@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c63">
+<meta name="description" content="30초면 끝나는 해외 여행지 추천 테스트. 비행시간·이동 스타일·여행 목적·난이도·비자·동행 6가지만 고르면 인천 출발 기준 실제 해외 여행지 25곳 중 나에게 딱 맞는 한 곳과 대안 2곳을 추천해 드려요.">
+<title>나만의 해외 여행지 추천 테스트 | 코지 테스트 랩</title>
+<style>
+  :root{
+    --bg:#f2f3ea;
+    --paper:#fffdf8;
+    --paper-2:#f7f5ec;
+    --ink:#242c2b;
+    --ink-2:#56625f;
+    --ink-3:#8b9693;
+    --accent:#0f5c63;
+    --accent-2:#e2603f;
+    --gold:#b07a30;
+    --line:#e2ddcd;
+    --accent-pale:#e1f1ef;
+    --accent-line:rgba(15,92,99,.3);
+    --warn-bg:#fdf4e6;
+    --warn-line:rgba(176,122,48,.35);
+    --warn-ink:#96671c;
+    --track:#dce8e5;
+    --halo:rgba(226,96,63,.2);
+    --receipt-bg:#ffffff;
+    --btn-shadow:0 10px 22px -12px rgba(15,92,99,.85), inset 0 1px 0 rgba(255,255,255,.18);
+    --opt-shadow:0 8px 18px -16px rgba(15,92,99,.75);
+    --ad-line:rgba(15,92,99,.28);
+    --ad-bg:repeating-linear-gradient(45deg, rgba(15,92,99,.04) 0 6px, rgba(15,92,99,0) 6px 13px);
+    --radius:16px;
+    --on-accent:#ffffff;
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Jua', serif;
+    --font-label:'Bodoni Moda', 'Times New Roman', serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(16px + env(safe-area-inset-top)) 13px calc(34px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(120% 55% at 50% -10%, #fbfcf4 0%, rgba(251,252,244,0) 62%),
+      linear-gradient(115deg, rgba(15,92,99,.035) 0 2px, transparent 2px 12px);
+    background-size:auto, 12px 12px;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.62; letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .page{max-width:476px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:6px solid var(--accent);
+    border-radius:var(--radius);
+    box-shadow:0 22px 46px -26px rgba(20,55,60,.45), 0 2px 8px rgba(20,55,60,.06);
+    overflow:hidden;
+  }
+  .inner{position:relative; padding:18px 20px 26px;}
+
+  /* ---------- site nav ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:-2px 0 16px; padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .sitenav a{font-size:12px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{
+    font-family:var(--font-label); font-size:9px; letter-spacing:.22em;
+    color:var(--ink-3);
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:rise .42s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;}}
+  @keyframes pop{0%{opacity:0; transform:scale(.9);} 60%{opacity:1; transform:scale(1.02);} 100%{opacity:1; transform:scale(1);}}
+
+  /* ---------- start ---------- */
+  .kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:8px;
+  }
+  .title{
+    font-family:var(--font-display); font-weight:800;
+    font-size:27px; line-height:1.34; letter-spacing:-0.02em;
+    margin:0 0 10px; color:var(--accent);
+  }
+  .title .l1{
+    display:block; font-size:17px; font-weight:600;
+    letter-spacing:.01em; color:var(--ink-2); margin-bottom:4px;
+  }
+  .lede{margin:0; font-size:14.5px; color:var(--ink-2); line-height:1.66;}
+  .lede b{color:var(--ink); font-weight:700;}
+  .hero{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    margin:8px 0 2px; min-height:176px;
+  }
+  .hero > svg.hero-svg{width:176px; height:176px; position:relative; display:block;}
+  .facts{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin:4px 0 18px; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em;
+  }
+  .facts i{display:inline-block; width:3px; height:3px; border-radius:50%; background:var(--accent); opacity:.5; font-style:normal;}
+  .btn{
+    display:block; width:100%; border:0; cursor:pointer;
+    font-family:inherit; font-size:16px; font-weight:700; letter-spacing:.01em;
+    padding:16px 18px; border-radius:11px;
+    background:var(--accent); color:var(--on-accent);
+    box-shadow:var(--btn-shadow);
+    transition:transform .16s ease, box-shadow .16s ease, opacity .16s;
+  }
+  .btn:active{transform:translateY(1px) scale(.994);}
+  .btn.ghost{
+    background:transparent; color:var(--accent);
+    border:1px solid var(--accent-line);
+    box-shadow:none; font-weight:600; font-size:14.5px; padding:13px 16px;
+  }
+  .again[hidden]{display:none;}
+  .again{
+    margin-top:11px; display:block; width:100%;
+    background:none; border:0; padding:8px; cursor:pointer;
+    font-family:inherit; font-size:12.5px; color:var(--ink-3);
+    text-decoration:underline; text-underline-offset:3px;
+    text-decoration-color:var(--accent-line);
+  }
+  .again b{color:var(--accent); font-weight:600;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; min-height:24px;}
+  .back{
+    display:inline-flex; align-items:center; gap:3px;
+    background:none; border:0; padding:4px 2px; cursor:pointer;
+    font-family:inherit; font-size:13px; color:var(--ink-2);
+  }
+  .back[disabled]{opacity:0; pointer-events:none;}
+  .stepno{font-family:var(--font-label); font-size:12.5px; letter-spacing:.16em; color:var(--ink-3);}
+  .track{position:relative; height:5px; border-radius:99px; background:var(--track); overflow:hidden;}
+  .fill{
+    position:relative; height:100%; width:0; border-radius:99px;
+    background:var(--accent); transition:width .52s cubic-bezier(.22,.9,.32,1);
+  }
+  .q-wrap{padding-top:18px;}
+  .q-label{
+    font-family:var(--font-label); font-size:10px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:7px;
+  }
+  .q-text{
+    font-family:var(--font-display); font-weight:700;
+    font-size:19.5px; line-height:1.5; letter-spacing:-0.01em;
+    margin:0 0 15px; color:var(--ink);
+  }
+  .stage{min-height:120px;}
+  .stage.anim{animation:rise .34s cubic-bezier(.2,.8,.3,1) both;}
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%;
+    text-align:left; cursor:pointer;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:12px 13px;
+    font-family:inherit; font-size:14.5px; line-height:1.5; color:var(--ink);
+    transition:border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .opt .badge{
+    flex:0 0 auto; width:21px; height:21px; margin-top:1px;
+    display:grid; place-items:center; border-radius:50%;
+    border:1px solid var(--accent-line);
+    color:var(--accent); background:var(--paper);
+    font-family:var(--font-label); font-size:10.5px; line-height:1;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .opt:active{transform:scale(.988);}
+  .opt.sel{border-color:var(--accent); background:var(--accent-pale); box-shadow:var(--opt-shadow);}
+  .opt.sel .badge{background:var(--accent); color:var(--on-accent); border-color:var(--accent);}
+
+  /* ---------- ad slot ---------- */
+  .adslot{
+    position:relative; margin:16px 0 4px; padding:15px 12px 14px;
+    border:1.5px dashed var(--ad-line); border-radius:10px;
+    background:var(--ad-bg);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none;}
+  .adslot .ad-tag{
+    position:absolute; top:-8px; left:11px;
+    padding:0 5px; border-radius:3px;
+    background:var(--paper); border:1px solid var(--ad-line);
+    font-family:var(--font-label); font-size:9px; letter-spacing:.2em;
+    color:var(--accent); line-height:1.5;
+  }
+  .adslot .ad-txt{font-size:11px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center;}
+  .res-ill{
+    position:relative; display:flex; justify-content:center; align-items:center;
+    margin:2px 0 0;
+    animation:pop .55s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .res-ill::before{
+    content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:184px; height:184px; border-radius:50%;
+    background:radial-gradient(circle, var(--halo), transparent 70%);
+  }
+  .res-svg{width:164px; height:164px; position:relative; display:block;}
+  .res-kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.24em;
+    text-transform:uppercase; color:var(--gold); margin-top:4px;
+  }
+  .res-name{
+    font-family:var(--font-display); font-weight:800;
+    font-size:23px; line-height:1.34; letter-spacing:-0.015em;
+    margin:5px 0 3px; color:var(--accent);
+  }
+  .res-country{font-size:12.5px; color:var(--ink-2); letter-spacing:.01em;}
+  .res-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:9px;}
+  .res-badges .mini{
+    display:inline-flex; align-items:center;
+    font-size:10.5px; font-weight:700; letter-spacing:.02em;
+    color:var(--accent); background:var(--accent-pale);
+    border:1px solid var(--accent-line); border-radius:99px;
+    padding:3px 9px 4px;
+  }
+  .res-badges .mini.soft{color:var(--ink-2); background:var(--paper-2); border-color:var(--line); font-weight:600;}
+  .match{
+    display:inline-flex; align-items:baseline; gap:5px;
+    margin-top:9px; font-size:11px; color:var(--ink-2); letter-spacing:.02em;
+  }
+  .match b{font-family:var(--font-label); font-size:15px; color:var(--accent); font-weight:700;}
+
+  /* ---------- boarding pass ticket ---------- */
+  .ticket{
+    position:relative; margin:14px 0 0; padding:14px 16px 15px;
+    border-radius:14px; border:1px dashed var(--accent-line);
+    background:linear-gradient(180deg,#ffffff,#f1f8f7);
+    text-align:left;
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; top:50%; width:12px; height:12px;
+    border-radius:50%; background:var(--paper); border:1px solid var(--line);
+    transform:translateY(-50%);
+  }
+  .ticket::before{left:-7px;}
+  .ticket::after{right:-7px;}
+  .tk-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .tk-k{
+    font-family:var(--font-label); font-size:9px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold);
+  }
+  .tk-tag{
+    font-size:9.5px; font-weight:700; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-pale);
+    border:1px solid var(--accent-line); border-radius:99px;
+    padding:2px 8px 3px;
+  }
+  .tk-name{
+    font-family:var(--font-display); font-size:21px; font-weight:700;
+    color:var(--ink); line-height:1.36; margin-top:8px;
+  }
+  .tk-en{font-size:11px; color:var(--ink-3); letter-spacing:.01em; margin-top:1px;}
+  .tk-row{display:flex; align-items:stretch; gap:12px; margin-top:11px; padding-top:11px; border-top:1px dashed var(--line);}
+  .tk-time{
+    flex:0 0 auto; min-width:88px; max-width:110px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:8px 9px 9px; border-radius:10px;
+    background:var(--accent); color:#f2fbfa; text-align:center;
+  }
+  .tk-time span{font-family:var(--font-label); font-size:7.5px; letter-spacing:.2em; opacity:.8;}
+  .tk-time b{font-family:var(--font-display); font-size:16px; line-height:1.3; margin-top:2px; word-break:keep-all;}
+  .tk-time i{font-style:normal; font-size:8.5px; opacity:.82; margin-top:2px;}
+  .tk-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; font-size:11.5px; color:var(--ink-2); line-height:1.5;}
+  .tk-info em{font-style:normal; display:inline-block; width:52px; font-size:10px; color:var(--ink-3);}
+
+  /* ---------- gauges ---------- */
+  .gauges{margin:14px 0 0; padding:13px 15px 12px; border:1px solid var(--line); border-radius:13px; background:var(--paper-2);}
+  .g-item + .g-item{margin-top:11px;}
+  .g-top{display:flex; align-items:baseline; gap:6px; margin-bottom:5px;}
+  .g-top b{font-size:12px; color:var(--ink); font-weight:700; min-width:42px;}
+  .g-ends{font-size:9.5px; color:var(--ink-3); letter-spacing:.01em;}
+  .g-top em{margin-left:auto; font-style:normal; font-family:var(--font-label); font-size:11.5px; color:var(--accent);}
+  .g-bar{display:flex; gap:4px;}
+  .g-seg{
+    flex:1; height:8px; border-radius:99px; background:var(--track);
+  }
+  .g-seg.on{background:var(--accent);}
+  .g-seg.on:nth-child(4), .g-seg.on:nth-child(5){background:var(--accent-2);}
+
+  .blocks{margin-top:18px;}
+  .block{padding:14px 0 2px; border-top:1px dashed var(--line);}
+  .block:first-child{border-top:0; padding-top:4px;}
+  .block h3{
+    margin:0 0 5px;
+    font-family:var(--font-label); font-size:9.5px; font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+  }
+  .block p{margin:0; font-size:14px; line-height:1.7; color:var(--ink-2);}
+  .block p + p{margin-top:6px;}
+
+  /* ---------- alternatives ---------- */
+  .alts{margin-top:18px;}
+  .alts-title{
+    font-family:var(--font-label); font-size:9.5px; font-weight:700;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:8px;
+  }
+  .alt-card{
+    border:1px solid var(--line); border-radius:12px; padding:12px 13px;
+    background:var(--paper-2);
+  }
+  .alt-card + .alt-card{margin-top:8px;}
+  .alt-top{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .alt-no{
+    flex:0 0 auto; white-space:nowrap;
+    font-family:var(--font-label); font-size:8.5px; letter-spacing:.18em;
+    color:var(--accent); border:1px solid var(--accent-line);
+    border-radius:99px; padding:2px 8px 3px; background:var(--paper);
+  }
+  .alt-vin{flex:1 1 auto; min-width:0; font-family:var(--font-label); font-size:10.5px; color:var(--ink-3); letter-spacing:.02em; text-align:right; line-height:1.4;}
+  .alt-name{font-family:var(--font-display); font-size:15.5px; font-weight:700; color:var(--ink); margin-top:6px; line-height:1.4;}
+  .alt-name span{font-family:var(--font-body); font-size:11.5px; font-weight:400; color:var(--ink-2); margin-left:4px;}
+  .alt-en{font-size:10.5px; color:var(--ink-3); margin-top:1px;}
+  .alt-meta{font-size:11.5px; color:var(--ink-2); line-height:1.6; margin:6px 0 0;}
+  .alt-why{margin:6px 0 0; font-size:12px; line-height:1.62; color:var(--ink-2);}
+
+  .quote{
+    position:relative; margin:20px 0 4px; padding:0 14px;
+    text-align:center;
+    font-family:var(--font-display); font-size:14.5px; color:var(--accent);
+    line-height:1.6;
+  }
+  .quote::before, .quote::after{
+    content:""; display:block; width:26px; height:1px; margin:0 auto 8px;
+    background:var(--accent-line);
+  }
+  .quote::after{margin:8px auto 0;}
+
+  .receipt{
+    margin-top:18px;
+    background:var(--receipt-bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px 11px;
+    user-select:text; -webkit-user-select:text;
+  }
+  .receipt pre{
+    margin:0;
+    font-family:var(--font-body);
+    font-size:12px; line-height:1.78; color:var(--ink-2);
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .copy-row{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .copy-btn{
+    flex:1; cursor:pointer; font-family:inherit;
+    font-size:12.5px; font-weight:600; color:var(--accent);
+    background:var(--accent-pale); border:1px solid var(--accent-line);
+    border-radius:9px; padding:9px 10px;
+    transition:background .16s ease;
+  }
+  .copy-btn.share{color:#f4fcfb; background:var(--accent); border-color:var(--accent);}
+  .copy-btn:active{opacity:.8;}
+  .hint{font-size:10.5px; color:var(--ink-3); white-space:nowrap;}
+  .res-actions{margin-top:14px;}
+  .share-tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0;}
+
+  .recs{margin-top:22px;}
+  .recs-title{
+    font-family:var(--font-label); font-size:9.5px; font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold);
+    text-align:center; margin-bottom:9px;
+  }
+  .recs-grid{display:grid; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:12px;
+    background:var(--paper-2); padding:11px 12px;
+    text-decoration:none; color:var(--ink);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .rec:active{transform:scale(.99);}
+  .rec-ico{
+    flex:0 0 auto; width:36px; height:36px; border-radius:9px;
+    display:grid; place-items:center; background:var(--accent-pale);
+  }
+  .rec-ico svg{width:23px; height:23px; display:block;}
+  .rec-body{display:flex; flex-direction:column; min-width:0;}
+  .rec-body b{font-size:12.5px; font-weight:700; line-height:1.38; color:var(--ink);}
+  .rec-body span{font-size:10.5px; color:var(--ink-3); margin-top:2px; line-height:1.45;}
+  .rec-arrow{margin-left:auto; color:var(--accent); font-size:14px; flex:0 0 auto;}
+
+  .foot{
+    margin-top:18px; padding-top:12px;
+    border-top:1px solid var(--line);
+    font-size:10.5px; line-height:1.75; color:var(--ink-3);
+    text-align:center; letter-spacing:.01em;
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:var(--accent-line);}
+  .foot a:hover{color:var(--accent);}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    background:rgba(24,32,34,.94); color:#fff;
+    font-size:12.5px; padding:9px 16px; border-radius:99px;
+    opacity:0; pointer-events:none;
+    transition:opacity .24s ease, transform .24s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (min-width: 420px){
+    .recs-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (min-width: 700px){
+    html[data-wide] body{padding-top:34px; padding-bottom:44px;}
+    html[data-wide] .page{max-width:520px;}
+    html[data-wide] .inner{padding:24px 28px 30px;}
+    html[data-wide] .title{font-size:31px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/overseas-travel.html">
+</head>
+<body>
+
+<!-- ============ inline SVG sprites ============ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <defs>
+    <symbol id="tr-beach" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#e0f2ef"/>
+      <circle cx="108" cy="54" r="13" fill="#ffd166"/>
+      <path d="M24 106 q14 -9 28 0 t28 0 t28 0 t28 0" fill="none" stroke="#2f8f9a" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M32 120 q12 -7 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#7cc4cc" stroke-width="4" stroke-linecap="round"/>
+      <path d="M64 104 C62 84 64 68 70 52" fill="none" stroke="#8a5a2b" stroke-width="5.5" stroke-linecap="round"/>
+      <g fill="none" stroke="#2f9a6a" stroke-width="4.6" stroke-linecap="round">
+        <path d="M70 52 q-18 -10 -36 -2"/>
+        <path d="M70 52 q-8 -18 -26 -22"/>
+        <path d="M70 52 q16 -12 34 -6"/>
+        <path d="M70 52 q12 -18 30 -18"/>
+      </g>
+      <circle cx="70" cy="52" r="4" fill="#6a4a22"/>
+      <path d="M118 108 l5 8 h-10z" fill="#e2603f"/>
+    </symbol>
+    <symbol id="tr-city" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#e7eff7"/>
+      <circle cx="112" cy="48" r="10" fill="#ffd166"/>
+      <rect x="34" y="78" width="20" height="52" rx="2" fill="#4f7d99"/>
+      <rect x="58" y="58" width="22" height="72" rx="2" fill="#2f5d7c"/>
+      <rect x="84" y="70" width="18" height="60" rx="2" fill="#5b93b3"/>
+      <rect x="106" y="86" width="22" height="44" rx="2" fill="#37698a"/>
+      <path d="M69 58 V42 l8 -12 l8 12 v16" fill="none" stroke="#2f5d7c" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#fff8e6">
+        <rect x="40" y="86" width="4" height="5"/><rect x="48" y="86" width="4" height="5"/>
+        <rect x="40" y="98" width="4" height="5"/><rect x="48" y="98" width="4" height="5"/>
+        <rect x="64" y="68" width="4" height="5"/><rect x="71" y="68" width="4" height="5"/>
+        <rect x="64" y="80" width="4" height="5"/><rect x="71" y="80" width="4" height="5"/>
+        <rect x="64" y="92" width="4" height="5"/><rect x="71" y="92" width="4" height="5"/>
+        <rect x="90" y="80" width="4" height="5"/><rect x="90" y="92" width="4" height="5"/>
+        <rect x="112" y="96" width="4" height="5"/><rect x="120" y="96" width="4" height="5"/>
+        <rect x="112" y="108" width="4" height="5"/><rect x="120" y="108" width="4" height="5"/>
+      </g>
+      <path d="M22 130 h116" stroke="#c8b9a3" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tr-mountain" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#e4f2ea"/>
+      <circle cx="114" cy="50" r="12" fill="#ffd166"/>
+      <path d="M22 122 L62 58 L84 92 L104 64 L138 122 Z" fill="#6aa98b" stroke="#2f6b55" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M62 58 L74 78 L66 76 L60 84 L54 76 L48 78 Z" fill="#ffffff"/>
+      <path d="M104 64 L112 78 L105 76 L100 84 L95 75 L90 77 Z" fill="#ffffff"/>
+      <path d="M26 128 q14 -6 28 0 t28 0 t28 0 t28 0" fill="none" stroke="#5aa6d6" stroke-width="4" stroke-linecap="round"/>
+      <path d="M44 120 v-14 M36 112 l8 -10 l8 10" stroke="#2f6b55" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="tr-temple" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#fbeadd"/>
+      <path d="M34 66 H126" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M42 66 V116 M118 66 V116" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M30 56 Q80 34 130 56" fill="none" stroke="#a52d22" stroke-width="5" stroke-linecap="round"/>
+      <rect x="66" y="82" width="28" height="34" rx="2" fill="#fffdf8" stroke="#c0392b" stroke-width="2.4"/>
+      <path d="M72 96 h16 M72 104 h16" stroke="#e2b49a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22 122 h116" stroke="#d4b89c" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="52" cy="98" r="5" fill="#e2603f"/>
+      <circle cx="108" cy="98" r="5" fill="#e2603f"/>
+    </symbol>
+    <symbol id="tr-harbor" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#e1eef5"/>
+      <circle cx="112" cy="52" r="11" fill="#ffd166"/>
+      <path d="M26 116 q14 -8 28 0 t28 0 t28 0 t28 0" fill="none" stroke="#2b7c99" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M40 100 h80 l-10 16 h-60 z" fill="#fffdf8" stroke="#2b7c99" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="64" y="76" width="30" height="24" rx="3" fill="#4d93b0"/>
+      <rect x="76" y="60" width="4" height="18" fill="#2b5d78"/>
+      <path d="M80 60 l18 8 l-18 4z" fill="#e2603f"/>
+      <path d="M28 104 q26 -22 52 -6 q26 -18 52 2" fill="none" stroke="#6aa5be" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tr-food" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#fdeee0"/>
+      <path d="M36 86 q44 34 88 0 l-8 26 q-36 18 -72 0z" fill="#fffdf8" stroke="#c05621" stroke-width="2.4" stroke-linejoin="round"/>
+      <ellipse cx="80" cy="86" rx="44" ry="9" fill="#f6d9b8" stroke="#c05621" stroke-width="2.2"/>
+      <path d="M60 70 q-5 -8 0 -16 M80 66 q-5 -8 0 -16 M100 70 q-5 -8 0 -16" fill="none" stroke="#c05621" stroke-width="2.8" stroke-linecap="round" opacity=".65"/>
+      <path d="M112 46 L138 70 M120 42 L144 60" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M52 118 h56" stroke="#d9a06d" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+    <symbol id="tr-history" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="#f4ecdd"/>
+      <path d="M28 70 q52 -30 104 0" fill="#e2c9a4" stroke="#9b7b4f" stroke-width="2.4"/>
+      <rect x="34" y="70" width="92" height="48" rx="3" fill="#fffdf8" stroke="#9b7b4f" stroke-width="2.4"/>
+      <path d="M44 118 V86 q7 -6 14 0 v32 M66 118 V86 q7 -6 14 0 v32 M88 118 V86 q7 -6 14 0 v32 M110 118 V86 q7 -6 14 0 v32" fill="none" stroke="#b08a5e" stroke-width="3.2"/>
+      <path d="M24 122 h112" stroke="#c9a27a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="80" cy="56" r="6" fill="#e2603f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">Overseas Travel Match</div>
+        <h1 class="title"><span class="l1">30초면 끝나는 해외 여행지 테스트</span>나만의 해외 여행지<br>추천 테스트</h1>
+        <p class="lede">비행시간·이동 스타일부터 여행 목적, 난이도, 비자, 동행까지.<br>6가지만 고르면 <b>인천 출발 실제 해외 여행지 25곳</b> 중<br>나에게 딱 맞는 <b>한 곳과 대안 2곳</b>을 골라 드려요.</p>
+
+        <div class="hero">
+          <svg class="hero-svg" viewBox="0 0 180 180" role="img" aria-label="지구본과 비행기, 여행 핀 일러스트">
+            <circle cx="90" cy="98" r="62" fill="#e0f2ef" stroke="#0f5c63" stroke-width="2.4"/>
+            <ellipse cx="90" cy="98" rx="26" ry="62" fill="none" stroke="#0f5c63" stroke-width="1.4" opacity=".45"/>
+            <path d="M28 98 h124 M90 36 v124" stroke="#0f5c63" stroke-width="1.3" opacity=".3"/>
+            <path d="M42 68 q48 -16 96 0 M42 128 q48 16 96 0" fill="none" stroke="#0f5c63" stroke-width="1.3" opacity=".3"/>
+            <path d="M18 58 C40 18 116 10 158 34" fill="none" stroke="#e2603f" stroke-width="2.8" stroke-dasharray="3 7" stroke-linecap="round"/>
+            <g transform="translate(150 32) rotate(48)">
+              <path d="M0 -13 L15 12 L0 6 L-15 12 Z" fill="#e2603f" stroke="#a33a1f" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+            <circle cx="54" cy="120" r="7" fill="#0f5c63"/>
+            <circle cx="54" cy="120" r="2.4" fill="#ffffff"/>
+            <circle cx="118" cy="108" r="5" fill="#e2603f"/>
+            <circle cx="118" cy="108" r="1.8" fill="#ffffff"/>
+            <path d="M70 92 h40 M70 100 h28" stroke="#9fc7cb" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </div>
+
+        <div class="facts">
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 여행지 25곳</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">내 여행지 추천받기</button>
+        <button class="again" id="lastBtn" type="button" hidden></button>
+
+        <!-- ===== 시작 화면 하단 AD 배너 자리 ===== -->
+        <div class="adslot" id="startAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">
+            <span aria-hidden="true">&lsaquo;</span> 이전
+          </button>
+          <span class="stepno" id="stepNo">Q 01 / 06</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <div class="q-wrap">
+          <!-- ② 2~3번 문항 광고 자리 -->
+          <div class="adslot" id="quizAdA" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+            <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+          </div>
+          <!-- ③ 5~6번 문항 광고 자리 -->
+          <div class="adslot" id="quizAdB" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+            <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="q-label" id="qLabel">QUESTION 01</div>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="opts" id="opts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="res-ill">
+            <svg class="res-svg" viewBox="0 0 160 160" id="resIll" role="img" aria-label="추천 여행지 일러스트">
+              <use href="#tr-beach" id="resUse" width="160" height="160"/>
+            </svg>
+          </div>
+          <div class="res-kicker">Your Travel Pick</div>
+          <h2 class="res-name" id="resName"></h2>
+          <div class="res-country" id="resCountry"></div>
+          <div class="res-badges" id="resBadges"></div>
+          <div class="match">여행 궁합 <b id="resMatch">95</b>%</div>
+        </div>
+
+        <div id="resTicket"></div>
+
+        <!-- ===== 결과 상단 AD 배너 자리 ===== -->
+        <div class="adslot" id="resultTopAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 상단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="blocks" id="blocks"></div>
+
+        <div class="alts" id="alts"></div>
+
+        <p class="quote" id="resQuote">다음 비행기가, 내 취향을 아는 데서 출발해요.</p>
+
+        <div class="receipt">
+          <pre id="resSummary"></pre>
+          <div class="copy-row">
+            <button class="copy-btn" id="copyBtn" type="button">결과 복사하기</button>
+            <button class="copy-btn share" id="shareBtn" type="button">공유하기</button>
+          </div>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn ghost" id="retryBtn" type="button">다시 하기</button>
+          <p class="share-tip">결과를 복사해 카톡&middot;스레드&middot;인스타에 공유해 보세요.</p>
+        </div>
+
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="travel-dna.html">
+              <span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#e0f3f0" stroke="#0f5c63" stroke-width="1.4"/><path d="M3.5 12h17M12 3v18" stroke="#0f5c63" stroke-width=".8" opacity=".45"/><path d="M5.5 7.5C8 4.5 15 3 19 5" stroke="#e2603f" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 2.6"/><path d="M19 3.5l2.4 2-2.7.8z" fill="#e2603f"/></svg></span>
+              <span class="rec-body">
+                <b>2027 나와 찰떡인 여행지 DNA 테스트</b>
+                <span>내 여행 스타일을 닮은 2027 추천 여행지 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="wine-match.html">
+              <span class="rec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7" y="7" width="7" height="14" rx="2.4" fill="#6d2340"/><rect x="9.5" y="3" width="2" height="5" fill="#6d2340"/><rect x="9" y="2.5" width="3" height="2.4" rx="1" fill="#b68a42"/><path d="M15 9q0 6 3 6t3-6z" fill="#7a1f3d"/><path d="M18 15v5M15.5 20h5" stroke="#b68a42" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              <span class="rec-body">
+                <b>🍷 나만의 와인 소믈리에 추천 테스트</b>
+                <span>실제 유통 와인 31종 중 내 취향에 맞는 한 병 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz gz-light" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">해외 여행지 추천 테스트 — 이 테스트 안내</h2>
+  <p>6가지 질문으로 나와 잘 맞는 해외 여행지와 여행 시기·예산·비자 정보를 알아보는 추천 테스트예요.</p>
+  <p>비행시간·비자·환율 정보는 2026년 12월 기준 한국 일반여권 기준이며, 출발 전 공식 공지를 다시 확인해 주세요.</p>
+  <p class="gz-extra-text">추천 결과의 비행시간·비자·물가 정보는 2026년 12월 기준 대략값이에요. 여권 유효기간(일반적으로 6개월 이상)과 전자여행허가 여부를 출발 전에 꼭 다시 확인하세요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>여행지 추천은 여행 기간·예산·선호 분위기를 함께 반영해요.</li><li>비자·전자여행허가(ESTA·ETA 등)는 공식 정부 사이트에서 확인하세요.</li><li>가격은 시즌·항공사에 따라 달라질 수 있어요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>비자 정보는 정확한가요?</dt><dd>2026년 12월 기준 공개 정보이며 변동될 수 있어 출발 전 다시 확인해야 해요.</dd><dt>예산은 어느 정도인가요?</dt><dd>여행지·계절에 따라 다르므로 결과의 대략 범위를 참고해 주세요.</dd><dt>국내 여행지는 없나요?</dt><dd>국내는 ‘나만의 국내 여행지 추천 테스트’에서 볼 수 있어요.</dd></dl>
+  <div class="gz-links"><a href="guides/travel-planning-checklist.html">📖 여행 스타일별 일정 짜는 법 — 해외·국내 자유여행 체크리스트 <span>가이드 읽기</span></a><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미로 보는 테스트 &middot; 응답은 서버에 저장되지 않아요<br>
+        비행시간·비자는 2026년 12월 기준 한국 일반여권 정보예요. 출발 전 공식 공지를 다시 확인하세요.<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<script>
+
+(function () {
+  "use strict";
+
+  /* ---------------- overseas destination database (실제 해외 여행지 25곳, 2026-12 기준) ---------------- */
+  var DESTINATIONS = [
+    {
+      id: "fukuoka", city: "후쿠오카", country: "일본", en: "Fukuoka, Japan", region: "근거리",
+      hours: 1.3, flight: "약 1시간 20분 (직항)", direct: 5, transfer: 3.2,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 2, sight: 3, food: 5, nature: 2 },
+      companions: { solo: 5, couple: 4, family: 5 },
+      energy: 2, cost: 2, diffGauge: 1, sat: 5,
+      season: "3~4월 벚꽃, 10~11월 가을",
+      mustDo: "하카타역·텐진 쇼핑, 오호리 공원 산책, 다자이후 당일치기, 유후인 온천",
+      food: "하카타 라멘, 명란젓, 모츠나베, 호텔 조식 뷔페",
+      tip: "인천에서 직항 1시간 20분. 부산에서는 뉴카멜리아호 페리로 밤새 6~9시간이면 하카타에 닿아요. 후쿠오카 공항은 지하철로 시내까지 5분.",
+      why: "1시간 20분이면 닿는 가까운 미식 도시. 무비자에 치안·교통까지 편해서 첫 해외여행이나 부모님과의 가족 여행에 부담이 없어요.",
+      icon: "#tr-food"
+    },
+    {
+      id: "osaka", city: "오사카·교토", country: "일본", en: "Osaka & Kyoto, Japan", region: "근거리",
+      hours: 1.9, flight: "약 1시간 50분~2시간 (직항)", direct: 5, transfer: 3.6,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 2, sight: 4, food: 5, nature: 2 },
+      companions: { solo: 5, couple: 5, family: 4 },
+      energy: 3, cost: 2, diffGauge: 1, sat: 5,
+      season: "3~4월 벚꽃, 11월 단풍",
+      mustDo: "도톤보리, 오사카성, 교토 후시미 이나리·기요미즈데라, 유니버설 스튜디오",
+      food: "다코야키, 오코노미야키, 쿠시카츠, 교토 말차 디저트",
+      tip: "인천 직항 약 2시간. 부산에서는 팬스타크루즈(약 18시간)로 오사카항까지 갈 수 있고, 간사이공항→난바는 난카이 전철로 40분.",
+      why: "먹거리와 볼거리가 촘촘한 간사이 여행의 중심. 지하철과 전철이 편해 초보도 부담 없이 다니고, 교토까지 30분이면 이어져요.",
+      icon: "#tr-temple"
+    },
+    {
+      id: "sapporo", city: "삿포로·홋카이도", country: "일본", en: "Sapporo, Japan", region: "근거리",
+      hours: 2.7, flight: "약 2시간 40분 (직항)", direct: 5, transfer: 2.6,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권 무비자 90일. 사전 등록 없이 여권만 들고 입국할 수 있고, 비짓 재팬 웹(Visit Japan Web)은 선택이에요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 2, sight: 3, food: 4, nature: 4 },
+      companions: { solo: 4, couple: 4, family: 4 },
+      energy: 3, cost: 3, diffGauge: 1, sat: 5,
+      season: "12~2월 눈 축제·스키, 7~8월 시원한 여름",
+      mustDo: "오도리 공원·삿포로 TV타워, 비에이·후라노, 니세코 스키, 조잔케이 온천",
+      food: "삿포로 미소 라멘, 징기스칸, 스프카레, 게·성게·연어알 덮밥",
+      tip: "인천에서 직항 약 2시간 40분. 시내는 지하철과 시영전차로 다닐 수 있고, 홋카이도 여행은 JR 패스가 편해요.",
+      why: "여름엔 시원한 자연, 겨울엔 눈 축제와 스키. 계절마다 얼굴이 바뀌는 홋카이도 여행의 관문이에요.",
+      icon: "#tr-mountain"
+    },
+    {
+      id: "taipei", city: "타이베이·지우펀", country: "대만", en: "Taipei, Taiwan", region: "근거리",
+      hours: 2.5, flight: "약 2시간 30분 (직항)", direct: 5, transfer: 3,
+      visaType: "electronic", visaBadge: "무비자 90일 + TWAC",
+      visa: "무비자 90일(여권 잔여 6개월 이상). 도착 7일 전부터 TWAC 온라인 입국신고(무료)를 제출하면 돼요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 2, sight: 4, food: 5, nature: 3 },
+      companions: { solo: 5, couple: 4, family: 4 },
+      energy: 3, cost: 2, diffGauge: 1, sat: 5,
+      season: "10~12월 선선한 가을, 3~5월 봄",
+      mustDo: "타이베이 101, 스린 야시장, 지우펀·스펀 천등, 베이터우 온천",
+      food: "뉴러우멘(소고기국수), 샤오롱바오, 망고빙수, 지우펀 효자빵",
+      tip: "인천 직항 약 2시간 30분. 공항철도로 시내까지 약 40분, 타이베이 101·지우펀은 MRT와 버스로 갈 수 있어요.",
+      why: "2시간 반이면 닿는 야시장 미식 천국. 깔끔한 지하철과 저렴한 택시 덕분에 처음 가는 해외여행지로도 부담이 적어요.",
+      icon: "#tr-temple"
+    },
+    {
+      id: "qingdao", city: "칭다오", country: "중국", en: "Qingdao, China", region: "근거리",
+      hours: 1.4, flight: "약 1시간 25분 (직항)", direct: 5, transfer: 1.8,
+      visaType: "free", visaBadge: "무비자 30일",
+      visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 3, food: 4, nature: 2 },
+      companions: { solo: 4, couple: 4, family: 3 },
+      energy: 2, cost: 2, diffGauge: 2, sat: 4,
+      season: "5~6월, 9~10월",
+      mustDo: "잔교(자들의 다리), 팔대관, 칭다오 맥주박물관, 노산",
+      food: "칭다오 생맥주, 조개구이, 해산물 요리, 물만두",
+      tip: "인천 직항 약 1시간 25분. 공항에서 지하철로 시내까지 갈 수 있어요. 결제는 위챗페이·알리페이를 미리 준비하면 편해요.",
+      why: "1시간 30분이면 중국 대륙! 바다와 맥주, 싱싱한 해산물을 가볍게 즐기기 좋은 가까운 여행지예요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "shanghai", city: "상하이", country: "중국", en: "Shanghai, China", region: "근거리",
+      hours: 2.0, flight: "약 2시간 (직항)", direct: 5, transfer: 2.6,
+      visaType: "free", visaBadge: "무비자 30일",
+      visa: "한국 일반여권 무비자 30일(2028년 12월 31일까지). 관광·친지 방문·경유 목적이며, 귀국 항공권과 숙소 정보를 준비하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 4, nature: 1 },
+      companions: { solo: 4, couple: 4, family: 4 },
+      energy: 3, cost: 3, diffGauge: 2, sat: 4,
+      season: "4~5월, 9~11월",
+      mustDo: "와이탄 야경, 동방명주, 예원, 상하이 디즈니랜드",
+      food: "샤오롱바오, 생선탕면, 훠궈, 양즈간차이",
+      tip: "인천 직항 약 2시간. 공항→시내는 자기부상열차와 지하철이 빠르고, 와이탄 유람선 야경 코스를 추천해요.",
+      why: "2시간이면 21세기 대도시의 화려한 야경과 미식이 펼쳐져요. 직항으로 부담 없이 다녀올 수 있는 대표 도시 여행지예요.",
+      icon: "#tr-city"
+    },
+    {
+      id: "hongkong", city: "홍콩·마카오", country: "중국", en: "Hong Kong & Macau, China", region: "근거리",
+      hours: 3.75, flight: "약 3시간 45분 (직항)", direct: 5, transfer: 5,
+      visaType: "free", visaBadge: "무비자 90일",
+      visa: "한국 여권은 홍콩·마카오 모두 무비자 90일. 사전 등록 없이 여권만 들고 입국해요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 2, sight: 5, food: 5, nature: 2 },
+      companions: { solo: 5, couple: 4, family: 4 },
+      energy: 3, cost: 3, diffGauge: 1, sat: 5,
+      season: "10~12월 선선한 가을, 3~4월",
+      mustDo: "빅토리아 피크 야경, 스타페리, 셩완↔마카오 고속페리(약 1시간), 타이파 빌리지",
+      food: "딤섬, 완탕면, 에그와플, 포르투갈식 에그타르트",
+      tip: "빅토리아항 스타페리는 약 8분, 홍콩섬 셩완 순탁센터에서 마카오행 고속페리를 타면 약 1시간(편도 약 192~242홍콩달러)이에요.",
+      why: "야경·미식·쇼핑이 한 보따리. 스타페리와 마카오행 고속페리까지, 배 타는 재미가 살아 있는 도시 여행의 정석이에요.",
+      icon: "#tr-harbor"
+    },
+    {
+      id: "danang", city: "다낭·호이안", country: "베트남", en: "Da Nang & Hoi An, Vietnam", region: "중거리",
+      hours: 4.5, flight: "약 4시간 30분~5시간 (직항)", direct: 5, transfer: 3,
+      visaType: "free", visaBadge: "무비자 45일",
+      visa: "한국 여권 무비자 45일(2028년 3월 14일까지, 여권 잔여 6개월 이상). 별도 전자신고 없이 입국해요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 4, sight: 4, food: 5, nature: 3 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 2, cost: 2, diffGauge: 2, sat: 5,
+      season: "2~8월 건기 (9~12월 우기)",
+      mustDo: "미케 비치, 호이안 올드타운·야시장, 바나힐 케이블카, 한강 용다리",
+      food: "미꽝, 반쎄오, 꼬이(찜 닭), 아보카도 스무디",
+      tip: "인천 직항 약 4시간 30분~5시간. 공항이 시내에서 15분 거리라 이동이 짧고, 호이안은 택시로 약 45분이에요.",
+      why: "바다와 옛 마을, 미식이 한 세트. 공항이 시내 가까워 5시간 비행 뒤에도 바로 휴양 모드로 들어갈 수 있어요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "nhatrang", city: "나트랑", country: "베트남", en: "Nha Trang, Vietnam", region: "중거리",
+      hours: 5.0, flight: "약 5시간~5시간 30분 (직항)", direct: 4.5, transfer: 3.2,
+      visaType: "free", visaBadge: "무비자 45일",
+      visa: "한국 여권 무비자 45일(2028년 3월 14일까지, 여권 잔여 6개월 이상). 별도 전자신고 없이 입국해요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 5, sight: 2, food: 3, nature: 4 },
+      companions: { solo: 3, couple: 5, family: 4 },
+      energy: 2, cost: 2, diffGauge: 2, sat: 4,
+      season: "1~8월 건기 (9~12월 우기)",
+      mustDo: "냐짱 해변, 빈펄 혼쩨 섬 케이블카, 머드 온천, 섬 호핑투어",
+      food: "분까, 반쎄오, 해산물구이, 열대 과일",
+      tip: "인천 직항 약 5시간. 시내 해변은 걸어서 다닐 수 있고, 혼쩨 섬은 케이블카나 보트로 이동해요.",
+      why: "리조트와 해변, 온천이 한 골목에 모인 베트남의 대표 휴양지. 호캉스만 해도 만족도가 높아요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "bangkok", city: "방콕", country: "태국", en: "Bangkok, Thailand", region: "중거리",
+      hours: 5.9, flight: "약 6시간 (직항)", direct: 5, transfer: 4.2,
+      visaType: "electronic", visaBadge: "무비자 90일 + TDAC",
+      visa: "한국 여권 무비자 90일(한-태 비자면제협정). 도착 3일 전부터 TDAC 온라인 입국신고(무료)를 제출하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 5, nature: 2 },
+      companions: { solo: 4, couple: 4, family: 4 },
+      energy: 3, cost: 2, diffGauge: 2, sat: 5,
+      season: "11~2월 건기 (3~5월 무더위)",
+      mustDo: "왕궁·왓아룬, 짜오프라야 수상버스, 차이나타운 야시장, 아유타야·파타야 당일치기",
+      food: "팟타이, 똠얌꿍, 모닝글로리, 카오산 길거리 음식",
+      tip: "인천 직항 약 6시간. 짜오프라야 익스프레스 보트로 사원과 시장을 잇고, BTS·MRT로 이동하면 막힘을 피할 수 있어요.",
+      why: "화려한 사원과 야시장, 강 위를 달리는 보트까지. 관광과 미식을 동시에 원한다면 방콕만 한 곳이 없어요.",
+      icon: "#tr-temple"
+    },
+    {
+      id: "chiangmai", city: "치앙마이·치앙라이", country: "태국", en: "Chiang Mai, Thailand", region: "중거리",
+      hours: 5.9, flight: "약 6시간 (직항)", direct: 4.2, transfer: 2.8,
+      visaType: "electronic", visaBadge: "무비자 90일 + TDAC",
+      visa: "한국 여권 무비자 90일(한-태 비자면제협정). 도착 3일 전부터 TDAC 온라인 입국신고(무료)를 제출하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 4, food: 4, nature: 4 },
+      companions: { solo: 4, couple: 4, family: 3 },
+      energy: 3, cost: 2, diffGauge: 2, sat: 4,
+      season: "11~2월 (3~4월 연무·소각 주의)",
+      mustDo: "도이수텝 사원, 올드시티 사원 투어, 코끼리 보호소, 반믄마켓",
+      food: "까오소이, 사이우아, 북부 음식 세트, 로컬 커피",
+      tip: "인천 직항 약 6시간(계절에 따라 항공사가 달라요). 시내는 썽태우·그랩이 편하고, 산악 지역은 투어로 다니는 게 좋아요.",
+      why: "방콕보다 한적하게 산과 사원, 카페가 어우러진 북부 태국. 조금 느긋하고 이국적인 여행을 원할 때 잘 맞아요.",
+      icon: "#tr-temple"
+    },
+    {
+      id: "bali", city: "발리·누사페니다", country: "인도네시아", en: "Bali & Nusa Penida, Indonesia", region: "중거리",
+      hours: 7.2, flight: "약 7시간~7시간 20분 (직항)", direct: 5, transfer: 4.5,
+      visaType: "visa", visaBadge: "도착비자(e-VOA) 30일",
+      visa: "한국 일반여권은 무비자 대상이 아니라 도착비자(e-VOA, 30일)가 필요해요. 수수료 500,000루피아, 1회 30일 연장 가능. All Indonesia 도착신고(무료)와 발리 관광세 150,000루피아(Love Bali)도 준비하세요.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 5, sight: 4, food: 4, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 3, cost: 3, diffGauge: 4, sat: 5,
+      season: "4~10월 건기 (7~8월 성수기)",
+      mustDo: "누사페니다 스피드보트(산우르 출발 약 45분), 우붓 계단식 논, 울루와투 절벽 사원, 스미냑 해변",
+      food: "나시고렝, 바비 굴링, 사테, 아보카도 주스",
+      tip: "인천 직항 약 7시간. 산우르에서 누사페니다행 스피드보트를 타면 약 30~45분. 지역 이동은 차량 기사나 앱 호출을 이용하세요.",
+      why: "휴양과 모험을 동시에! 누사페니다 스피드보트와 계단식 논, 절벽 사원까지 다채로운 섬 여행의 대명사예요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "singapore", city: "싱가포르", country: "싱가포르", en: "Singapore", region: "중거리",
+      hours: 6.4, flight: "약 6시간 20분~6시간 35분 (직항)", direct: 5, transfer: 3.4,
+      visaType: "electronic", visaBadge: "무비자 90일 + SGAC",
+      visa: "무비자 90일. 도착 3일 전부터 SG Arrival Card(무료)를 온라인으로 제출하세요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 5, food: 4, nature: 3 },
+      companions: { solo: 5, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "연중 (2~4월 덜 덥고 건조)",
+      mustDo: "마리나베이 샌즈·가든스 바이 더 베이, 센토사, 차이나타운·호커센터, 가든 랩소디",
+      food: "칠리크랩, 하이난 치킨라이스, 라크사, 카야 토스트",
+      tip: "인천 직항 약 6시간 30분. 공항에서 MRT로 시내까지 30~40분, 센토사는 모노레일·케이블카로 들어가요.",
+      why: "치안·위생·교통이 최고 수준인 도시 국가. 처음 떠나는 해외여행지로 온 가족이 편하게 즐기기 좋아요.",
+      icon: "#tr-city"
+    },
+    {
+      id: "kotakinabalu", city: "코타키나발루", country: "말레이시아", en: "Kota Kinabalu, Malaysia", region: "중거리",
+      hours: 5.3, flight: "약 5시간 20분 (직항)", direct: 4.5, transfer: 3.5,
+      visaType: "electronic", visaBadge: "무비자 90일 + MDAC",
+      visa: "무비자 90일. 도착 3일 전부터 MDAC(디지털 입국카드, 무료)를 제출하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 4, sight: 2, food: 3, nature: 5 },
+      companions: { solo: 3, couple: 5, family: 4 },
+      energy: 3, cost: 3, diffGauge: 2, sat: 4,
+      season: "2~4월 건기 (10~12월 우기 잦음)",
+      mustDo: "탄중아루 해변 일몰, 톤구 압둘 라만 해양공원, 키나발루산 국립공원, 카와카와 맹그로브 리버 크루즈",
+      food: "해산물 BBQ, 필리피노 마켓 길거리 음식, 열대 과일",
+      tip: "인천 직항 약 5시간 20분. 시내는 그랩이 편하고, 섬 투어·리버 크루즈는 보트로 이동해요.",
+      why: "일몰 명소와 섬, 열대우림을 한 번에. 비행시간 대비 해양 액티비티 만족도가 높은 가성비 휴양지예요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "guam", city: "괌", country: "미국", en: "Guam, USA", region: "중거리",
+      hours: 4.3, flight: "약 4시간 20분 (직항)", direct: 5, transfer: 2.2,
+      visaType: "electronic", visaBadge: "무비자 45일 + G-CNMI ETA",
+      visa: "한국 여권은 괌-CNMI 비자면제 대상이에요. 출발 5일 전까지 G-CNMI ETA(최대 45일)를 받으세요. 미 국토안보부는 ETA 수수료를 무료로 안내하지만, 신청 화면에서 결제 여부를 한 번 확인하세요. 유효한 ESTA($40.62, 90일)가 있으면 ETA는 필요 없어요. 괌 전자세관신고(EDF)도 준비하세요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 5, sight: 2, food: 3, nature: 3 },
+      companions: { solo: 3, couple: 5, family: 5 },
+      energy: 2, cost: 4, diffGauge: 2, sat: 5,
+      season: "1~5월 건기 (6~11월 우기·태풍)",
+      mustDo: "투몬 비치 리조트, 러버스 포인트 전망대, 차모로 빌리지, 선셋 디너 크루즈",
+      food: "차모로 BBQ, 레드라이스, 코코넛 디저트, 해산물",
+      tip: "인천 직항 약 4시간 20분. 투몬 지역은 도보·트롤리로 다닐 수 있고, 렌터카를 빌리면 남부 해변까지 편해요.",
+      why: "4시간이면 미국령의 에메랄드빛 바다로! 리조트에 머물며 느긋하게 쉬기 좋은 대표 휴양지예요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "cebu", city: "세부·보홀", country: "필리핀", en: "Cebu & Bohol, Philippines", region: "중거리",
+      hours: 4.6, flight: "약 4시간 30분~5시간 (직항)", direct: 4.5, transfer: 4.2,
+      visaType: "electronic", visaBadge: "무비자 30일 + eTravel",
+      visa: "무비자 30일(귀국 항공권·여권 잔여 6개월 이상). 도착 72시간 전부터 eTravel 등록(무료) 후 QR 코드를 준비하세요.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 5, sight: 3, food: 3, nature: 4 },
+      companions: { solo: 3, couple: 5, family: 4 },
+      energy: 3, cost: 2, diffGauge: 3, sat: 4,
+      season: "12~5월 건기 (6~11월 태풍·비)",
+      mustDo: "막탄 리조트, 오슬롭 고래상어 투어, 보홀 초콜릿힐스·안경원숭이, 세부↔보홀 고속페리",
+      food: "렉렉, 시니강, 망고 빙수, 해산물",
+      tip: "인천 직항 약 4시간 30분~5시간. 세부→보홀은 오션젯 등 고속페리로 약 2시간(터미널 이동 포함).",
+      why: "바다와 리조트, 액티비티가 풍부한 필리핀 휴양 중심지. 세부에서 배로 이어지는 보홀의 자연까지 함께 즐겨요.",
+      icon: "#tr-harbor"
+    },
+    {
+      id: "paris", city: "파리", country: "프랑스", en: "Paris, France", region: "장거리",
+      hours: 14.5, flight: "약 14시간 30분 (직항)", direct: 5, transfer: 4,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 4, nature: 2 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 4, cost: 4, diffGauge: 2, sat: 5,
+      season: "4~6월, 9~10월",
+      mustDo: "에펠탑·루브르, 세느강 유람선, 몽마르트르, 베르사유 궁전",
+      food: "크루아상·바게트, 스테이크 프리트, 마카롱, 카페 크레마",
+      tip: "인천 직항 약 14시간 30분. 시내는 메트로로 이동하고, 세느강 유람선은 저녁 야경 코스가 인기예요.",
+      why: "미술관과 카페, 세느강이 만드는 낭만의 도시. 걷기만 해도 명소가 이어지는 관광·미식의 교과서예요.",
+      icon: "#tr-city"
+    },
+    {
+      id: "barcelona", city: "바르셀로나", country: "스페인", en: "Barcelona, Spain", region: "장거리",
+      hours: 14.9, flight: "약 14시간 55분 (직항)", direct: 5, transfer: 3.5,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 5, food: 4, nature: 2 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 4, cost: 4, diffGauge: 2, sat: 5,
+      season: "5~6월, 9~10월",
+      mustDo: "사그라다 파밀리아, 구엘 공원, 람블라스 대로·고딕 지구, 몬세라트 당일치기",
+      food: "타파스, 파에야, 하몽, 츄러스와 초콜릿",
+      tip: "인천 직항 약 14시간 55분. 시내는 메트로·도보로 충분하고, 몬세라트는 산악열차로 당일치기가 가능해요.",
+      why: "가우디 건축과 지중해 해변, 타파스 문화가 공존하는 스페인의 보석. 볼거리와 휴식의 균형이 좋아요.",
+      icon: "#tr-city"
+    },
+    {
+      id: "interlaken", city: "인터라켄·융프라우", country: "스위스", en: "Interlaken, Switzerland", region: "장거리",
+      hours: 13.5, flight: "약 13~14시간 (취리히 직항) + 기차 2시간 15분", direct: 3.2, transfer: 5,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 4, food: 2, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 4 },
+      energy: 4, cost: 5, diffGauge: 2, sat: 5,
+      season: "6~9월 트레킹, 12~3월 스키",
+      mustDo: "융프라우요흐, 라우터브루넨 폭포, 브리엔츠호 유람선, 하더쿨름 전망대",
+      food: "퐁듀, 뢰스티, 스위스 초콜릿, 알프스 치즈",
+      tip: "인천→취리히 직항 뒤 공항역에서 인터라켄 오스트까지 기차로 약 2시간 15분. 융프라우행 산악열차와 호수 유람선까지 기차·배로 이어져요.",
+      why: "눈 덮인 알프스와 에메랄드빛 호수, 기차로 이어지는 환상적인 풍경. 기차·배·케이블카를 갈아타는 재미까지 있어요.",
+      icon: "#tr-mountain"
+    },
+    {
+      id: "rome-amalfi", city: "로마·아말피 해안", country: "이탈리아", en: "Rome & Amalfi Coast, Italy", region: "장거리",
+      hours: 13.5, flight: "약 13시간 30분 (로마 직항) + 기차·페리", direct: 4, transfer: 5,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 3, sight: 5, food: 5, nature: 4 },
+      companions: { solo: 4, couple: 5, family: 3 },
+      energy: 4, cost: 4, diffGauge: 3, sat: 5,
+      season: "4~6월, 9~10월 (여름 아말피는 매우 붐빔)",
+      mustDo: "콜로세움·판테온, 트레비 분수, 나폴리→소렌토 기차·아말피 페리, 포지타노·카프리",
+      food: "로마 카르보나라·카초 에 페페, 나폴리 피자, 레몬 젤라토, 해산물 파스타",
+      tip: "인천 직항 약 13시간 30분. 로마→나폴리 고속열차 1시간 10분, 나폴리→소렌토 1시간 10분, 소렌토→포지타노·아말피는 페리로 30~50분(4~10월 운항)이에요.",
+      why: "고대 로마의 유적과 아말피 해안의 절경을 한 여행에. 고속열차와 페리를 갈아타며 이탈리아 남부까지 즐길 수 있어요.",
+      icon: "#tr-history"
+    },
+    {
+      id: "santorini", city: "산토리니", country: "그리스", en: "Santorini, Greece", region: "장거리",
+      hours: 15.5, flight: "인천→아테네 경유 약 15~17시간 + 국내선 50분 (또는 페리 5~8시간)", direct: 1.5, transfer: 5,
+      visaType: "free", visaBadge: "무비자 90일 (솅겐)",
+      visa: "솅겐 지역 무비자 90일(180일 중). ETIAS는 2026년 12월 기준 아직 시행 전이라 여권만 있으면 돼요. 첫 입국 때 EES 생체정보 등록이 있어요.",
+      difficulty: 3, diffLabel: "고수용",
+      themes: { relax: 4, sight: 5, food: 3, nature: 4 },
+      companions: { solo: 3, couple: 5, family: 3 },
+      energy: 4, cost: 4, diffGauge: 4, sat: 5,
+      season: "5~10월 (7~8월 최성수기)",
+      mustDo: "피라·이아 마을 절벽 산책, 이아 일몰, 아테네→산토리니 페리(고속 5시간/일반 8시간), 카마리 검은 모래 해변",
+      food: "그리스 샐러드, 기로스, 해산물, 화이트 와인",
+      tip: "인천에서 아테네까지 직항이 없어 이스탄불·도하 등에서 한 번 갈아타요. 아테네→산토리니는 국내선 45~55분 또는 피레우스항 페리 5~8시간이에요.",
+      why: "하얀 마을과 에게해의 파란 바다, 세계적인 일몰. 페리를 타고 섬에 들어가는 그 순간부터 특별한 여행이 돼요.",
+      icon: "#tr-harbor"
+    },
+    {
+      id: "hawaii", city: "하와이 호놀룰루", country: "미국", en: "Honolulu, Hawaii, USA", region: "장거리",
+      hours: 7.9, flight: "약 7시간 50분~8시간 (직항)", direct: 5, transfer: 2.4,
+      visaType: "electronic", visaBadge: "ESTA $40.62 (무비자 90일)",
+      visa: "미국 비자면제 프로그램(ESTA) 승인이 필요해요. 수수료 $40.62, 최대 90일 체류. 출발 72시간 전까지 신청을 권장하고, 전자여권이 필요해요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 5, sight: 3, food: 3, nature: 4 },
+      companions: { solo: 3, couple: 5, family: 5 },
+      energy: 3, cost: 5, diffGauge: 1, sat: 5,
+      season: "연중 (4~10월 건기, 12~3월 큰 파도)",
+      mustDo: "와이키키 해변, 다이아몬드 헤드 트레킹, 하나우마만 스노클링, 노스쇼어 드라이브",
+      food: "포케, 로코모코, 쉐이브 아이스, 갈비 플레이트",
+      tip: "인천 직항 약 7시간 50분~8시간. 와이키키는 도보나 트롤리로 다니고, 렌터카로 섬 한 바퀴 드라이브가 추천 코스예요.",
+      why: "직항 8시간 안팎으로 떠나는 미국의 대표 휴양지. 서핑과 트레킹, 리조트 휴양을 한 번에 즐길 수 있어요.",
+      icon: "#tr-beach"
+    },
+    {
+      id: "sydney", city: "시드니", country: "호주", en: "Sydney, Australia", region: "장거리",
+      hours: 10.5, flight: "약 10시간 30분 (직항)", direct: 5, transfer: 4.5,
+      visaType: "electronic", visaBadge: "ETA AUD 20",
+      visa: "호주 ETA(전자여행허가, subclass 601)가 필요해요. Australian ETA 앱으로만 신청하며 수수료는 AUD 20이에요. 승인 후 12개월 유효, 한 번에 최대 3개월 체류할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 5, food: 4, nature: 5 },
+      companions: { solo: 5, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "10~4월 봄·여름 (6~8월 겨울)",
+      mustDo: "오페라하우스·하버브리지, 서큘러키→맨리 페리, 본다이 비치, 블루마운틴",
+      food: "미트파이, 피시앤칩스, 브런치 카페, 오스트레일리아 스테이크",
+      tip: "인천 직항 약 10시간 30분. 시드니 페리(오팔카드)로 서큘러키·맨리·타롱가 동물원을 잇고, 블루마운틴은 기차로 당일치기가 가능해요.",
+      why: "하버의 페리와 해변, 온화한 기후까지. 도시와 자연을 모두 즐기고 싶은 여행자에게 안성맞춤인 도시예요.",
+      icon: "#tr-harbor"
+    },
+    {
+      id: "vancouver", city: "밴쿠버", country: "캐나다", en: "Vancouver, Canada", region: "장거리",
+      hours: 9.9, flight: "약 9시간 50분~10시간 (직항)", direct: 5, transfer: 3.5,
+      visaType: "electronic", visaBadge: "eTA CAD 7",
+      visa: "캐나다 eTA(전자여행허가)가 필요해요. 온라인으로 신청하고 수수료는 CAD 7이에요. 승인 후 최대 5년(여권 만료일까지) 유효, 최대 6개월 체류할 수 있어요.",
+      difficulty: 1, diffLabel: "입문·쉬움",
+      themes: { relax: 3, sight: 4, food: 3, nature: 5 },
+      companions: { solo: 4, couple: 5, family: 5 },
+      energy: 3, cost: 4, diffGauge: 1, sat: 5,
+      season: "6~9월 여름 (12~3월 스키)",
+      mustDo: "스탠리 파크·그랜빌 아일랜드, 캐필라노 현수교, 그라우스 마운틴, 휘슬러 당일치기",
+      food: "연어 요리, 푸틴, 메이플 시럽 디저트, 시장 스낵",
+      tip: "인천 직항 약 9시간 50분~10시간. 시내는 SkyTrain과 SeaBus 페리로 다니고, 가스타운·차이나타운은 도보로 이어져요.",
+      why: "바다와 산이 도시를 감싼 자연 친화 도시. 쾌적한 여름 날씨에 트레킹과 시장 구경, 카페 시간을 함께 즐겨요.",
+      icon: "#tr-mountain"
+    },
+    {
+      id: "london", city: "런던", country: "영국", en: "London, UK", region: "장거리",
+      hours: 14.4, flight: "약 14시간 30분 (직항)", direct: 5, transfer: 4.2,
+      visaType: "electronic", visaBadge: "ETA £20",
+      visa: "영국 ETA(전자여행허가)가 필요해요. 수수료 £20, 최대 6개월 체류, 2년 유효. 2026년 2월 25일부터 의무화됐어요.",
+      difficulty: 2, diffLabel: "보통",
+      themes: { relax: 2, sight: 5, food: 4, nature: 3 },
+      companions: { solo: 5, couple: 5, family: 4 },
+      energy: 4, cost: 5, diffGauge: 2, sat: 5,
+      season: "5~9월 여름, 12월 크리스마스",
+      mustDo: "빅벤·국회의사당, 대영박물관, 타워브리지, 템스강 크루즈·그리니치",
+      food: "피시앤칩스, 애프터눈 티, 인디언 커리, 스콘",
+      tip: "인천 직항 약 14시간 30분. 템스강 크루즈와 더블데커 버스, 지하철로 주요 명소를 이어요.",
+      why: "박물관과 왕실, 뮤지컬이 모인 세계적 도시. 템스강 페리와 버스만으로도 여행이 충분해요.",
+      icon: "#tr-city"
+    }
+  ];
+
+  /* ---------------- questions ---------------- */
+  var QUESTIONS = [
+    {
+      q: "비행기는 얼마나 오래 타고 싶어요?",
+      opts: [
+        { t: "2~3시간대 훌쩍 (일본·대만 등)", v: "near" },
+        { t: "4~6시간대 중거리 (동남아·괌 등)", v: "mid" },
+        { t: "8시간 이상 장거리도 OK (유럽·미주·호주)", v: "long" }
+      ]
+    },
+    {
+      q: "공항에서 숙소까지, 어떤 이동을 원해요?",
+      opts: [
+        { t: "공항에서 바로 숙소 — 직항 비행기만", v: "direct" },
+        { t: "배·페리·기차 타는 맛도 좋아요", v: "transfer" }
+      ]
+    },
+    {
+      q: "이번 여행에서 제일 하고 싶은 건?",
+      opts: [
+        { t: "완전 휴양·호캉스", v: "relax" },
+        { t: "관광·랜드마크·야경", v: "sight" },
+        { t: "미식·맛집 투어", v: "food" },
+        { t: "대자연·액티비티", v: "nature" }
+      ]
+    },
+    {
+      q: "어떤 정도의 '이국적 난이도'가 좋아요?",
+      opts: [
+        { t: "초보도 쉬운 치안·교통 최고", v: "easy" },
+        { t: "적당히 이국적인 난이도", v: "normal" },
+        { t: "길 헤매도 즐거운 모험형", v: "adventure" }
+      ]
+    },
+    {
+      q: "비자·입국 준비는 어디까지 괜찮아요?",
+      opts: [
+        { t: "무비자·여권만 들고 바로", v: "free" },
+        { t: "ESTA·ETA·전자입국신고 정도는 OK", v: "etaOk" }
+      ]
+    },
+    {
+      q: "누구와, 어떤 분위기로 떠나고 싶어요?",
+      opts: [
+        { t: "혼자 조용히 (혼여)", v: "solo" },
+        { t: "연인·친구와 신나게", v: "couple" },
+        { t: "부모님·온 가족과 편하게", v: "family" }
+      ]
+    }
+  ];
+
+  var TIME_LABEL = { near: "2~3시간대 근거리", mid: "4~6시간대 중거리", long: "8시간 이상 장거리" };
+
+  /* 이동 특성 태그: 직항 위주인지, 배·페리·기차 연계가 들어가는지 */
+  var MOVE_TAG = {
+    fukuoka: "직항 위주 · 부산은 페리",
+    osaka: "직항 위주 · 부산은 페리",
+    sapporo: "직항 위주",
+    taipei: "직항 위주",
+    qingdao: "직항 위주",
+    shanghai: "직항 위주",
+    hongkong: "직항 + 스타페리·마카오 페리",
+    danang: "직항 위주",
+    nhatrang: "직항 위주",
+    bangkok: "직항 + 수상보트",
+    chiangmai: "직항(계절 운항)",
+    bali: "직항 + 스피드보트",
+    singapore: "직항 위주",
+    kotakinabalu: "직항 + 보트",
+    guam: "직항 위주",
+    cebu: "직항 + 고속페리",
+    paris: "직항 위주",
+    barcelona: "직항 위주",
+    interlaken: "항공 + 기차·케이블카",
+    "rome-amalfi": "항공 + 고속열차·페리",
+    santorini: "경유 항공 + 국내선·페리",
+    hawaii: "직항 위주",
+    sydney: "직항 + 페리",
+    vancouver: "직항 + SeaBus 페리",
+    london: "직항 + 템스강 크루즈"
+  };
+
+  var THEME_TAG_LABEL = { relax: "휴양", sight: "관광", food: "미식", nature: "자연·액티비티" };
+  var MOVE_LABEL = { direct: "직항으로 바로", transfer: "배·페리·기차 타는 이동" };
+  var THEME_LABEL = { relax: "완전 휴양·호캉스", sight: "관광·랜드마크·야경", food: "미식·맛집 투어", nature: "대자연·액티비티" };
+  var DIFF_LABEL = { easy: "초보도 쉬운 난이도", normal: "적당히 이국적인 난이도", adventure: "모험형 난이도" };
+  var ENTRY_LABEL = { free: "무비자·여권만", etaOk: "ESTA·ETA·전자입국신고 OK" };
+  var COMP_LABEL = { solo: "혼자 조용히", couple: "연인·친구와", family: "부모님·가족과" };
+
+  var STORE_KEY = "cozyLab.overseasTravel.v1";
+  var LETTERS = ["A", "B", "C", "D"];
+
+  /* ---------------- element refs ---------------- */
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    startBtn: document.getElementById("startBtn"),
+    lastBtn: document.getElementById("lastBtn"),
+    backBtn: document.getElementById("backBtn"),
+    stepNo: document.getElementById("stepNo"),
+    fill: document.getElementById("fill"),
+    stage: document.getElementById("stage"),
+    qLabel: document.getElementById("qLabel"),
+    qText: document.getElementById("qText"),
+    opts: document.getElementById("opts"),
+    quizAdA: document.getElementById("quizAdA"),
+    quizAdB: document.getElementById("quizAdB"),
+    resIll: document.getElementById("resIll"),
+    resUse: document.getElementById("resUse"),
+    resName: document.getElementById("resName"),
+    resCountry: document.getElementById("resCountry"),
+    resBadges: document.getElementById("resBadges"),
+    resMatch: document.getElementById("resMatch"),
+    resTicket: document.getElementById("resTicket"),
+    blocks: document.getElementById("blocks"),
+    alts: document.getElementById("alts"),
+    resSummary: document.getElementById("resSummary"),
+    copyBtn: document.getElementById("copyBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var idx = 0;
+  var current = null;
+  var currentAlts = [];
+  var currentPct = 90;
+  var advanceTimer = null;
+
+  /* ---------------- helpers ---------------- */
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function destById(id) {
+    for (var i = 0; i < DESTINATIONS.length; i++) {
+      if (DESTINATIONS[i].id === id) return DESTINATIONS[i];
+    }
+    return null;
+  }
+
+  function themeTags(d) {
+    var order = ["food", "sight", "nature", "relax"];
+    var picked = order.filter(function (k) { return d.themes[k] >= 4; }).slice(0, 2);
+    if (!picked.length) {
+      picked = [order.slice().sort(function (a, b) { return d.themes[b] - d.themes[a]; })[0]];
+    }
+    return picked.map(function (k) { return THEME_TAG_LABEL[k]; }).join("·");
+  }
+
+  function moveTag(d) {
+    return MOVE_TAG[d.id] || "직항 위주";
+  }
+
+  function hoursLabel(h) {
+    var hh = Math.floor(h);
+    var mm = Math.round((h - hh) * 60);
+    if (mm === 60) { hh += 1; mm = 0; }
+    if (mm === 0) return hh + "시간";
+    return hh + "시간 " + mm + "분";
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------------- scoring ---------------- */
+  function timeScore(h, pref) {
+    if (pref === "near") {
+      if (h <= 3.5) return 1;
+      if (h >= 5.5) return 0;
+      return (5.5 - h) / 2.0;
+    }
+    if (pref === "mid") {
+      if (h <= 3.0) return 0.1;
+      if (h < 4.0) return 0.1 + 0.9 * (h - 3.0);
+      if (h <= 8.0) return 1;
+      if (h < 9.5) return 1 - 0.85 * (h - 8.0) / 1.5;
+      return 0.05;
+    }
+    if (h <= 6.5) return 0;
+    if (h >= 8.0) return 1;
+    return (h - 6.5) / 1.5;
+  }
+
+  function diffScore(d, ans) {
+    var t = ans === "easy" ? 1 : (ans === "normal" ? 2 : 3);
+    var gap = Math.abs(d.difficulty - t);
+    if (gap === 0) return 1;
+    if (gap === 1) return 0.6;
+    return 0.15;
+  }
+
+  function visaScore(d, ans) {
+    if (ans === "free") {
+      if (d.visaType === "free") return 1;
+      if (d.visaType === "electronic") return 0.45;
+      return 0.05;
+    }
+    if (d.visaType === "visa") return 0.15;
+    return 1;
+  }
+
+  function scoreDest(d, ans) {
+    var s = 0;
+    s += 24 * timeScore(d.hours, ans[0]);
+    s += 18 * ((ans[1] === "direct" ? d.direct : d.transfer) / 5);
+    s += 20 * (d.themes[ans[2]] / 5);
+    s += 14 * diffScore(d, ans[3]);
+    s += 12 * visaScore(d, ans[4]);
+    s += 12 * (d.companions[ans[5]] / 5);
+    return s;
+  }
+
+  function rankDests(ans) {
+    return DESTINATIONS.map(function (d, i) {
+      return { d: d, s: scoreDest(d, ans), i: i };
+    }).sort(function (a, b) {
+      if (b.s !== a.s) return b.s - a.s;
+      return a.i - b.i;
+    });
+  }
+
+  function matchPercent(topScore) {
+    var pct = Math.round(72 + 27 * (topScore / 100));
+    if (pct > 99) pct = 99;
+    if (pct < 72) pct = 72;
+    return pct;
+  }
+
+  /* ---------------- start ---------------- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !destById(data.id) || !data.ans || data.ans.length !== QUESTIONS.length) return null;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var val = data.ans[i];
+        var ok = QUESTIONS[i].opts.some(function (o) { return o.v === val; });
+        if (!ok) return null;
+      }
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function paintLastButton() {
+    var last = readLast();
+    if (!last) { el.lastBtn.hidden = true; return; }
+    var d = destById(last.id);
+    el.lastBtn.hidden = false;
+    el.lastBtn.textContent = "지난번 추천 다시 보기 · ";
+    var b = document.createElement("b");
+    b.textContent = d.city + " (" + d.country + ")";
+    el.lastBtn.appendChild(b);
+  }
+
+  el.startBtn.addEventListener("click", function () { startQuiz(); });
+
+  el.lastBtn.addEventListener("click", function () {
+    var last = readLast();
+    if (!last) return;
+    var d = destById(last.id);
+    var ranked = rankDests(last.ans);
+    var alts = ranked.filter(function (r) { return r.d.id !== d.id; }).slice(0, 2).map(function (r) { return r.d; });
+    renderResult(d, last.ans, last.pct || matchPercent(ranked[0].s), alts);
+    show(el.result);
+  });
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz() {
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    renderQuestion(true);
+    show(el.quiz);
+  }
+
+  function renderQuestion(fresh) {
+    var q = QUESTIONS[idx];
+    el.stepNo.textContent = "Q " + pad(idx + 1) + " / " + pad(QUESTIONS.length);
+    el.qLabel.textContent = "QUESTION " + pad(idx + 1);
+    el.qText.textContent = q.q;
+    el.fill.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el.backBtn.disabled = idx === 0;
+    el.quizAdA.hidden = !(idx === 1 || idx === 2);   // Q2~3
+    el.quizAdB.hidden = !(idx === 4 || idx === 5);   // Q5~6
+
+    el.opts.innerHTML = "";
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = LETTERS[i];
+      var txt = document.createElement("span");
+      txt.textContent = o.t;
+      b.appendChild(badge);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+
+    if (fresh) window.scrollTo(0, 0);
+    var stage = el.stage;
+    stage.classList.remove("anim");
+    void stage.offsetWidth;
+    stage.classList.add("anim");
+  }
+
+  function pick(i) {
+    answers[idx] = i;
+    var nodes = el.opts.querySelectorAll(".opt");
+    for (var k = 0; k < nodes.length; k++) {
+      var on = k === i;
+      nodes[k].classList.toggle("sel", on);
+      nodes[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (idx === QUESTIONS.length - 1) {
+        finish();
+      } else {
+        idx += 1;
+        renderQuestion(false);
+      }
+    }, 280);
+  }
+
+  el.backBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    window.clearTimeout(advanceTimer);
+    idx -= 1;
+    renderQuestion(false);
+  });
+
+  function finish() {
+    var ans = answers.map(function (a, qi) {
+      return QUESTIONS[qi].opts[a === null ? 0 : a].v;
+    });
+    var ranked = rankDests(ans);
+    var top = ranked[0];
+    var pct = matchPercent(top.s);
+    var alts = ranked.slice(1, 3).map(function (r) { return r.d; });
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ id: top.d.id, ans: ans, pct: pct, at: new Date().toISOString() }));
+    } catch (e) { /* storage may be blocked; the test still works */ }
+
+    renderResult(top.d, ans, pct, alts);
+    paintLastButton();
+    show(el.result);
+  }
+
+  /* ---------------- result ---------------- */
+  function gaugeHTML(d) {
+    var rows = [
+      ["체력소모", "가벼움", "빡셈", d.energy],
+      ["비용", "가성비", "프리미엄", d.cost],
+      ["난이도", "쉬움", "고수용", d.diffGauge],
+      ["만족도", "아쉬움", "최고", d.sat]
+    ];
+    var h = '<div class="gauges" aria-label="여행지 게이지">';
+    rows.forEach(function (r) {
+      var segs = "";
+      for (var i = 1; i <= 5; i++) {
+        segs += '<span class="g-seg' + (i <= r[3] ? " on" : "") + '"></span>';
+      }
+      h += '<div class="g-item">' +
+        '<div class="g-top"><b>' + r[0] + '</b><span class="g-ends">' + r[1] + ' ↔ ' + r[2] + '</span><em>' + r[3] + '/5</em></div>' +
+        '<div class="g-bar" role="img" aria-label="' + r[0] + ' 5점 만점에 ' + r[3] + '점">' + segs + '</div>' +
+        '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function ticketHTML(d) {
+    return '<div class="ticket">' +
+      '<div class="tk-top"><span class="tk-k">Boarding Pass · Traveler\'s Pick</span><span class="tk-tag">' + d.region + '</span></div>' +
+      '<div class="tk-name">' + d.city + '</div>' +
+      '<div class="tk-en">' + d.en + ' · ' + d.country + '</div>' +
+      '<div class="tk-row">' +
+        '<div class="tk-time"><span>FLIGHT</span><b>' + hoursLabel(d.hours) + '</b><i>인천 출발 기준</i></div>' +
+        '<div class="tk-info">' +
+          '<div><em>구간·환승</em>' + d.flight + '</div>' +
+          '<div><em>비자·입국</em>' + d.visaBadge + '</div>' +
+          '<div><em>추천 시즌</em>' + d.season + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' + gaugeHTML(d);
+  }
+
+  function altHTML(a, i) {
+    return '<div class="alt-card">' +
+      '<div class="alt-top"><span class="alt-no">대안 ' + (i + 1) + '</span><span class="alt-vin">' + a.region + ' · ' + a.visaBadge + '</span></div>' +
+      '<div class="alt-name">' + a.city + '<span>' + a.country + '</span></div>' +
+      '<div class="alt-en">' + a.en + '</div>' +
+      '<p class="alt-meta">인천 출발 ' + a.flight + ' · 난이도 ' + a.diffLabel + '</p>' +
+      '<p class="alt-why">' + a.why + '</p>' +
+    '</div>';
+  }
+
+  function prefText(ans) {
+    return [
+      TIME_LABEL[ans[0]],
+      MOVE_LABEL[ans[1]],
+      THEME_LABEL[ans[2]],
+      DIFF_LABEL[ans[3]],
+      ENTRY_LABEL[ans[4]],
+      COMP_LABEL[ans[5]]
+    ].join(" · ");
+  }
+
+  function buildSummary(d, ans, pct, alts) {
+    var L = [];
+    L.push("✈️ 나만의 해외 여행지 추천 테스트");
+    L.push("나의 여행 취향: " + prefText(ans));
+    L.push("");
+    L.push("최종 추천 여행지: " + d.city + " (" + d.country + ")");
+    L.push("인천 출발 비행시간: " + d.flight);
+    L.push("비자·입국: " + d.visaBadge + " — " + d.visa);
+    L.push("여행 난이도: " + d.diffLabel);
+    L.push("추천 시즌: " + d.season);
+    L.push("테마: " + themeTags(d) + " · 이동 특성: " + moveTag(d));
+    L.push("여행 궁합: " + pct + "%");
+    L.push("체력소모 " + d.energy + "/5 · 비용 " + d.cost + "/5 · 난이도 " + d.diffGauge + "/5 · 만족도 " + d.sat + "/5");
+    L.push("");
+    L.push("· 왜 이 여행지: " + d.why);
+    L.push("· 꼭 해볼 것: " + d.mustDo);
+    L.push("· 꼭 먹어볼 것: " + d.food);
+    L.push("· 이동·입국 팁: " + d.tip);
+    L.push("");
+    L.push("· 대안 여행지: " + alts.map(function (a) { return a.city + " (" + a.country + ")"; }).join(" / "));
+    L.push("");
+    L.push("30초로 보는 나만의 해외 여행지 추천 테스트 · 코지 테스트 랩");
+    return L.join("\n");
+  }
+
+  function renderResult(d, ans, pct, alts) {
+    current = d;
+    currentAlts = alts;
+    currentPct = pct;
+    el.resUse.setAttribute("href", d.icon);
+    el.resIll.setAttribute("aria-label", d.city + " 일러스트");
+    el.resName.textContent = d.city;
+    el.resCountry.textContent = d.country + " · " + d.en;
+    el.resBadges.innerHTML =
+      '<span class="mini">' + d.visaBadge + '</span>' +
+      '<span class="mini">난이도 · ' + d.diffLabel + '</span>' +
+      '<span class="mini">' + themeTags(d) + '</span>' +
+      '<span class="mini soft">' + moveTag(d) + '</span>';
+    el.resMatch.textContent = String(pct);
+    el.resTicket.innerHTML = ticketHTML(d);
+
+    el.blocks.innerHTML =
+      '<div class="block"><h3>왜 이 여행지인가요</h3>' +
+        '<p>‘' + prefText(ans) + '’ 취향을 기준으로 실제 해외 여행지 ' + DESTINATIONS.length + '곳을 비교했어요.</p>' +
+        '<p>' + d.why + '</p>' +
+      '</div>' +
+      '<div class="block"><h3>꼭 해볼 것</h3><p>' + d.mustDo + '</p></div>' +
+      '<div class="block"><h3>꼭 먹어볼 것</h3><p>' + d.food + '</p></div>' +
+      '<div class="block"><h3>비자·입국 규정</h3><p>' + d.visa + '</p></div>' +
+      '<div class="block"><h3>이동 팁</h3><p>' + d.tip + '</p></div>';
+
+    var altHtml = '<div class="alts-title">다음으로 잘 맞는 대안 여행지</div>';
+    alts.forEach(function (a, i) { altHtml += altHTML(a, i); });
+    el.alts.innerHTML = altHtml;
+
+    el.resSummary.textContent = buildSummary(d, ans, pct, alts);
+  }
+
+  el.retryBtn.addEventListener("click", function () { startQuiz(); });
+
+  /* ---------------- copy & share ---------------- */
+  function selectSummary() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.resSummary);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fallbackCopy() {
+    if (!selectSummary()) { toast("요약 박스를 길게 눌러 주세요"); return; }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    toast(ok ? "복사했어요!" : "길게 눌러 복사해 주세요");
+  }
+
+  function copySummary() {
+    var text = el.resSummary.textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("복사했어요!"); }, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!current) return;
+    copySummary();
+  });
+
+  el.shareBtn.addEventListener("click", function () {
+    if (!current) return;
+    var text = el.resSummary.textContent || "";
+    if (navigator.share) {
+      navigator.share({
+        title: "나만의 해외 여행지 추천 테스트",
+        text: text
+      }).catch(function () { /* 사용자가 취소한 경우는 그대로 둡니다 */ });
+    } else {
+      copySummary();
+      toast("공유 기능이 없어 결과를 복사했어요!");
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  paintLastButton();
+})();
+
+</script>
+</body>
+</html>

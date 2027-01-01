@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f6">
+<meta name="description" content="생년월일(양력)만 입력하면 태양 별자리와 달 별자리를 계산해 4원소·3양식·수호성·키워드, 성격·연애·일과 재물·2027년 흐름까지 5줄씩 풀어 주는 서양 별자리·점성술 리포트. 12별자리 상세 해설과 점성술 용어 안내 포함.">
+<title>서양 별자리·점성술 리포트 (태양 별자리·달 별자리) | 코지 테스트 랩</title>
+<style>
+  :root{
+    --bg:#eef1f6;
+    --paper:#ffffff;
+    --paper-2:#f5f7fb;
+    --card:#ffffff;
+    --ink:#1b2233;
+    --ink-2:#48536b;
+    --ink-3:#7c879c;
+    --accent:#4f46b8;
+    --accent-deep:#37318f;
+    --accent-soft:#eef0ff;
+    --gold:#a8731c;
+    --gold-soft:#fbf3e2;
+    --ok:#1c7c54;
+    --ok-soft:#e7f5ee;
+    --warn:#b23a2a;
+    --line:rgba(27,34,51,.12);
+    --line-2:rgba(27,34,51,.07);
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Noto Serif CJK KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    --font-mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(42px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(120% 50% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 62%),
+      radial-gradient(60% 34% at 100% 8%, rgba(79,70,184,.07) 0%, rgba(79,70,184,0) 70%),
+      linear-gradient(180deg,#f3f5fa 0%,#e9edf4 100%);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative; background:var(--paper);
+    border:1px solid rgba(27,34,51,.10); border-radius:20px;
+    box-shadow:0 26px 58px -32px rgba(27,40,90,.35), 0 2px 6px rgba(27,40,90,.05);
+    overflow:hidden;
+  }
+  .inner{position:relative; z-index:1; padding:15px 16px 24px;}
+  @media (min-width:480px){ .inner{padding:19px 26px 28px;} }
+
+  /* ---------- site nav ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:9px; margin-bottom:14px; border-bottom:1px dashed var(--line);
+  }
+  .sitenav a{font-size:11.5px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{font-size:9.5px; letter-spacing:.22em; color:var(--accent); font-weight:700;}
+
+  /* ---------- hero ---------- */
+  .masthead{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding-bottom:7px; margin-bottom:16px;
+    border-bottom:2px solid var(--line);
+    font-size:9.5px; letter-spacing:.2em; color:var(--ink-3); font-weight:600;
+  }
+  .masthead .m-right{color:var(--accent-deep);}
+  .hero{text-align:center; padding:2px 2px 0;}
+  .emblem{width:146px; height:146px; display:block; margin:0 auto 6px;}
+  .kicker{font-size:9.5px; letter-spacing:.24em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;}
+  .hero h1{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(27px, 7.4vw, 36px); line-height:1.3; letter-spacing:-0.025em;
+    margin:0 0 10px; color:var(--ink);
+  }
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .lede{margin:0 auto; max-width:430px; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+
+  /* ---------- form ---------- */
+  .form-card{
+    margin-top:18px; padding:17px 14px 14px;
+    background:linear-gradient(180deg,#ffffff,#f6f8fc);
+    border:1px solid var(--line); border-radius:16px;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.6), 0 10px 24px -22px rgba(27,40,90,.35);
+  }
+  @media (min-width:480px){ .form-card{padding:19px 18px 16px;} }
+  .field{margin-bottom:15px;}
+  .field-label{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:7px;}
+  .field-label .num{
+    display:inline-grid; place-items:center; width:20px; height:20px; flex:0 0 auto;
+    border-radius:50%; background:var(--accent); color:#fff;
+    font-size:9.5px; font-weight:700; letter-spacing:0;
+  }
+  .field-label small{margin-left:auto; font-size:9.5px; font-weight:600; color:var(--ink-3); letter-spacing:.1em; text-transform:uppercase;}
+  select{
+    -webkit-appearance:none; appearance:none;
+    width:100%; height:46px; padding:0 32px 0 11px;
+    font:inherit; font-size:14.5px; font-weight:600; color:var(--ink);
+    background-color:#ffffff; border:1px solid #ccd5e4; border-radius:10px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2348536b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 11px center;
+    cursor:pointer;
+  }
+  select:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-color:var(--accent);}
+  .date-row{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:7px;}
+  .date-row select{padding-left:9px; padding-right:26px;}
+  .err{color:var(--warn); font-size:11.5px; font-weight:600; margin:6px 2px 0;}
+  .hint{font-size:11px; color:var(--ink-3); margin:6px 2px 0; line-height:1.55;}
+  .btn-primary{
+    width:100%; height:52px; margin-top:4px; border:0; border-radius:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:linear-gradient(180deg,#6257cf,#463cae); color:#ffffff;
+    font:inherit; font-weight:700; font-size:15.5px; letter-spacing:-0.01em;
+    box-shadow:0 14px 26px -16px rgba(55,49,143,.85), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn-primary:hover{filter:brightness(1.06);}
+  .btn-primary:active{transform:translateY(1px);}
+  .btn-primary svg{width:17px; height:17px;}
+  .privacy-note{font-size:10.5px; color:var(--ink-3); text-align:center; margin:10px 0 0; line-height:1.55;}
+  .last-link{
+    display:block; width:100%; margin:12px 0 0; padding:11px 12px;
+    border:1px dashed #b9c3d6; border-radius:11px; background:#f8fafd;
+    color:var(--ink-2); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; line-height:1.5;
+  }
+  .last-link:hover{color:var(--accent-deep); border-color:var(--accent);}
+
+  /* ---------- result head ---------- */
+  .report-head{position:relative; padding:4px 2px 0; margin-bottom:4px;}
+  .report-head .mast{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.2em; color:var(--accent); font-weight:700; margin-bottom:4px;}
+  .report-title{font-family:var(--font-display); font-size:clamp(22px,6.2vw,28px); line-height:1.32; font-weight:700; letter-spacing:-0.02em; margin:0 0 9px; padding-right:54px;}
+  .report-title em{font-style:normal; color:var(--accent);}
+  .seal-stamp{
+    position:absolute; top:2px; right:0; width:46px; height:46px; border-radius:14px;
+    display:grid; place-items:center; font-family:var(--font-display); font-size:19px; font-weight:700;
+    color:#ffffff; background:linear-gradient(150deg,#6257cf,#3b339c); transform:rotate(4deg);
+    box-shadow:0 10px 20px -12px rgba(55,49,143,.8);
+  }
+  .meta-row{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:2px;}
+  .meta-chip{
+    display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:99px;
+    font-size:11px; font-weight:600; color:var(--ink-2); background:var(--paper-2); border:1px solid var(--line);
+  }
+  .meta-chip.accent{color:var(--accent-deep); border-color:rgba(79,70,184,.3); background:var(--accent-soft);}
+
+  /* ---------- result body ---------- */
+  .res-sec{margin-top:22px;}
+  .sec-head{display:flex; align-items:center; gap:8px; margin:0 0 11px; padding-bottom:7px; border-bottom:1px solid var(--line);}
+  .sec-no{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--accent); font-weight:700; border:1px solid rgba(79,70,184,.3); border-radius:99px; padding:2px 7px;}
+  .sec-head h3{font-family:var(--font-display); font-size:19px; font-weight:700; letter-spacing:-0.01em; margin:0; line-height:1.3;}
+  .sec-head .sec-hj{margin-left:auto; font-size:11px; color:var(--ink-3); letter-spacing:.14em; font-family:var(--font-mono);}
+  .sec-sub{font-size:12.5px; line-height:1.68; color:var(--ink-2); margin:-3px 0 11px;}
+
+  .sign-pair{display:grid; grid-template-columns:1fr; gap:10px;}
+  @media (min-width:430px){ .sign-pair{grid-template-columns:1fr 1fr;} }
+  .sign-card{
+    border:1px solid var(--line); border-radius:16px; padding:14px 13px 13px;
+    background:linear-gradient(180deg,#ffffff,#f7f9fd); min-width:0;
+    box-shadow:0 12px 26px -24px rgba(27,40,90,.4);
+  }
+  .sign-card.moon{background:linear-gradient(180deg,#ffffff,#f3f4fd);}
+  .sc-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;}
+  .sc-badge{font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; font-weight:700; color:var(--gold);}
+  .sign-card.moon .sc-badge{color:var(--accent);}
+  .sc-glyph{
+    width:46px; height:46px; flex:0 0 auto; border-radius:50%;
+    display:grid; place-items:center; font-size:22px; color:#ffffff;
+    background:radial-gradient(circle at 35% 30%, #e2b458, #b07a1f 62%, #8a5c12);
+    box-shadow:0 0 20px -8px rgba(176,122,31,.65);
+  }
+  .sign-card.moon .sc-glyph{background:radial-gradient(circle at 35% 30%, #8d84ef, #4f46b8 62%, #37318f); box-shadow:0 0 20px -8px rgba(79,70,184,.65);}
+  .sc-name{margin:0 0 1px; font-family:var(--font-display); font-size:21px; font-weight:700; line-height:1.3; letter-spacing:-0.01em;}
+  .sc-name small{font-family:var(--font-body); font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:.02em;}
+  .sc-dates{margin:0 0 8px; font-size:11px; color:var(--ink-3); line-height:1.5;}
+  .sc-kw{display:flex; flex-wrap:wrap; gap:4px; margin-bottom:9px;}
+  .sc-kw span{font-size:11px; font-weight:700; color:var(--accent-deep); background:var(--accent-soft); border-radius:99px; padding:2px 8px; line-height:1.5;}
+  .sc-facts{margin:0; padding-top:8px; border-top:1px dashed var(--line);}
+  .sc-facts div{padding:5px 0; border-bottom:1px dashed var(--line-2);}
+  .sc-facts div:last-child{border-bottom:0; padding-bottom:0;}
+  .sc-facts dt{font-size:9.5px; letter-spacing:.1em; font-weight:700; color:var(--ink-3); font-family:var(--font-mono);}
+  .sc-facts dd{margin:1px 0 0; font-size:11.5px; line-height:1.55; color:var(--ink-2);}
+  .sc-facts dd b{display:inline-block; color:var(--ink); font-size:12.5px; margin-right:4px;}
+
+  /* flip card (3D) */
+  .wflip{perspective:1400px; cursor:pointer; outline:none; margin:10px 0;}
+  .wflip:focus-visible{box-shadow:0 0 0 2px rgba(79,70,184,.55); border-radius:18px;}
+  .wflip-inner{
+    display:grid; transform-style:preserve-3d; -webkit-transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.2,.72,.2,1); position:relative;
+  }
+  .wflip.is-flipped .wflip-inner{transform:rotateY(180deg);}
+  .wface{
+    grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:18px; border:1px solid var(--line); background:#ffffff;
+    box-shadow:0 14px 30px -24px rgba(27,40,90,.4);
+    padding:17px 15px; min-height:132px; color:var(--ink);
+    display:flex; flex-direction:column; justify-content:center;
+    word-break:keep-all;
+  }
+  .wback{transform:rotateY(180deg); justify-content:flex-start; background:linear-gradient(180deg,#ffffff,#f6f7fe);}
+  .wf-k{font-family:var(--font-mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:5px;}
+  .wfront h4{margin:0 0 5px; font-family:var(--font-display); font-size:18px; line-height:1.4; color:var(--ink); font-weight:700;}
+  .wfront h4 em{font-style:normal; color:var(--accent);}
+  .wf-teaser{margin:0; font-size:13px; color:var(--ink-2); line-height:1.66;}
+  .wf-hint{
+    margin-top:11px; display:flex; align-items:center; gap:5px;
+    font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; color:var(--accent);
+  }
+  .wf-hint::before{content:"↻"; font-size:13px;}
+  .wb-title{font-family:var(--font-display); font-size:16.5px; font-weight:700; color:var(--accent-deep); margin:0 0 8px; line-height:1.4;}
+  .wb-lines{margin:0; padding:0; list-style:none;}
+  .wb-lines li{position:relative; padding-left:14px; margin:0 0 6px; font-size:13px; line-height:1.74; color:#2a3348;}
+  .wb-lines li::before{content:"✦"; position:absolute; left:0; top:0; color:#b07a1f; font-size:9.5px; line-height:2.3;}
+  .wb-hint{margin-top:9px; font-family:var(--font-mono); font-size:9px; letter-spacing:.1em; color:var(--ink-3);}
+
+  /* combo panel */
+  .combo{border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,#ffffff,#f6f8fd); padding:4px 14px; margin-top:2px;}
+  .combo-row{padding:11px 0; border-bottom:1px dashed var(--line);}
+  .combo-row:last-child{border-bottom:0;}
+  .combo-row .cu{display:inline-block; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.12em; font-weight:700; color:var(--accent); margin-bottom:3px;}
+  .combo-row p{margin:0; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+  .combo-row p b{color:var(--ink);}
+
+  .disclaimer{
+    margin:14px 0 0; padding:12px 13px; border-radius:12px; border:1px dashed var(--line);
+    background:var(--paper-2); font-size:11.5px; line-height:1.7; color:var(--ink-3);
+  }
+  .disclaimer b{color:var(--ink-2);}
+
+  /* glossary in result */
+  .gloss{margin-top:22px; border:1px solid var(--line); border-radius:16px; padding:15px 15px 12px; background:#ffffff;}
+  .gloss h3{margin:0 0 8px; font-family:var(--font-display); font-size:17px; color:var(--ink); line-height:1.4;}
+  .gloss dl{margin:0;}
+  .gloss dt{font-size:13px; font-weight:700; color:var(--accent-deep); margin-top:9px;}
+  .gloss dt:first-child{margin-top:0;}
+  .gloss dd{margin:2px 0 0; font-size:12.5px; line-height:1.7; color:var(--ink-2);}
+
+  /* actions */
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:16px;}
+  .btn-copy{
+    grid-column:1 / -1; height:50px; border-radius:12px; border:1px solid #342d96;
+    background:linear-gradient(180deg,#5d52cf,#40379f); color:#ffffff;
+    font:inherit; font-weight:700; font-size:15px; cursor:pointer;
+    box-shadow:0 12px 22px -16px rgba(55,49,143,.9), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn-copy:active{transform:translateY(1px);}
+  .btn-ghost{
+    height:48px; border-radius:12px; border:1px solid #c6d0e0; background:#ffffff;
+    color:var(--ink-2); font:inherit; font-weight:700; font-size:13.5px; cursor:pointer;
+  }
+  .btn-ghost:hover{color:var(--accent-deep); border-color:var(--accent);}
+  .copy-plain{margin-top:9px; border:1px solid var(--line); border-radius:12px; background:var(--paper-2); padding:0 12px;}
+  .copy-plain summary{cursor:pointer; list-style:none; padding:10px 2px; font-size:12px; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:6px;}
+  .copy-plain summary::-webkit-details-marker{display:none;}
+  .copy-plain summary::before{content:"+"; color:var(--accent); font-weight:700; font-size:14px; line-height:1;}
+  .copy-plain[open] summary::before{content:"−";}
+  .copy-plain pre{
+    margin:0 0 8px; padding:10px 11px; border-radius:9px; background:#ffffff; border:1px solid var(--line-2);
+    font-family:var(--font-body); font-size:12px; line-height:1.7; color:var(--ink);
+    white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere;
+    -webkit-user-select:text; user-select:text; touch-action:manipulation;
+  }
+  .copy-plain .copy-tip{margin:0 2px 10px; font-size:10.5px; color:var(--ink-3); line-height:1.55;}
+
+  /* recs + footer */
+  .recs{margin-top:18px;}
+  .recs-title{font-size:10px; letter-spacing:.12em; color:var(--ink-3); font-weight:700; margin-bottom:6px;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:6px;}
+  @media (min-width:420px){ .recs-grid{grid-template-columns:1fr 1fr;} }
+  .rec{
+    display:flex; align-items:center; gap:8px; padding:9px 10px;
+    border:1px solid var(--line); border-radius:11px; background:#ffffff;
+    text-decoration:none; color:var(--ink); min-width:0;
+  }
+  .rec:hover{border-color:var(--accent);}
+  .rec .rec-t{min-width:0;}
+  .rec b{display:block; font-size:11.5px; line-height:1.4;}
+  .rec span{font-size:9.5px; color:var(--ink-3); display:block; line-height:1.4;}
+  .rec .arrow{margin-left:auto; color:var(--accent); font-size:13px; flex:0 0 auto;}
+  .foot{margin:20px 0 0; padding-top:13px; border-top:1px solid var(--line); text-align:center; font-size:10.5px; line-height:1.75; color:var(--ink-3);}
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(79,70,184,.35);}
+  .foot a:hover{color:var(--accent-deep);}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px); opacity:0; pointer-events:none;
+    background:#1b2233; color:#ffffff; font-size:12.5px; font-weight:600;
+    padding:10px 18px; border-radius:99px; z-index:30;
+    box-shadow:0 12px 24px -10px rgba(0,0,0,.4);
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  .screen[hidden]{display:none;}
+  .screen.on{animation:fadeIn .28s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  /* clean white overrides for shared .gz.gz-light (cozy-v2.css) */
+  .page .gz.gz-light{background:#ffffff; border-color:var(--line); box-shadow:0 14px 34px -28px rgba(27,40,90,.35);}
+  .page .gz.gz-light .gz-kicker{color:var(--accent-deep); border-color:rgba(79,70,184,.3); background:rgba(79,70,184,.05);}
+  .page .gz.gz-light h2{color:var(--ink);}
+  .page .gz.gz-light h2 em{color:var(--accent-deep);}
+  .page .gz.gz-light h3{color:var(--accent-deep);}
+  .page .gz.gz-light h3::before{background:var(--accent); box-shadow:none;}
+  .page .gz.gz-light p, .page .gz.gz-light ul li, .page .gz.gz-light .gz-faq dd{color:#3a445b;}
+  .page .gz.gz-light p b, .page .gz.gz-light li b, .page .gz.gz-light .gz-faq dt{color:var(--ink);}
+  .page .gz.gz-light ul li::before{color:#b07a1f;}
+  .page .gz.gz-light .gz-faq dt::before{color:var(--accent);}
+  .page .gz.gz-light .gz-faq dd::before{color:#b07a1f;}
+  .page .gz.gz-light .gz-links{border-top-color:var(--line);}
+  .page .gz.gz-light .gz-links a{background:rgba(79,70,184,.07); border-color:rgba(79,70,184,.3); color:var(--accent-deep);}
+  .page .gz.gz-light .gz-links a:hover{background:rgba(79,70,184,.13); border-color:var(--accent); color:var(--ink);}
+  .page .gz.gz-light .gz-links a span{color:var(--ink-3);}
+  .page .gz.gz-light .gz-note{color:var(--ink-3);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.001s !important; animation-duration:.001s !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/western-astrology.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="masthead">
+          <span>VOL. WESTERN &middot; ZODIAC</span>
+          <span class="m-right">태양 별자리 &middot; 달 별자리 &middot; 2027</span>
+        </div>
+
+        <div class="hero">
+          <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="황도 12궁 별자리 문양">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(79,70,184,.35)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(79,70,184,.22)" stroke-width="1" stroke-dasharray="1 5"/>
+            <circle cx="100" cy="100" r="40" fill="#f3f4fd" stroke="rgba(79,70,184,.35)" stroke-width="1"/>
+            <g font-family="'Hahmlet','Noto Serif CJK KR',serif" font-size="12.5" font-weight="700" text-anchor="middle">
+              <text x="100" y="22" fill="#b07a1f">♈</text>
+              <text x="144.5" y="34" fill="#4f46b8">♉</text>
+              <text x="173" y="62.5" fill="#b07a1f">♊</text>
+              <text x="185" y="104" fill="#4f46b8">♋</text>
+              <text x="173" y="145.5" fill="#b07a1f">♌</text>
+              <text x="144.5" y="172" fill="#4f46b8">♍</text>
+              <text x="100" y="184" fill="#b07a1f">♎</text>
+              <text x="55.5" y="172" fill="#4f46b8">♏</text>
+              <text x="27" y="145.5" fill="#b07a1f">♐</text>
+              <text x="15" y="104" fill="#4f46b8">♑</text>
+              <text x="27" y="62.5" fill="#b07a1f">♒</text>
+              <text x="55.5" y="34" fill="#4f46b8">♓</text>
+            </g>
+            <circle cx="100" cy="100" r="24" fill="#4f46b8"/>
+            <circle cx="100" cy="100" r="19" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+            <text x="100" y="106.5" text-anchor="middle" font-family="'Hahmlet','Noto Serif CJK KR',serif" font-size="17" font-weight="700" fill="#ffffff">☉☽</text>
+            <path d="M100 10 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4z" fill="#b07a1f" opacity=".85"/>
+            <path d="M174 26 l1 2.3 2.3 1 -2.3 1 -1 2.3 -1 -2.3 -2.3 -1 2.3 -1z" fill="#4f46b8" opacity=".7"/>
+          </svg>
+          <div class="kicker">Western Astrology Report &middot; Sun &amp; Moon</div>
+          <h1>별이 새겨진 내 안의<br><em>서양 별자리</em> 리포트</h1>
+          <p class="lede">생년월일 하나로 태양 별자리와 달 별자리를 찾고, 4원소·3양식·수호성부터 성격·연애·일과 재물, 2027년 흐름까지 다섯 줄씩 풀어 드려요.</p>
+        </div>
+
+        <form class="form-card" id="westForm" novalidate>
+          <div class="field">
+            <div class="field-label"><span class="num">01</span> 생년월일 <small>양력 &middot; Solar</small></div>
+            <div class="date-row">
+              <select id="selYear" aria-label="출생 연도"></select>
+              <select id="selMonth" aria-label="출생 월"></select>
+              <select id="selDay" aria-label="출생 일"></select>
+            </div>
+            <p class="err" id="birthErr" hidden>생년월일을 모두 선택해 주세요.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label"><span class="num">02</span> 태어난 시간 <small>Birth Time &middot; 선택</small></div>
+            <select id="selHour" class="full" aria-label="태어난 시간"></select>
+            <p class="hint">달은 하루에도 약 13도씩 움직여요. 시간을 모르면 정오(12:00) 기준으로 계산해요.</p>
+          </div>
+
+          <button class="btn-primary" id="submitBtn" type="submit">
+            <span>내 별자리 리포트 보기</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="privacy-note">입력한 정보는 이 화면 안에서만 계산되고 서버로 전송되지 않아요.</p>
+        </form>
+
+        <button class="last-link" id="lastBtn" type="button" hidden>지난번에 본 별자리 다시 보기</button>
+
+        <!-- ===== ① 시작 화면 하단 AD 배너 자리 ===== -->
+        <div class="adslot" id="startAd" role="complementary" aria-label="시작 화면 하단 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result" hidden>
+        <div class="report-head">
+          <div class="mast">WESTERN ASTROLOGY REPORT &middot; SUN ☉ MOON ☽</div>
+          <h2 class="report-title" id="reportTitle"></h2>
+          <div class="seal-stamp" aria-hidden="true">☉☽</div>
+          <div class="meta-row" id="metaRow"></div>
+        </div>
+
+        <div id="westContent"></div>
+
+        <!-- 점성술 용어 (정적 안내) -->
+        <section class="gloss" aria-labelledby="west-gloss-h">
+          <h3 id="west-gloss-h">점성술 용어, 쉽게 알기</h3>
+          <dl>
+            <dt>황도 12궁</dt><dd>태양이 1년 동안 지나는 길(황도)을 30도씩 열두 칸으로 나눈 구간이에요. 양자리부터 물고기자리까지 이어집니다.</dd>
+            <dt>태양 별자리 (Sun Sign)</dt><dd>생일에 태양이 있던 별자리로, 타고난 중심 성향과 에너지를 나타내요. 생년월일만으로 거의 정확히 정해집니다.</dd>
+            <dt>달 별자리 (Moon Sign)</dt><dd>태어난 날 달이 있던 별자리로, 감정과 무의식적인 반응 방식을 보여 줘요. 달은 하루에 약 13도씩 움직여 태어난 시각에 따라 하루 안에도 달라질 수 있습니다.</dd>
+            <dt>4원소 &middot; 3양식 &middot; 수호성</dt><dd>12별자리는 불&middot;흙&middot;공기&middot;물의 4원소와 활동&middot;고정&middot;변통의 3양식으로 묶여요. 4원소는 에너지의 성질을, 3양식은 에너지가 움직이는 방식을, 수호성은 별자리의 성격을 이끄는 행성을 뜻합니다.</dd>
+          </dl>
+        </section>
+
+        <div class="actions">
+          <button class="btn-copy" id="copyBtn" type="button">결과 복사하기</button>
+          <button class="btn-ghost" id="shareBtn" type="button">공유 링크 복사</button>
+          <button class="btn-ghost" id="retryBtn" type="button">다시 보기</button>
+        </div>
+
+        <details class="copy-plain" id="copyDetails">
+          <summary>결과 텍스트 펼쳐서 직접 복사하기</summary>
+          <pre id="summaryText" tabindex="0" aria-label="복사할 결과 텍스트"></pre>
+          <p class="copy-tip">복사 버튼이 동작하지 않는 앱에서는 이 텍스트를 길게 눌러 '모두 선택 &rarr; 복사'할 수 있어요.</p>
+        </details>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="saju-2027.html">
+              <span class="rec-t"><b>2027 사주·오행 신년운세</b><span>동양 사주와 2027 정미년 운세로 비교해 보기</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="saju-match.html">
+              <span class="rec-t"><b>사주·오행 케미 궁합 테스트</b><span>두 사람의 생년월일로 보는 궁합 점수</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="daily-fortune.html">
+              <span class="rec-t"><b>오늘의 운세 &amp; 럭키 미션</b><span>12띠·12별자리로 보는 오늘의 운세</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="saju-baby-gender.html">
+              <span class="rec-t"><b>아들일까 딸일까? 성별 예측</b><span>음양·오행과 전통 청구표로 보는 기운</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ===== ② 결과 맨 아래 AD 배너 자리 ===== -->
+        <div class="adslot" id="bottomAd" role="complementary" aria-label="결과 맨 아래 광고 영역">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 맨 아래 배너 광고 자리 &middot; Google AdSense 배너가 들어갈 위치예요</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+      <section class="gz gz-light" aria-labelledby="gz-title">
+        <span class="gz-kicker">WESTERN ASTROLOGY · 이 테스트 안내</span>
+        <h2 id="gz-title">서양 별자리·점성술 리포트 — 이 테스트 안내</h2>
+        <p>이 테스트는 양력 생년월일과 태어난 시각으로 <b>태양 별자리(Sun Sign)</b>와 <b>달 별자리(Moon Sign)</b>를 찾아, 12별자리 각각의 4원소&middot;3양식&middot;수호성&middot;키워드와 성격&middot;연애&middot;일과 재물&middot;2027년 흐름을 풀어 주는 무료 서양 점성술 도구예요.</p>
+        <p>태양 별자리는 생일에 태양이 머문 황도 12궁의 구간으로 정해져요. 달 별자리는 저정밀도 천체 계산식으로 달의 황경을 근사해 구하기 때문에, 별자리 경계에 걸친 날이면 이웃 별자리로 나올 수 있어요. 입력한 생년월일은 브라우저 안에서만 계산되고 서버로 전송되지 않아요.</p>
+        <h3>해석 포인트</h3>
+        <ul>
+          <li>태양 별자리는 남에게 보여 주는 중심 성향, 달 별자리는 혼자 있을 때 스며 나오는 감정의 결이에요. 두 별자리를 함께 보면 같은 별자리라도 훨씬 입체적으로 읽힙니다.</li>
+          <li>4원소(불&middot;흙&middot;공기&middot;물)는 에너지의 성질을, 3양식(활동&middot;고정&middot;변통)은 에너지가 움직이는 방식을 보여 줘요.</li>
+          <li>결과 카드를 톡 눌러 뒤집으면 성향&middot;연애&middot;일과 재물&middot;2027년 흐름의 다섯 줄 풀이가 펼쳐져요.</li>
+          <li>결과는 마지막으로 본 입력을 이 브라우저에만 기억해 두었다가 다시 불러올 수 있어요.</li>
+        </ul>
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <dl class="gz-faq">
+          <dt>생년월일을 음력으로 넣어도 되나요?</dt><dd>서양 점성술은 양력 날짜를 기준으로 계산해요. 음력 생일은 양력으로 바꿔서 입력해 주세요.</dd>
+          <dt>태어난 시간을 모르면 어떻게 하나요?</dt><dd>'시간 모름'을 고르면 정오(12:00) 기준으로 달 별자리를 계산해요. 태양 별자리는 생일만으로 정해지니 결과의 큰 틀은 그대로 볼 수 있어요.</dd>
+          <dt>달 별자리가 맞지 않는 것 같아요.</dt><dd>달은 하루에도 약 13도씩 움직여요. 이 계산은 간단한 근사식이라 별자리 경계에 걸친 날에는 이웃 별자리로 나올 수 있고, 태어난 시각&middot;장소에 따라 달라질 수 있어요.</dd>
+          <dt>태양 별자리 경계일에 태어났어요.</dt><dd>별자리 경계는 해마다, 또 태어난 시각에 따라 하루 정도 차이가 날 수 있어요. 이 테스트는 통상적인 날짜 경계로 계산해요.</dd>
+          <dt>결과가 운명을 정하나요?</dt><dd>아니에요. 서양 점성술은 오랜 전통 상징을 바탕으로 한 재미&middot;참고용 해석이에요. 자기 성찰의 작은 거울로 가볍게 즐겨 주세요.</dd>
+        </dl>
+        <div class="gz-links">
+          <a href="guides/east-vs-west-astrology.html">📖 동양 사주와 서양 점성술, 무엇이 다를까? <span>가이드 읽기</span></a>
+          <a href="guides/saju-basics.html">📖 사주 초보 완벽 가이드: 천간·지지·오행 쉽게 이해하기 <span>가이드 읽기</span></a>
+        </div>
+        <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+      </section>
+
+      <p class="foot">
+        <b>코지 테스트 랩</b> &middot; 서양 점성술은 오랜 전통 상징을 바탕으로 한 재미&middot;참고용 해석입니다. 과학적 검증이나 의학&middot;투자&middot;법률 조언이 아니에요.<br>
+        달 별자리는 저정밀도 천체 계산식으로 구한 근사치이며, 입력한 정보는 이 화면 밖으로 나가지 않아요.<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요!</div>
+
+<script src="assets/west-zodiac.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CW = window.CozyWest;
+  var ZODIAC = CW.ZODIAC;
+  var ELEMENT = CW.ELEMENT;
+  var MODALITY = CW.MODALITY;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var screenStart = $("screen-start"), screenResult = $("screen-result");
+  var selYear = $("selYear"), selMonth = $("selMonth"), selDay = $("selDay"), selHour = $("selHour");
+  var birthErr = $("birthErr");
+  var toastTimer = null;
+  var STORE_KEY = "cozyWest.v1";
+  var current = null;
+  var savedInfo = null;
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* ---------- 폼 초기화 ---------- */
+  (function initForm() {
+    var py = document.createElement("option");
+    py.value = ""; py.textContent = "년도"; py.disabled = true; py.selected = true;
+    selYear.appendChild(py);
+    for (var y = 1940; y <= 2026; y++) {
+      var o = document.createElement("option");
+      o.value = String(y); o.textContent = y + "년";
+      selYear.appendChild(o);
+    }
+    var pm = document.createElement("option");
+    pm.value = ""; pm.textContent = "월"; pm.disabled = true; pm.selected = true;
+    selMonth.appendChild(pm);
+    for (var m = 1; m <= 12; m++) {
+      var om = document.createElement("option");
+      om.value = String(m); om.textContent = m + "월";
+      selMonth.appendChild(om);
+    }
+    selHour.innerHTML = "";
+    var oh0 = document.createElement("option");
+    oh0.value = ""; oh0.textContent = "시간 모름 (정오 12:00 기준)";
+    selHour.appendChild(oh0);
+    for (var h = 0; h < 24; h++) {
+      var oh = document.createElement("option");
+      oh.value = String(h); oh.textContent = pad2(h) + "시 (" + pad2(h) + ":00~" + pad2(h) + ":59)";
+      selHour.appendChild(oh);
+    }
+    fillDays(null);
+    selYear.addEventListener("change", function () { fillDays(null); clearBirthErr(); });
+    selMonth.addEventListener("change", function () { fillDays(null); clearBirthErr(); });
+    selDay.addEventListener("change", clearBirthErr);
+  })();
+
+  function clearBirthErr() {
+    if (selYear.value && selMonth.value && selDay.value) birthErr.hidden = true;
+  }
+
+  function fillDays(preferred) {
+    selDay.innerHTML = "";
+    var pd = document.createElement("option");
+    pd.value = ""; pd.textContent = "일"; pd.disabled = true; pd.selected = true;
+    selDay.appendChild(pd);
+    var y = parseInt(selYear.value, 10), m = parseInt(selMonth.value, 10);
+    if (!y || !m) { selDay.value = ""; return; }
+    var max = new Date(y, m, 0).getDate();
+    var prev = preferred || parseInt(selDay.value, 10) || null;
+    if (prev && prev > max) prev = max;
+    for (var d = 1; d <= max; d++) {
+      var od = document.createElement("option");
+      od.value = String(d); od.textContent = d + "일";
+      selDay.appendChild(od);
+    }
+    selDay.value = prev ? String(prev) : "";
+  }
+
+  function readForm() {
+    var yv = selYear.value, mv = selMonth.value, dv = selDay.value;
+    return {
+      y: yv ? parseInt(yv, 10) : null,
+      m: mv ? parseInt(mv, 10) : null,
+      d: dv ? parseInt(dv, 10) : null,
+      hour: selHour.value === "" ? null : parseInt(selHour.value, 10)
+    };
+  }
+
+  function validInfo(info) {
+    return !!(info && info.y >= 1900 && info.y <= 2026 && info.m >= 1 && info.m <= 12 && info.d >= 1 && info.d <= 31);
+  }
+
+  /* ---------- 계산 ---------- */
+  function calc(info) {
+    var sun = ZODIAC[CW.sunIndex(info.m, info.d)];
+    var hb = (info.hour === null || info.hour === undefined) ? null : Math.floor(info.hour / 2);
+    var moon = ZODIAC[CW.moonIndex(info.y, info.m, info.d, hb)];
+    return { sun: sun, moon: moon };
+  }
+
+  function loveExtra(mn) {
+    var mel = ELEMENT[mn.element];
+    var s = "";
+    if (mn.element === "water") s = "마음속 감정을 깊게 느끼는 편이라, 좋아하는 마음을 표현하기 전에 상대가 먼저 알아주길 바랄 때가 있어요. 작은 서운함도 말로 꺼내 보세요.";
+    else if (mn.element === "fire") s = "마음이 뜨거워지면 표현이 빨라져요. 설렘을 숨기지 않는 편이라 연애의 시작이 빠르지만, 상대의 속도도 살펴 주세요.";
+    else if (mn.element === "air") s = "대화와 공감이 사랑의 언어예요. 재미있게 이야기하다 보면 마음이 열리고, 감정도 말로 정리할 때 편안해져요.";
+    else s = "믿음과 안정이 사랑의 바탕이에요. 화려한 말보다 꾸준한 행동과 곁에 있어 주기로 마음을 보여 줘요.";
+    var modTip = "";
+    if (mn.modality === "cardinal") modTip = "다가오는 쪽이니까, 상대의 답을 재촉하지 않는 한 박자가 관계를 부드럽게 만들어요.";
+    else if (mn.modality === "fixed") modTip = "한번 마음을 주면 오래 지키는 만큼, 고집이 올라올 때 한 번만 양보해 보세요.";
+    else modTip = "흐름에 따라 마음이 움직이니, 중요한 약속은 작게라도 꾸준히 지켜 주세요.";
+    return [s + " (" + mn.ko + " · " + mel[0] + " 기운의 달)", modTip];
+  }
+
+  function moneyExtra(mn) {
+    var mel = ELEMENT[mn.element];
+    var money = "";
+    if (mn.element === "water") money = "돈은 감정에 따라 쓰기 쉬워요. 지출 전에 '필요한 것'과 '갖고 싶은 것'을 먼저 나눠 적으면 새는 돈을 막을 수 있어요.";
+    else if (mn.element === "fire") money = "돈이 들어오면 기세를 타고 쓰기 쉬워요. 수입의 일부는 자동이체로 먼저 떼어 두면 든든해요.";
+    else if (mn.element === "air") money = "새롭고 흥미로운 것에 지출이 늘기 쉬워요. 저축은 자동이체로 묶어 두고, 큰 지출은 하루 뒤에 결정해 보세요.";
+    else money = "돈을 모으는 감각은 좋은 편이에요. 한 달에 한 번 고정 지출을 점검하고, 남는 돈은 목돈 통장으로 옮겨 보세요.";
+    var work = "일을 고를 때는 '" + mn.keywords[0] + "·" + mn.keywords[1] + "'을 느낄 수 있는지가 오래 가는 힘이 돼요. (" + mn.ko + " · " + mel[0] + " 기운의 달)";
+    return [money, work];
+  }
+
+  function comboText(s, mn) {
+    var el = ELEMENT[s.element], mel = ELEMENT[mn.element];
+    var good = (s.element === "fire" && mn.element === "air") || (s.element === "air" && mn.element === "fire") ||
+               (s.element === "earth" && mn.element === "water") || (s.element === "water" && mn.element === "earth");
+    if (s.element === mn.element) {
+      return "태양과 달이 같은 " + el[0] + " 기운이라 겉과 속의 결이 비슷해요. 남들이 보는 모습과 혼자 있을 때의 마음이 크게 다르지 않아, 있는 그대로의 매력이 잘 전해져요.";
+    }
+    if (good) {
+      return "태양의 " + el[0] + " 기운과 달의 " + mel[0] + " 기운은 서로를 돕는 짝이에요. 겉으로 보여 주는 모습과 마음속 감정이 자연스럽게 이어져, 함께 있을수록 편안한 사람이 돼요.";
+    }
+    return "겉으로 보이는 " + el[0] + " 기운과 마음속 " + mel[0] + " 기운의 온도가 달라요. 처음에는 나조차 낯설게 느낄 수 있지만, 그 차이를 알아 가는 과정에서 입체적인 매력이 드러나요.";
+  }
+
+  /* ---------- 렌더링 ---------- */
+  function signCardHTML(role, s) {
+    var el = ELEMENT[s.element], mod = MODALITY[s.modality];
+    return '<article class="sign-card ' + role + '">' +
+      '<div class="sc-top"><span class="sc-badge">' + (role === "sun" ? "SUN SIGN · 태양 별자리" : "MOON SIGN · 달 별자리") + '</span>' +
+      '<span class="sc-glyph" aria-hidden="true">' + s.glyph + '</span></div>' +
+      '<h3 class="sc-name">' + s.ko + ' <small>' + s.en + '</small></h3>' +
+      '<p class="sc-dates">' + (role === "sun" ? s.dates : "달이 머문 별자리 · 근사 계산") + '</p>' +
+      '<div class="sc-kw">' + s.keywords.map(function (k) { return "<span>#" + k + "</span>"; }).join("") + '</div>' +
+      '<dl class="sc-facts">' +
+        '<div><dt>4원소 · ELEMENT</dt><dd><b>' + el[0] + '</b>' + el[1] + '</dd></div>' +
+        '<div><dt>3양식 · MODALITY</dt><dd><b>' + mod[0] + '</b>' + mod[1] + '</dd></div>' +
+        '<div><dt>수호성 · RULER</dt><dd><b>' + s.ruler + '</b>별자리의 성격을 이끄는 행성</dd></div>' +
+      '</dl>' +
+    '</article>';
+  }
+
+  function liLines(arr) {
+    return (arr || []).map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  }
+
+  function flipHTML(opt) {
+    return '<div class="wflip" data-flip tabindex="0" role="button" aria-pressed="false" aria-label="' + opt.aria + '">' +
+      '<div class="wflip-inner">' +
+        '<div class="wface wfront">' +
+          '<div class="wf-k">' + opt.k + '</div>' +
+          '<h4>' + opt.title + '</h4>' +
+          '<p class="wf-teaser">' + opt.teaser + '</p>' +
+          '<span class="wf-hint">탭해서 다섯 줄 풀이 보기</span>' +
+        '</div>' +
+        '<div class="wface wback">' +
+          '<div class="wb-title">' + opt.backTitle + '</div>' +
+          '<ul class="wb-lines">' + liLines(opt.lines) + '</ul>' +
+          '<span class="wb-hint">↻ 다시 누르면 앞면으로 돌아와요</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function contentHTML(info, res) {
+    var s = res.sun, mn = res.moon;
+    var el = ELEMENT[s.element], mel = ELEMENT[mn.element];
+    var hourNote = (info.hour === null || info.hour === undefined)
+      ? "태어난 시간을 몰라 정오(12:00) 기준으로 계산했어요."
+      : pad2(info.hour) + "시 출생 기준으로 계산했어요.";
+    var h = "";
+
+    /* 01 태양·달 별자리 카드 */
+    h += '<section class="res-sec" aria-labelledby="wc1">' +
+      '<div class="sec-head"><span class="sec-no">01</span><h3 id="wc1">두 개의 별: 태양과 달</h3><span class="sec-hj">SUN &amp; MOON</span></div>' +
+      '<p class="sec-sub">태양 별자리는 남에게 보여 주는 중심 성향, 달 별자리는 마음속에서 반응하는 감정의 결이에요.</p>' +
+      '<div class="sign-pair">' + signCardHTML("sun", s) + signCardHTML("moon", mn) + '</div>' +
+    '</section>';
+
+    /* 02 카드 뒤집기 4종 */
+    var loveLines = s.love.concat(loveExtra(mn));
+    var workLines = s.work.concat(moneyExtra(mn));
+    h += '<section class="res-sec" aria-labelledby="wc2">' +
+      '<div class="sec-head"><span class="sec-no">02</span><h3 id="wc2">성향 · 연애 · 일과 재물 · 2027</h3><span class="sec-hj">FLIP CARDS</span></div>' +
+      '<p class="sec-sub">카드를 톡 누르면 뒤집히면서 다섯 줄 풀이가 펼쳐져요. 다시 누르면 앞면으로 돌아옵니다.</p>' +
+      flipHTML({ k: "PERSONALITY · 性格", title: "<em>" + s.ko + "</em> 타고난 성향", teaser: s.personality[0], backTitle: s.ko + " — 다섯 줄 성향 풀이", lines: s.personality, aria: s.ko + " 성향 다섯 줄 풀이 보기" }) +
+      flipHTML({ k: "LOVE · 戀愛", title: "<em>" + s.ko + "</em> 연애 스타일", teaser: s.love[0], backTitle: s.ko + " — 연애 다섯 줄 풀이", lines: loveLines, aria: s.ko + " 연애 다섯 줄 풀이 보기" }) +
+      flipHTML({ k: "WORK & MONEY · 仕事", title: "<em>" + s.ko + "</em> 일과 재물", teaser: s.work[0], backTitle: s.ko + " — 일과 재물 다섯 줄 풀이", lines: workLines, aria: s.ko + " 일과 재물 다섯 줄 풀이 보기" }) +
+      flipHTML({ k: "2027 OUTLOOK · 丁未", title: "2027년 <em>" + s.ko + "</em>의 흐름", teaser: s.outlook2027[0], backTitle: "2027년 " + s.ko + " — 다섯 줄 흐름", lines: s.outlook2027, aria: "2027년 " + s.ko + " 흐름 다섯 줄 풀이 보기" }) +
+    '</section>';
+
+    /* 03 태양과 달의 조합 */
+    h += '<section class="res-sec" aria-labelledby="wc3">' +
+      '<div class="sec-head"><span class="sec-no">03</span><h3 id="wc3">태양과 달의 조합 한눈에</h3><span class="sec-hj">COMBO</span></div>' +
+      '<div class="combo">' +
+        '<div class="combo-row"><span class="cu">겉의 나 · SUN</span><p><b>' + s.ko + ' (' + el[0] + ')</b> — ' + s.personality[0] + '</p></div>' +
+        '<div class="combo-row"><span class="cu">속의 나 · MOON</span><p><b>' + mn.ko + ' (' + mel[0] + ')</b> — ' + mn.moon + '</p></div>' +
+        '<div class="combo-row"><span class="cu">기운 조합</span><p>' + el[0] + ' 태양 × ' + mel[0] + ' 달 — ' + comboText(s, mn) + '</p></div>' +
+        '<div class="combo-row"><span class="cu">한 줄 정리</span><p>겉으로는 <b>' + el[1].split(" · ")[0] + '</b>이 느껴지고, 속으로는 <b>' + mel[1].split(" · ")[0] + '</b>이 흐르는 사람이에요.</p></div>' +
+      '</div>' +
+      '<p class="disclaimer">※ <b>달 별자리 근사 계산 안내</b> — 달 별자리는 저정밀도 천체 계산식으로 구한 근사치예요. 달은 하루에 약 13도씩 움직여 별자리 경계에 걸친 날이면 이웃 별자리로 나올 수 있어요. ' + hourNote + ' 별자리 경계 날짜 역시 해마다 하루 정도 차이가 날 수 있어요.</p>' +
+      '<p class="disclaimer">※ 서양 점성술은 오랜 전통 상징을 바탕으로 한 <b>재미·참고용 해석</b>입니다. 과학적으로 검증된 예측이나 의학·투자·법률 조언이 아니에요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않아요.</p>' +
+    '</section>';
+
+    return h;
+  }
+
+  function renderResult(info) {
+    var res = calc(info);
+    current = { info: info, res: res };
+    var s = res.sun, mn = res.moon;
+    var el = ELEMENT[s.element], mel = ELEMENT[mn.element];
+
+    $("reportTitle").innerHTML = "내 안의 태양과 달,<br><em>" + s.ko + "</em> · <em>" + mn.ko + "</em>";
+    var timeTxt = (info.hour === null || info.hour === undefined) ? "시간 모름" : pad2(info.hour) + "시";
+    $("metaRow").innerHTML =
+      '<span class="meta-chip accent">' + info.y + '.' + pad2(info.m) + '.' + pad2(info.d) + ' (양력)</span>' +
+      '<span class="meta-chip">' + timeTxt + '</span>' +
+      '<span class="meta-chip">태양 ' + s.ko + '</span>' +
+      '<span class="meta-chip">달 ' + mn.ko + ' · 근사</span>' +
+      '<span class="meta-chip">' + el[0] + ' × ' + mel[0] + '</span>';
+
+    $("westContent").innerHTML = contentHTML(info, res);
+    $("summaryText").textContent = buildSummary();
+    $("copyDetails").open = false;
+  }
+
+  function buildSummary() {
+    if (!current) return "";
+    var info = current.info, res = current.res, s = res.sun, mn = res.moon;
+    var el = ELEMENT[s.element], mod = MODALITY[s.modality], mel = ELEMENT[mn.element];
+    var timeTxt = (info.hour === null || info.hour === undefined) ? "시간 모름(정오 기준)" : pad2(info.hour) + "시";
+    var L = [];
+    L.push("✦ 서양 별자리·점성술 리포트 ✦");
+    L.push(info.y + "년 " + info.m + "월 " + info.d + "일 (양력) · " + timeTxt);
+    L.push("");
+    L.push("【태양 별자리】 " + s.ko + " (" + s.en + ") " + s.glyph);
+    L.push("· " + s.dates + " · " + el[0] + " · " + mod[0] + " · 수호성 " + s.ruler);
+    L.push("· 키워드: " + s.keywords.map(function (k) { return "#" + k; }).join(" "));
+    L.push("· 성향: " + s.personality[0]);
+    L.push("");
+    L.push("【달 별자리】 " + mn.ko + " (" + mn.en + ") " + mn.glyph + " — 근사 계산");
+    L.push("· " + mel[0] + " 기운 · 키워드: " + mn.keywords.map(function (k) { return "#" + k; }).join(" "));
+    L.push("· 속마음: " + mn.moon);
+    L.push("");
+    L.push("【성향 다섯 줄】");
+    s.personality.forEach(function (t) { L.push("· " + t); });
+    L.push("【연애 스타일】");
+    s.love.concat(loveExtra(mn)).forEach(function (t) { L.push("· " + t); });
+    L.push("【일과 재물】");
+    s.work.concat(moneyExtra(mn)).forEach(function (t) { L.push("· " + t); });
+    L.push("【2027년 흐름】");
+    s.outlook2027.forEach(function (t) { L.push("· " + t); });
+    L.push("");
+    L.push("【태양과 달의 조합】 " + el[0] + " 태양 × " + mel[0] + " 달");
+    L.push(comboText(s, mn));
+    L.push("겉으로는 " + el[1].split(" · ")[0] + "이 느껴지고, 속으로는 " + mel[1].split(" · ")[0] + "이 흐르는 사람이에요.");
+    L.push("");
+    L.push("※ 달 별자리는 저정밀도 천체 계산식으로 구한 근사치예요.");
+    L.push("재미와 참고를 위한 서양 점성술 해석 · 코지 테스트 랩");
+    return L.join("\n");
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function showResult(info) {
+    renderResult(info);
+    screenStart.hidden = true; screenStart.classList.remove("on");
+    screenResult.hidden = false; screenResult.classList.add("on");
+    try { window.scrollTo(0, 0); } catch (e) {}
+    var btn = $("copyBtn");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+  function showStart() {
+    screenResult.hidden = true; screenResult.classList.remove("on");
+    screenStart.hidden = false; screenStart.classList.add("on");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function updateLastBtn(info) {
+    var lb = $("lastBtn");
+    lb.hidden = false;
+    lb.textContent = "지난번에 본 별자리 다시 보기 · " + info.y + "." + pad2(info.m) + "." + pad2(info.d) +
+      ((info.hour === null || info.hour === undefined) ? "" : " · " + pad2(info.hour) + "시");
+  }
+
+  /* ---------- 제출 ---------- */
+  $("westForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var info = readForm();
+    if (!info.y || !info.m || !info.d) {
+      birthErr.hidden = false;
+      if (!selYear.value) selYear.focus();
+      else if (!selMonth.value) selMonth.focus();
+      else selDay.focus();
+      return;
+    }
+    birthErr.hidden = true;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(info)); } catch (e) {}
+    updateLastBtn(info);
+    showResult(info);
+  });
+
+  $("lastBtn").addEventListener("click", function () {
+    var info = (savedInfo && !current) ? savedInfo : (current ? current.info : savedInfo);
+    if (info) showResult(info);
+  });
+
+  $("retryBtn").addEventListener("click", function () { showStart(); });
+
+  /* ---------- 복사 · 공유 ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+    ta.style.width = "1px"; ta.style.height = "1px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+  }
+
+  function copyWithFallback(text, okMsg, failMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, function () {
+        if (fallbackCopy(text)) showToast(okMsg); else showToast(failMsg || "복사가 막혔어요. 아래 텍스트를 직접 복사해 주세요");
+      });
+    } else {
+      if (fallbackCopy(text)) showToast(okMsg); else showToast(failMsg || "복사가 막혔어요. 아래 텍스트를 직접 복사해 주세요");
+    }
+  }
+
+  $("copyBtn").addEventListener("click", function () {
+    var text = buildSummary();
+    var mem = navigator.clipboard;
+    if (mem && mem.writeText) {
+      mem.writeText(text).then(function () { showToast("결과를 복사했어요!"); }, function () {
+        if (fallbackCopy(text)) showToast("결과를 복사했어요!");
+        else {
+          var d = $("copyDetails");
+          d.open = true;
+          try { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+          showToast("펼쳐진 텍스트를 길게 눌러 복사해 주세요");
+        }
+      });
+    } else if (fallbackCopy(text)) {
+      showToast("결과를 복사했어요!");
+    } else {
+      var det = $("copyDetails");
+      det.open = true;
+      try { det.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e2) {}
+      showToast("펼쳐진 텍스트를 길게 눌러 복사해 주세요");
+    }
+  });
+
+  function shareUrl() {
+    if (!current) return "";
+    var info = current.info;
+    var q = "?y=" + info.y + "&m=" + info.m + "&d=" + info.d + (info.hour === null || info.hour === undefined ? "" : "&h=" + info.hour);
+    return location.origin + location.pathname + q + "#result";
+  }
+
+  $("shareBtn").addEventListener("click", function () {
+    var url = shareUrl();
+    if (!url) return;
+    copyWithFallback(url, "공유 링크를 복사했어요!", "링크를 복사하지 못했어요");
+  });
+
+  /* ---------- 저장된 입력 · 공유 링크 복원 ---------- */
+  function restoreInfo(info, fromShare) {
+    if (!validInfo(info)) return false;
+    savedInfo = info;
+    selYear.value = String(info.y);
+    selMonth.value = String(info.m);
+    fillDays(info.d);
+    selHour.value = (info.hour === null || info.hour === undefined || isNaN(info.hour)) ? "" : String(info.hour);
+    updateLastBtn(info);
+    if (fromShare) showResult(info);
+    return true;
+  }
+
+  (function initSaved() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { saved = null; }
+    if (saved && saved.y) restoreInfo(saved, false);
+    else savedInfo = null;
+
+    // 공유 링크(?y=&m=&d=&h=)로 열면 바로 결과를 보여 준다
+    try {
+      var qs = location.search || "";
+      if (qs) {
+        var p = {};
+        qs.replace(/^\?/, "").split("&").forEach(function (kv) {
+          var a = kv.split("=");
+          if (a[0]) p[a[0]] = a[1];
+        });
+        if (p.y && p.m && p.d) {
+          var info = { y: parseInt(p.y, 10), m: parseInt(p.m, 10), d: parseInt(p.d, 10),
+                       hour: (p.h === undefined || p.h === "") ? null : parseInt(p.h, 10) };
+          if (restoreInfo(info, true)) {
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(info)); } catch (e2) {}
+          }
+        }
+      }
+    } catch (e3) {}
+  })();
+
+  /* 테스트/검증용 훅 */
+  window.__west = { calc: calc, ZODIAC: ZODIAC };
+})();
+</script>
+<script src="assets/cozy-v2.js"></script>
+</body>
+</html>

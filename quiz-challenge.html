@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA">
+<meta name="description" content="수도·역사·금융·일반 상식 64문제 풀에서 매번 랜덤으로 뽑히는 4지선다 10문항으로 알아보는 나의 상식 레벨. 문항마다 바로 나오는 정답 해설, 분야별 분석, 5단계 등급까지 2분이면 끝. 캔버라·오타와·앙카라 같은 함정 문제와 2025년 개정 예금자보호한도까지 정확한 사실로만 출제했어요.">
+<title>나의 상식 레벨 테스트 · 10문항 챌린지 | 코지 테스트 랩</title>
+<style>
+    :root{
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --card-2:#F7F9FE;
+    --card-3:#F1F4FB;
+    --ink:#181B22;
+    --ink-2:#5E6776;
+    --ink-3:#8B93A2;
+    --gold:#5B6CFF;
+    --gold-soft:#7A5CFF;
+    --violet:#7A5CFF;
+    --cyan:#10B389;
+    --rose:#F0507A;
+    --amber:#F59E0B;
+    --line:rgba(24,27,34,.10);
+    --line-soft:rgba(24,27,34,.07);
+    --ok:var(--cyan);
+    --ng:var(--rose);
+    --radius:16px;
+    --font-display:'Hahmlet','Nanum Myeongjo','AppleMyungjo','Apple SD Gothic Neo',Georgia,serif;
+    --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --font-label:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    position:relative;
+    min-height:100dvh;
+    margin:0;
+    padding:calc(18px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:radial-gradient(96% 34% at 50% 0%, #EEF3FF 0%, rgba(245,247,250,0) 72%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 별빛 레이어 (라이트 테마에서는 숨김) */
+  body::before{display:none;}
+  @keyframes twinkle{0%,100%{opacity:.45}50%{opacity:.85}}
+  body::after{display:none;}
+
+  .page{position:relative; z-index:1; max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:
+      linear-gradient(180deg, rgba(122,92,255,.07), rgba(122,92,255,0) 20%),
+      linear-gradient(180deg, var(--card) 0%, var(--card-3) 100%);
+    box-shadow:0 18px 44px -30px rgba(24,27,34,.28), 0 1px 2px rgba(24,27,34,.04);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:7px; border:1px solid rgba(91,108,255,.14);
+    border-radius:14px; pointer-events:none; z-index:2;
+  }
+  .sheet-fx{
+    position:absolute; top:0; left:0; right:0; height:2px; z-index:3; pointer-events:none;
+    background:linear-gradient(90deg, rgba(91,108,255,0) 0%, var(--gold) 22%, var(--violet) 55%, var(--cyan) 82%, rgba(16,179,137,0) 100%);
+    opacity:.85;
+  }
+  .inner{padding:20px 20px 26px; position:relative; z-index:1;}
+
+  /* ---------- nav ---------- */
+  .sitenav{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding-bottom:13px; margin-bottom:22px;
+    border-bottom:1px solid var(--line-soft);
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .sitenav a{color:var(--gold); text-decoration:none; white-space:nowrap;}
+  .sitenav a:hover{color:#181B22;}
+  .sitenav .brand{color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:fade .4s ease both;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+  .kicker{
+    font-family:var(--font-label); font-size:10px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold); text-align:center; margin-bottom:12px;
+  }
+  .title{
+    font-family:var(--font-display); font-weight:400; font-size:28px; line-height:1.36;
+    letter-spacing:-0.01em; text-align:center; margin:0 0 14px; color:var(--ink);
+  }
+  .title em{
+    font-style:normal;
+    background:linear-gradient(100deg, #5B6CFF 0%, #7A5CFF 46%, #FF6899 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .title .l1{
+    display:block; font-family:var(--font-label); font-size:11px; letter-spacing:.16em;
+    color:var(--ink-2); margin-bottom:9px; background:none; -webkit-text-fill-color:var(--ink-2);
+  }
+
+  /* 타로 카드 장식 */
+  .tarot-wrap{display:flex; justify-content:center; margin:2px 0 16px;}
+  .tarot{
+    width:104px; height:auto;
+    filter:drop-shadow(0 10px 26px rgba(122,92,255,.42)) drop-shadow(0 0 18px rgba(91,108,255,.16));
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  .lead{
+    text-align:center; font-size:13.5px; line-height:1.7; color:var(--ink-2);
+    margin:0 auto 18px; max-width:27em;
+  }
+  .facts{
+    display:flex; justify-content:center; align-items:center; gap:9px;
+    font-family:var(--font-label); font-size:11px; letter-spacing:.04em; color:var(--ink-2);
+    margin-bottom:20px; flex-wrap:wrap;
+  }
+  .facts i{width:3px; height:3px; border-radius:50%; background:var(--gold-soft); display:inline-block;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:block; width:100%; border:1px solid rgba(91,108,255,.5); cursor:pointer;
+    padding:15px 18px; border-radius:12px;
+    background:linear-gradient(135deg, #6C7BFF 0%, #5B6CFF 55%, #4C5FE0 100%);
+    color:#fff; font-family:var(--font-body); font-size:15.5px; font-weight:700; letter-spacing:.02em;
+    box-shadow:0 14px 32px -16px rgba(122,92,255,.95), inset 0 1px 0 rgba(255,255,255,.18);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px); filter:brightness(1.08);}
+  .btn:active{transform:translateY(0);}
+  .btn[hidden]{display:none !important;}
+  .btn.ghost{
+    background:rgba(24,27,34,.03); color:var(--gold); border-color:var(--line);
+    box-shadow:none; font-weight:600;
+  }
+  .btn.ghost:hover{background:rgba(91,108,255,.09); border-color:var(--gold-soft);}
+  .btn.small{padding:12px 16px; font-size:14px;}
+  .lastbtn{
+    display:block; width:100%; margin-top:9px; padding:10px;
+    background:none; border:1px dashed var(--line); border-radius:10px;
+    color:var(--ink-2); font-family:var(--font-label); font-size:11.5px; letter-spacing:.04em; cursor:pointer;
+  }
+  .lastbtn:hover{color:var(--gold); border-color:var(--gold-soft);}
+  .lastbtn[hidden]{display:none;}
+
+  /* ---------- ads ---------- */
+  .adslot{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    margin:20px 0 4px; padding:14px 12px; min-height:72px;
+    border:1px dashed rgba(91,108,255,.26); border-radius:10px;
+    background:
+      repeating-linear-gradient(45deg, rgba(122,92,255,.05) 0 6px, rgba(122,92,255,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none !important;}
+  #quizAdA, #quizAdB{margin:2px 0 18px;}
+  .ad-tag{
+    font-family:var(--font-label); font-size:8.5px; letter-spacing:.2em; color:var(--gold-soft);
+    border:1px solid rgba(91,108,255,.28); border-radius:3px; padding:1px 5px;
+  }
+  .ad-txt{font-size:10.5px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;}
+  .back{
+    background:none; border:1px solid var(--line-soft); border-radius:99px;
+    color:var(--ink-2); font-family:inherit; font-size:12px; padding:6px 12px; cursor:pointer;
+    transition:color .15s, border-color .15s;
+  }
+  .back:hover{color:var(--gold); border-color:var(--line);}
+  .back[disabled]{opacity:.35; cursor:default;}
+  .stepno{font-family:var(--font-label); font-size:11px; letter-spacing:.16em; color:var(--gold);}
+  .track{height:4px; border-radius:99px; background:rgba(24,27,34,.08); overflow:hidden; margin-bottom:22px;}
+  .fill{
+    height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, var(--violet), var(--cyan));
+    box-shadow:0 0 12px rgba(122,92,255,.85);
+    transition:width .38s cubic-bezier(.4,0,.2,1);
+  }
+  .q-label{
+    display:flex; align-items:center; gap:8px; margin-bottom:9px;
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; color:var(--ink-3);
+  }
+  .cat-chip{
+    font-family:var(--font-body); font-size:10.5px; letter-spacing:0; padding:2px 8px; border-radius:99px;
+    border:1px solid rgba(122,92,255,.4); color:#4C5FE0; background:rgba(122,92,255,.12);
+  }
+  .q-text{
+    font-family:var(--font-display); font-weight:400; font-size:19.5px; line-height:1.52;
+    color:var(--ink); margin:0 0 18px;
+  }
+  .opts{display:grid; gap:9px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%; text-align:left;
+    padding:13px 14px; border-radius:12px; cursor:pointer;
+    border:1px solid rgba(24,27,34,.12); background:rgba(24,27,34,.03);
+    color:var(--ink); font-family:inherit; font-size:14.5px; line-height:1.5;
+    transition:border-color .15s, background .15s, transform .15s, opacity .2s;
+  }
+  .opt .ltr{
+    flex:0 0 22px; height:22px; margin-top:1px; border-radius:50%;
+    display:grid; place-items:center;
+    border:1px solid rgba(91,108,255,.45); color:var(--gold);
+    font-family:var(--font-label); font-size:11px; line-height:1;
+  }
+  .opt:hover:not([disabled]){border-color:rgba(122,92,255,.75); background:rgba(122,92,255,.11); transform:translateY(-1px);}
+  .opt[disabled]{cursor:default;}
+  .opt.dim{opacity:.45;}
+  .opt.right{
+    border-color:rgba(16,179,137,.8); background:rgba(16,179,137,.11);
+    box-shadow:0 0 20px -8px rgba(16,179,137,.85);
+  }
+  .opt.right .ltr{border-color:var(--cyan); color:var(--cyan);}
+  .opt.wrong{
+    border-color:rgba(240,80,122,.8); background:rgba(240,80,122,.11);
+    box-shadow:0 0 20px -8px rgba(240,80,122,.75);
+  }
+  .opt.wrong .ltr{border-color:var(--ng); color:var(--ng);}
+
+  .fb{
+    display:none; margin-top:15px; padding:14px 15px; border-radius:12px;
+    border:1px solid var(--line-soft); background:rgba(24,27,34,.03);
+  }
+  .fb.on{display:block; animation:rise .3s ease both;}
+  .fb.ok{border-color:rgba(16,179,137,.42); background:linear-gradient(180deg, rgba(16,179,137,.11), rgba(16,179,137,.02));}
+  .fb.no{border-color:rgba(240,80,122,.42); background:linear-gradient(180deg, rgba(240,80,122,.11), rgba(240,80,122,.02));}
+  .fb-head{font-family:var(--font-label); font-size:11px; letter-spacing:.14em; margin-bottom:7px; font-weight:700;}
+  .fb.ok .fb-head{color:var(--cyan);}
+  .fb.no .fb-head{color:var(--ng);}
+  .fb-ans{font-size:13px; color:var(--ink); margin:0 0 6px; line-height:1.55;}
+  .fb-ans b{color:var(--gold); font-weight:700;}
+  .fb-why{font-size:13.5px; line-height:1.65; color:var(--ink-2); margin:0;}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center; padding:4px 0 2px;}
+  .ring-wrap{position:relative; width:132px; height:132px; margin:0 auto 10px;}
+  .ring{width:132px; height:132px; display:block;}
+  #ringFill{transition:stroke-dashoffset .9s cubic-bezier(.22,.9,.24,1);}
+  .ring-txt{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    line-height:1;
+  }
+  .ring-txt b{
+    font-family:var(--font-display); font-weight:400; font-size:36px; color:var(--ink);
+    text-shadow:0 0 22px rgba(122,92,255,.55);
+  }
+  .ring-txt span{font-family:var(--font-label); font-size:10px; letter-spacing:.14em; color:var(--ink-3); margin-top:6px;}
+  .res-emoji{font-size:30px; line-height:1; margin-bottom:6px;}
+  .res-name{
+    font-family:var(--font-display); font-weight:400; font-size:25px; line-height:1.35; margin:0 0 6px;
+    background:linear-gradient(100deg, #5B6CFF 0%, #7A5CFF 55%, #FF6899 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .res-label{
+    display:inline-block; font-size:11.5px; letter-spacing:.02em; color:#4C5FE0;
+    padding:4px 12px; border-radius:99px; border:1px solid rgba(122,92,255,.38); background:rgba(122,92,255,.12);
+  }
+  .res-score{font-family:var(--font-body); font-size:12.5px; letter-spacing:.01em; color:var(--ink-2); margin:12px 0 0;}
+  .res-score b{color:var(--cyan); font-weight:700;}
+  .res-line{
+    margin:16px 0 0; padding:12px 14px; text-align:left;
+    border-left:2px solid var(--gold); border-radius:0 10px 10px 0;
+    background:linear-gradient(90deg, rgba(91,108,255,.1), rgba(91,108,255,0));
+    font-size:13.5px; line-height:1.68; color:var(--ink-2);
+  }
+
+  .panel{
+    margin-top:18px; padding:16px 15px; border-radius:14px;
+    border:1px solid var(--line-soft); background:rgba(24,27,34,.025);
+  }
+  .panel-title{
+    display:flex; align-items:center; gap:8px; margin:0 0 13px;
+    font-family:var(--font-label); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+  }
+  .panel-title::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--line), rgba(91,108,255,0));}
+
+  .cat{margin-bottom:12px;}
+  .cat:last-child{margin-bottom:0;}
+  .cat-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  .cat-top span{font-size:12.5px; color:var(--ink-2);}
+  .cat-top .cat-n{font-family:var(--font-label); font-size:11.5px; color:var(--ink); letter-spacing:.04em;}
+  .cat-track{height:7px; border-radius:99px; background:rgba(24,27,34,.07); overflow:hidden;}
+  .cat-fill{height:100%; width:0; border-radius:99px; transition:width .8s cubic-bezier(.22,.9,.24,1);}
+
+  .rv{padding:13px 0; border-top:1px solid var(--line-soft);}
+  .rv:first-of-type{border-top:none; padding-top:2px;}
+  .rv-top{display:flex; align-items:center; gap:7px; margin-bottom:6px; flex-wrap:wrap;}
+  .rv-no{font-family:var(--font-label); font-size:10.5px; letter-spacing:.1em; color:var(--ink-3);}
+  .rv-cat{
+    font-size:10px; padding:1px 7px; border-radius:99px;
+    border:1px solid rgba(91,108,255,.3); color:var(--gold); background:rgba(91,108,255,.08);
+  }
+  .rv-mark{font-family:var(--font-label); font-size:10.5px; letter-spacing:.04em; margin-left:auto;}
+  .rv-mark.ok{color:var(--cyan);}
+  .rv-mark.no{color:var(--ng);}
+  .rv-q{font-size:13.5px; line-height:1.55; color:var(--ink); margin:0 0 6px; font-weight:600;}
+  .rv-line{font-size:12.5px; line-height:1.6; color:var(--ink-2); margin:0 0 4px;}
+  .rv-line b{color:var(--gold);}
+  .rv-why{font-size:12.5px; line-height:1.65; color:var(--ink-3); margin:0;}
+  .rv.no .rv-q{color:#C2365B;}
+
+  .copy-row{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:18px;}
+  .res-actions{margin-top:12px;}
+  .tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0; line-height:1.6;}
+
+  .recs{margin-top:22px;}
+  .recs-title{font-family:var(--font-label); font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin-bottom:9px; text-align:center;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px; padding:11px 13px; text-decoration:none;
+    border:1px solid var(--line-soft); border-radius:11px; background:rgba(24,27,34,.025);
+    transition:border-color .15s, background .15s;
+  }
+  .rec:hover{border-color:rgba(91,108,255,.45); background:rgba(91,108,255,.07);}
+  .rec-ico{flex:0 0 26px; height:26px; display:grid; place-items:center; border-radius:8px; background:rgba(122,92,255,.16); font-size:14px;}
+  .rec-body{min-width:0;}
+  .rec-body b{display:block; font-size:12.5px; color:var(--ink); font-weight:600; line-height:1.4;}
+  .rec-body span{display:block; font-size:10.5px; color:var(--ink-3); line-height:1.4;}
+  .rec-arrow{margin-left:auto; color:var(--gold-soft); font-size:13px;}
+
+  .foot{
+    margin:26px 0 0; padding-top:16px; border-top:1px solid var(--line-soft);
+    text-align:center; font-size:10.5px; line-height:1.9; color:var(--ink-3);
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:none; border-bottom:1px solid rgba(24,27,34,.3);}
+  .foot a:hover{color:var(--gold); border-color:var(--gold-soft);}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+    padding:11px 20px; border-radius:99px; z-index:50; pointer-events:none;
+    background:rgba(24,27,34,.97); border:1px solid rgba(91,108,255,.5); color:#FFFFFF;
+    font-size:12.5px; letter-spacing:.02em;
+    box-shadow:0 12px 32px -12px rgba(24,27,34,.16), 0 0 22px -10px rgba(122,92,255,.9);
+    opacity:0; transition:opacity .25s ease, transform .25s ease;
+  }
+  .toast.on{opacity:1; transform:translate(-50%, 0);}
+
+  @media (max-width:380px){
+    .title{font-size:25px;}
+    .q-text{font-size:18px;}
+    .copy-row{grid-template-columns:1fr;}
+  }
+  @media (min-width:700px){
+    body{padding-top:34px; padding-bottom:46px;}
+    .page{max-width:600px;}
+    .inner{padding:26px 30px 32px;}
+    .title{font-size:33px;}
+    .q-text{font-size:21px;}
+    .recs-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/quiz-challenge.html">
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+    <div class="sheet-fx" aria-hidden="true"></div>
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">The Seeker &middot; 10 Questions</div>
+
+        <div class="tarot-wrap" aria-hidden="true">
+          <svg class="tarot" viewBox="0 0 120 170" role="img" aria-label="타로 카드 장식">
+            <defs>
+              <linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e5c158"/>
+                <stop offset=".52" stop-color="#9f6bff"/>
+                <stop offset="1" stop-color="#3ce6d4"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="117" height="167" rx="13" fill="#191734" stroke="url(#tgrad)" stroke-width="1.6"/>
+            <rect x="9" y="9" width="102" height="152" rx="8" fill="none" stroke="rgba(229,193,88,.32)" stroke-dasharray="2 4"/>
+            <circle cx="60" cy="72" r="31" fill="none" stroke="rgba(159,107,255,.28)" stroke-width=".8"/>
+            <circle cx="60" cy="72" r="25" fill="none" stroke="rgba(229,193,88,.42)" stroke-width="1"/>
+            <circle cx="60" cy="72" r="18" fill="url(#tgrad)"/>
+            <circle cx="69" cy="66" r="16" fill="#191734"/>
+            <g fill="#f5f1e8">
+              <path d="M28 44 l2.2 5.3 5.3 2.2 -5.3 2.2 -2.2 5.3 -2.2 -5.3 -5.3 -2.2 5.3 -2.2z" opacity=".9"/>
+              <path d="M92 38 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6z" opacity=".7"/>
+              <path d="M86 100 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" opacity=".65"/>
+              <circle cx="34" cy="96" r="1.4" opacity=".8"/>
+            </g>
+            <path d="M60 112 l1.8 4.3 4.3 1.8 -4.3 1.8 -1.8 4.3 -1.8 -4.3 -4.3 -1.8 4.3 -1.8z" fill="#e5c158" opacity=".85"/>
+            <text x="60" y="146" text-anchor="middle" font-size="12" letter-spacing="4" fill="#e5c158" font-family="Georgia, serif">X</text>
+            <text x="60" y="156" text-anchor="middle" font-size="5.4" letter-spacing="2.2" fill="#8b85a3" font-family="Georgia, serif">THE QUIZ ARCANA</text>
+          </svg>
+        </div>
+
+        <h1 class="title"><span class="l1">10문항이면 충분한</span>나의 <em>상식 레벨</em> 테스트</h1>
+
+        <p class="lead">
+          수도 &middot; 역사 &middot; 금융 &middot; 일반 상식, 4지선다 10문항.<br>
+          64문제 풀에서 매번 다른 10문항이 랜덤으로 출제돼요. 문항마다 바로 나오는 해설로 내 상식의 빈틈을 확인해 보세요.
+        </p>
+
+        <div class="facts">
+          <span>64문제 풀</span><i></i><span>매번 랜덤 10문항</span><i></i><span>약 2분</span><i></i><span>5단계 등급</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">테스트 시작하기</button>
+        <button class="lastbtn" id="lastBtn" type="button" hidden></button>
+
+        <!-- ===== ① 시작 화면 하단 AD 자리 ===== -->
+        <div class="adslot" id="startAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">&lsaquo; 이전</button>
+          <span class="stepno" id="stepNo">Q 01 / 10</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <!-- ===== ② Q3~4 사이 AD 자리 ===== -->
+        <div class="adslot" id="quizAdA" hidden>
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+        <!-- ===== ③ Q7~8 사이 AD 자리 ===== -->
+        <div class="adslot" id="quizAdB" hidden>
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="stage">
+          <div class="q-label"><span id="qLabel">QUESTION 01</span><span class="cat-chip" id="qCat">수도</span></div>
+          <h2 class="q-text" id="qText"></h2>
+          <div class="opts" id="opts"></div>
+          <div class="fb" id="fb" aria-live="polite">
+            <div class="fb-head" id="fbHead"></div>
+            <p class="fb-ans" id="fbAns"></p>
+            <p class="fb-why" id="fbWhy"></p>
+          </div>
+          <button class="btn" id="nextBtn" type="button" style="margin-top:16px" hidden>다음 문항 &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="kicker">Your Common Sense Level</div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 132 132" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9f6bff"/>
+                  <stop offset=".55" stop-color="#e5c158"/>
+                  <stop offset="1" stop-color="#3ce6d4"/>
+                </linearGradient>
+              </defs>
+              <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(245,241,232,.08)" stroke-width="7"/>
+              <circle id="ringFill" cx="66" cy="66" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="7"
+                      stroke-linecap="round" transform="rotate(-90 66 66)"
+                      stroke-dasharray="351.86" stroke-dashoffset="351.86"/>
+            </svg>
+            <div class="ring-txt"><b id="resScore">0</b><span>/ 10</span></div>
+          </div>
+          <div class="res-emoji" id="resEmoji">🕯️</div>
+          <h2 class="res-name" id="resName"></h2>
+          <div class="res-label" id="resLabel"></div>
+          <p class="res-score" id="resPct">정답률 <b>0%</b></p>
+          <p class="res-line" id="resLine"></p>
+        </div>
+
+        <!-- ===== ④ 결과 상단 AD 자리 ===== -->
+        <div class="adslot" id="resultTopAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 상단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">분야별 분석</div>
+          <div id="catBars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">이번 10문항 해설 노트</div>
+          <div id="review"></div>
+        </div>
+
+        <div class="copy-row">
+          <button class="btn ghost small" id="copyBtn" type="button">결과 복사</button>
+          <button class="btn ghost small" id="shareBtn" type="button">공유하기</button>
+        </div>
+        <p class="tip">카톡 &middot; 스레드 &middot; 인스타 스토리에 붙여넣어 친구와 점수를 겨뤄 보세요.</p>
+
+        <div class="res-actions">
+          <button class="btn" id="retryBtn" type="button">다시 도전하기</button>
+        </div>
+
+        <!-- ===== ⑤ 결과 하단 AD 자리 ===== -->
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="spending-type.html">
+              <span class="rec-ico" aria-hidden="true">🧾</span>
+              <span class="rec-body"><b>소비·텅장 방어 유형</b><span>내 지갑의 방어 본능은?</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="saju-2027.html">
+              <span class="rec-ico" aria-hidden="true">🔮</span>
+              <span class="rec-body"><b>2027 사주·오행 신년운세</b><span>새해의 기운을 미리 읽기</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="xmas-dessert.html">
+              <span class="rec-ico" aria-hidden="true">🍰</span>
+              <span class="rec-body"><b>크리스마스 디저트 테스트</b><span>올해의 케이크 취향 찾기</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="index.html">
+              <span class="rec-ico" aria-hidden="true">✦</span>
+              <span class="rec-body"><b>전체 테스트 목록</b><span>모든 테스트 한눈에 보기</span></span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">나의 상식 레벨 테스트 — 이 테스트 안내</h2>
+  <p>수도·역사·금융·일반 상식 64문제 풀에서 매번 랜덤으로 뽑히는 4지선다 10문항에 도전해 나의 상식 레벨을 확인하는 테스트예요.</p>
+  <p>문항마다 바로 정답과 해설이 나오고, 분야별 정답률과 5단계 등급, 이번 10문항 해설 노트를 결과에서 볼 수 있어요.</p>
+  <p class="gz-extra-text">해설에는 단순 정답뿐 아니라 헷갈리기 쉬운 연도·인물·개념까지 함께 적어 두었어요. 결과 화면의 분야별 분석으로 어느 분야가 약한지도 확인할 수 있어요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>직전에 출제된 문제는 다음 회차에서 최대한 피해 매번 다른 문제가 나와요.</li><li>수도 문제는 ‘최대 도시’와 ‘수도’가 다른 경우를 노린 함정이 많아요.</li><li>틀린 문제의 해설을 읽는 것만으로도 상식의 빈틈이 채워져요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>문제가 매번 같나요?</dt><dd>아니요, 64문제 풀에서 분야별로 뽑아 10문항을 랜덤 출제하고 직전 출제 문항은 피해요.</dd><dt>다시 도전하면 점수가 달라지나요?</dt><dd>문제가 달라지므로 점수도 달라질 수 있어요.</dd><dt>정답이 정확한가요?</dt><dd>2026년 12월 기준 공개된 사실 자료로 검수했어요. 시사·법령은 바뀔 수 있어 공식 자료를 함께 확인해 주세요.</dd></dl>
+  <div class="gz-links"><a href="guides/salary-take-home-pay.html">📖 2026~2027 연봉 실수령액 계산 구조 <span>가이드 읽기</span></a><a href="guides/mbti-barnum-effect.html">📖 MBTI·성향 테스트 결과 200% 활용하기 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미로 보는 상식 테스트 &middot; 응답은 서버에 저장되지 않아요<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<noscript>
+  <p style="text-align:center; color:#b8b2c8; font-size:13px; padding:0 14px 20px;">
+    이 테스트는 자바스크립트가 켜져 있어야 진행됩니다. 브라우저 설정에서 자바스크립트를 허용해 주세요.
+  </p>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- data : 10문항 ---------------- */
+  /* ---------------- data : 64문제 풀 (매번 이 중 10문항을 랜덤 출제) ---------------- */
+  var POOL = [{"id": "cap01", "cat": "수도", "q": "호주의 수도는 어디일까요?", "opts": ["시드니", "멜버른", "캔버라", "퍼스"], "answer": 2, "why": "호주 최대 도시는 시드니지만 수도는 캔버라예요. 1901년 연방 결성 뒤 시드니와 멜버른의 수도 경쟁을 잠재우려고 1913년 계획도시로 세운 곳입니다."}, {"id": "cap02", "cat": "수도", "q": "캐나다의 수도는 어디일까요?", "opts": ["오타와", "토론토", "밴쿠버", "몬트리올"], "answer": 0, "why": "최대 도시는 토론토, 수도는 오타와예요. 1857년 영국 빅토리아 여왕이 영어권 토론토와 프랑스어권 몬트리올 사이인 오타와를 수도로 정했습니다."}, {"id": "cap03", "cat": "수도", "q": "튀르키예의 수도는 어디일까요?", "opts": ["이스탄불", "이즈미르", "부르사", "앙카라"], "answer": 3, "why": "최대 도시이자 옛 오스만 제국의 수도였던 이스탄불이 아니라 앙카라가 수도예요. 1923년 공화국 수립 뒤 아나톨리아 내륙의 앙카라가 새 수도가 됐습니다."}, {"id": "cap04", "cat": "수도", "q": "브라질의 수도는 어디일까요?", "opts": ["리우데자네이루", "상파울루", "브라질리아", "살바도르"], "answer": 2, "why": "1960년까지 수도였던 리우데자네이루에서 브라질리아로 수도를 옮겼어요. 브라질리아는 20세기에 계획적으로 건설한 수도입니다."}, {"id": "cap05", "cat": "수도", "q": "스위스의 수도는 어디일까요?", "opts": ["취리히", "베른", "제네바", "바젤"], "answer": 1, "why": "최대 도시는 취리히지만 연방 수도는 베른이에요. 1848년 연방 헌법 이후 베른이 연방도시 역할을 해 왔습니다."}, {"id": "cap06", "cat": "수도", "q": "뉴질랜드의 수도는 어디일까요?", "opts": ["오클랜드", "크라이스트처치", "웰링턴", "해밀턴"], "answer": 2, "why": "최대 도시는 오클랜드, 수도는 웰링턴이에요. 1865년 오클랜드에서 웰링턴으로 수도를 옮겼습니다."}, {"id": "cap07", "cat": "수도", "q": "베트남의 수도는 어디일까요?", "opts": ["하노이", "호찌민", "다낭", "후에"], "answer": 0, "why": "최대 도시는 호찌민시지만 수도는 북부의 하노이예요. 1976년 통일 뒤 하노이가 수도가 됐습니다."}, {"id": "cap08", "cat": "수도", "q": "모로코의 수도는 어디일까요?", "opts": ["카사블랑카", "마라케시", "라바트", "탕헤르"], "answer": 2, "why": "최대 도시는 카사블랑카지만 수도는 라바트예요. 1956년 독립 이후 라바트가 수도 역할을 하고 있습니다."}, {"id": "cap09", "cat": "수도", "q": "인도의 수도는 어디일까요?", "opts": ["뉴델리", "뭄바이", "콜카타", "벵갈루루"], "answer": 0, "why": "최대 도시는 뭄바이지만 수도는 뉴델리예요. 1911년 영국령 인도의 수도를 캘커타에서 델리로 옮기며 뉴델리를 새로 계획했습니다."}, {"id": "cap10", "cat": "수도", "q": "미국의 수도는 어디일까요?", "opts": ["뉴욕", "로스앤젤레스", "시카고", "워싱턴 D.C."], "answer": 3, "why": "최대 도시는 뉴욕이지만 수도는 워싱턴 D.C.예요. 1790년 연방 수도를 위해 조성한 계획도시입니다."}, {"id": "cap11", "cat": "수도", "q": "카자흐스탄의 수도는 어디일까요?", "opts": ["알마티", "아스타나", "타슈켄트", "비슈케크"], "answer": 1, "why": "최대 도시는 알마티지만 수도는 아스타나예요. 2019년 ‘누르술탄’으로 이름을 바꿨다가 2022년 다시 아스타나로 돌아왔습니다."}, {"id": "cap12", "cat": "수도", "q": "미얀마의 수도는 어디일까요?", "opts": ["양곤", "네피도", "만달레이", "바간"], "answer": 1, "why": "2005년 군사정부가 최대 도시 양곤에서 네피도로 수도를 옮겼어요. 네피도는 계획적으로 건설된 수도입니다."}, {"id": "cap13", "cat": "수도", "q": "나이지리아의 수도는 어디일까요?", "opts": ["라고스", "아부자", "카노", "이바단"], "answer": 1, "why": "최대 도시는 라고스지만 1991년 수도를 아부자로 옮겼어요. 아부자는 나이지리아의 중앙에 위치한 계획도시입니다."}, {"id": "cap14", "cat": "수도", "q": "파키스탄의 수도는 어디일까요?", "opts": ["카라치", "라호르", "이슬라마바드", "페샤와르"], "answer": 2, "why": "최대 도시는 카라치지만 1960년대에 계획도시 이슬라마바드로 수도를 옮겼어요."}, {"id": "cap15", "cat": "수도", "q": "아르헨티나의 수도는 어디일까요?", "opts": ["부에노스아이레스", "코르도바", "로사리오", "산티아고"], "answer": 0, "why": "아르헨티나의 수도는 부에노스아이레스예요. 산티아고는 이웃 나라 칠레의 수도입니다."}, {"id": "cap16", "cat": "수도", "q": "네덜란드의 수도는 어디일까요?", "opts": ["헤이그", "로테르담", "암스테르담", "위트레흐트"], "answer": 2, "why": "헌법상 수도는 암스테르담이지만 정부와 의회는 헤이그에 있어요. 그래서 헤이그를 ‘실질적 행정수도’라고 부르기도 합니다."}, {"id": "his01", "cat": "역사", "q": "임진왜란이 일어난 해는 언제일까요?", "opts": ["1392년", "1592년", "1446년", "1636년"], "answer": 1, "why": "1592년 일본의 침략으로 시작된 전쟁이에요. 이순신 장군의 한산도 대첩(1592)과 명량 해전(1597)이 이때 있었습니다. 1392년은 조선 건국, 1446년은 훈민정음 반포, 1636년은 병자호란입니다."}, {"id": "his02", "cat": "역사", "q": "프랑스 혁명이 시작된 해는 언제일까요?", "opts": ["1776년", "1848년", "1789년", "1917년"], "answer": 2, "why": "1789년 7월 14일 파리 시민이 바스티유 감옥을 함락하며 혁명이 시작됐어요. 이날이 지금도 프랑스의 공휴일인 ‘바스티유 데이’입니다."}, {"id": "his03", "cat": "역사", "q": "조선이 건국된 해는 언제일까요?", "opts": ["918년", "1392년", "1446년", "1592년"], "answer": 1, "why": "1392년 태조 이성계가 조선을 세웠어요. 918년은 왕건이 고려를 건국한 해입니다."}, {"id": "his04", "cat": "역사", "q": "훈민정음이 반포된 해는 언제일까요?", "opts": ["1443년", "1446년", "1492년", "1592년"], "answer": 1, "why": "세종이 1443년 훈민정음을 창제하고 1446년에 책 ‘훈민정음’(해례본)을 펴냈어요. 그래서 창제 1443년, 반포 1446년으로 구분해 기억합니다."}, {"id": "his05", "cat": "역사", "q": "병자호란이 일어난 해는 언제일까요?", "opts": ["1592년", "1627년", "1636년", "1724년"], "answer": 2, "why": "1636년 청 태종의 침입으로 시작돼 이듬해 인조가 삼전도에서 항복했어요. 1627년의 침입은 정묘호란입니다."}, {"id": "his06", "cat": "역사", "q": "3·1 운동이 일어난 해는 언제일까요?", "opts": ["1905년", "1919년", "1945년", "1948년"], "answer": 1, "why": "1919년 3월 1일 서울을 비롯한 전국에서 만세 시위가 일어났어요. 이 운동을 기념해 3월 1일이 대한민국의 국경일이 됐습니다."}, {"id": "his07", "cat": "역사", "q": "6·25 전쟁이 발발한 해는 언제일까요?", "opts": ["1945년", "1948년", "1950년", "1953년"], "answer": 2, "why": "1950년 6월 25일 발발해 1953년 7월 27일 정전협정이 체결됐어요. ‘6·25’라는 이름이 발발 날짜에서 왔습니다."}, {"id": "his08", "cat": "역사", "q": "광복을 맞이한 해는 언제일까요?", "opts": ["1910년", "1919년", "1945년", "1948년"], "answer": 2, "why": "1945년 8월 15일 일본의 항복으로 광복을 맞았어요. 1910년은 한일병합으로 국권을 빼앗긴 해입니다."}, {"id": "his09", "cat": "역사", "q": "미국 독립선언이 발표된 해는 언제일까요?", "opts": ["1492년", "1776년", "1789년", "1865년"], "answer": 1, "why": "1776년 7월 4일 북미 13개 식민지가 독립선언을 발표했어요. 그래서 7월 4일이 미국의 독립기념일입니다."}, {"id": "his10", "cat": "역사", "q": "제1차 세계대전이 발발한 해는 언제일까요?", "opts": ["1904년", "1914년", "1939년", "1945년"], "answer": 1, "why": "1914년 발발해 1918년에 끝났어요. 1939년은 제2차 세계대전 발발, 1945년은 제2차 세계대전 종전입니다."}, {"id": "his11", "cat": "역사", "q": "제2차 세계대전이 끝난 해는 언제일까요?", "opts": ["1918년", "1939년", "1945년", "1953년"], "answer": 2, "why": "1939년 발발해 1945년에 끝났어요. 유럽에서는 5월, 태평양에서는 9월에 종전을 맞았습니다."}, {"id": "his12", "cat": "역사", "q": "콜럼버스가 아메리카에 도착한 해는 언제일까요?", "opts": ["1492년", "1517년", "1620년", "1776년"], "answer": 0, "why": "1492년 콜럼버스의 탐험대가 카리브해 제도에 닿았어요. 1517년은 루터의 종교개혁, 1620년은 메이플라워호가 북미에 도착한 해입니다."}, {"id": "his13", "cat": "역사", "q": "신라가 삼국을 통일한 해는 언제일까요?", "opts": ["612년", "660년", "676년", "918년"], "answer": 2, "why": "660년 백제, 668년 고구려가 멸망했고 676년 신라가 당의 세력을 몰아내며 삼국 통일을 이뤘어요."}, {"id": "his14", "cat": "역사", "q": "고려가 건국된 해는 언제일까요?", "opts": ["918년", "936년", "1392년", "1270년"], "answer": 0, "why": "918년 왕건이 고려를 건국했어요. 936년에 후삼국을 통일했고, 1392년 조선이 건국됩니다."}, {"id": "his15", "cat": "역사", "q": "베를린 장벽이 무너진 해는 언제일까요?", "opts": ["1961년", "1979년", "1989년", "1991년"], "answer": 2, "why": "1961년 세워진 베를린 장벽이 1989년 11월 9일 개방됐어요. 1991년은 소련이 해체된 해입니다."}, {"id": "his16", "cat": "역사", "q": "대한민국 정부가 수립된 해는 언제일까요?", "opts": ["1945년", "1948년", "1950년", "1953년"], "answer": 1, "why": "1948년 8월 15일 대한민국 정부가 수립됐어요. 같은 해 7월 17일 제헌 헌법이 공포돼 7월 17일이 제헌절입니다."}, {"id": "fin01", "cat": "금융", "q": "2025년 9월 1일부터 시행된 우리나라 예금자보호한도는? (금융회사별 · 예금자 1인당)", "opts": ["5천만 원", "2억 원", "10억 원", "1억 원"], "answer": 3, "why": "2001년부터 24년간 5천만 원이던 한도가 2025년 9월 1일부터 1억 원으로 올랐어요. 가입 시점과 상관없이 원금과 이자를 합쳐 1억 원까지, 금융회사별로 보호됩니다."}, {"id": "fin02", "cat": "금융", "q": "‘복리(複利)’의 뜻으로 알맞은 것은?", "opts": ["원금에만 이자를 계산하는 방식", "세금을 떼고 이자를 계산하는 방식", "이자에도 다시 이자가 붙는 계산 방식", "물가 상승률만큼 이자를 깎는 방식"], "answer": 2, "why": "1년 차에 붙은 이자가 2년 차에는 원금과 함께 다시 이자를 낳는 방식이에요. 기간이 길수록 단리와 격차가 크게 벌어집니다."}, {"id": "fin03", "cat": "금융", "q": "우리나라 기준금리를 결정하는 곳은 어디일까요?", "opts": ["금융위원회", "한국은행 금융통화위원회", "기획재정부", "금융감독원"], "answer": 1, "why": "한국은행법에 따라 금융통화위원회가 통화정책방향 회의에서 기준금리를 정해요. 이 금리가 시중 금리와 예금·대출 이자의 기준이 됩니다."}, {"id": "fin04", "cat": "금융", "q": "‘인플레이션’의 뜻으로 알맞은 것은?", "opts": ["물가가 지속적으로 오르는 현상", "물가가 지속적으로 내리는 현상", "환율이 지속적으로 오르는 현상", "예금 금리가 내려가는 현상"], "answer": 0, "why": "인플레이션은 물가 수준이 지속적으로 올라 화폐의 구매력이 떨어지는 현상이에요. 반대로 물가가 지속적으로 내리면 디플레이션이라고 합니다."}, {"id": "fin05", "cat": "금융", "q": "주식시장의 ‘코스피(KOSPI)’는 무엇을 나타낼까요?", "opts": ["코스닥시장 종합주가지수", "유가증권시장 종합주가지수", "한국은행 기준금리", "외환보유액 지수"], "answer": 1, "why": "코스피는 유가증권시장에 상장된 종목들의 주가지수예요. 코스닥시장의 지수는 ‘코스닥(KOSDAQ)’으로 따로 있습니다."}, {"id": "fin06", "cat": "금융", "q": "‘적금’에 대한 설명으로 알맞은 것은?", "opts": ["매달 일정 금액을 넣고 만기에 목돈을 받는 상품", "목돈을 한 번에 맡기고 이자를 받는 상품", "주식을 일정 비율로 나눠 사는 상품", "외화로만 예치하는 상품"], "answer": 0, "why": "목돈을 한 번에 맡기는 것은 예금, 매달 또는 일정 기간마다 나눠 납입하고 만기에 목돈을 받는 것은 적금이에요."}, {"id": "fin07", "cat": "금융", "q": "소득이 많을수록 더 높은 세율을 적용하는 세금 방식을 무엇이라 할까요?", "opts": ["누진세", "비례세", "역진세", "인지세"], "answer": 0, "why": "과세표준이 커질수록 세율이 단계적으로 높아지는 방식이 누진세예요. 우리나라 소득세는 6%~45%의 누진세율을 적용합니다."}, {"id": "fin08", "cat": "금융", "q": "원/달러 환율이 오르면(원화 가치가 떨어지면) 옳은 것은?", "opts": ["수출 기업에 유리해진다", "수입 물가가 내려간다", "해외여행 경비가 싸진다", "수입품 가격이 하락한다"], "answer": 0, "why": "원화 가치가 떨어지면 같은 달러를 받아도 원화로 바꾼 금액이 커져 수출 기업에 유리해요. 반대로 수입품 가격과 해외여행 경비는 비싸집니다."}, {"id": "fin09", "cat": "금융", "q": "금융소득 종합과세 대상이 되는 기준은? (연간 이자·배당소득 합계)", "opts": ["1천만 원 초과", "2천만 원 초과", "5천만 원 초과", "1억 원 초과"], "answer": 1, "why": "연간 이자·배당 등 금융소득이 2천만 원을 넘으면 다른 소득과 합산해 종합과세를 해요. 2천만 원 이하는 원천징수로 과세가 끝납니다."}, {"id": "fin10", "cat": "금융", "q": "절세 계좌로 알려진 ‘ISA’는 무엇의 약자일까요?", "opts": ["개인종합자산관리계좌", "개인연금저축계좌", "주택청약종합저축", "소액해외투자계좌"], "answer": 0, "why": "ISA(Individual Savings Account)는 하나의 계좌에 예금·펀드·주식 등을 담아 운용하며 세제 혜택을 받는 개인종합자산관리계좌예요."}, {"id": "fin11", "cat": "금융", "q": "신용카드의 ‘리볼빙(결제 이월)’이란?", "opts": ["카드 대금 일부만 내고 나머지를 다음 달로 넘기는 서비스", "카드 포인트를 현금으로 바꾸는 서비스", "카드를 잃어버렸을 때 재발급하는 서비스", "해외 결제 수수료를 면제하는 서비스"], "answer": 0, "why": "리볼빙은 이번 달 카드 대금 중 일부만 결제하고 나머지 금액을 다음 달로 이월하는 서비스예요. 이월된 금액에는 수수료(이자)가 붙을 수 있습니다."}, {"id": "fin12", "cat": "금융", "q": "집을 살 때 내는 세금은 무엇일까요?", "opts": ["취득세", "양도소득세", "재산세", "상속세"], "answer": 0, "why": "취득세는 부동산·차량 등을 취득할 때 내는 지방세예요. 집을 팔 때 생긴 차익에는 양도소득세, 매년 보유한 집에는 재산세가 붙습니다."}, {"id": "fin13", "cat": "금융", "q": "부동산을 팔 때 생긴 차익에 대해 내는 세금은?", "opts": ["취득세", "양도소득세", "재산세", "종합부동산세"], "answer": 1, "why": "양도소득세는 부동산·주식 등을 팔아 생긴 이익(양도차익)에 매기는 세금이에요. 보유 기간과 조정대상지역 여부 등에 따라 세율이 달라집니다."}, {"id": "fin14", "cat": "금융", "q": "일정 기준 이상의 주택·토지를 보유한 사람에게 매년 부과되는 세금은?", "opts": ["종합부동산세", "취득세", "양도소득세", "부가가치세"], "answer": 0, "why": "종합부동산세는 매년 6월 1일 기준으로 일정 금액 이상의 부동산을 보유한 사람에게 부과돼요. 재산세와 함께 ‘보유세’라고 부릅니다."}, {"id": "fin15", "cat": "금융", "q": "예금자보호제도를 운영하는 기관은 어디일까요?", "opts": ["예금보험공사", "한국은행", "국세청", "금융감독원"], "answer": 0, "why": "예금보험공사가 금융회사별·예금자 1인당 원금과 이자를 합쳐 1억 원까지 보호해요(2025년 9월 1일 시행)."}, {"id": "fin16", "cat": "금융", "q": "근로소득에서 비과세로 인정되는 식대의 월 한도는?", "opts": ["월 10만 원", "월 20만 원", "월 30만 원", "월 50만 원"], "answer": 1, "why": "근로자에게 지급하는 식대는 월 20만 원 이내에서 비과세예요. 자가운전보조금·육아수당도 월 20만 원 이내에서 비과세 대상이 될 수 있습니다."}, {"id": "gen01", "cat": "일반", "q": "‘광년(光年)’은 무엇을 재는 단위일까요?", "opts": ["시간", "밝기", "거리", "속도"], "answer": 2, "why": "빛이 진공에서 1년 동안 가는 ‘거리’예요. 약 9조 4,600억 km로, ‘년’이 들어가지만 시간 단위가 아닙니다."}, {"id": "gen02", "cat": "일반", "q": "영화 &lt;기생충&gt;으로 2020년 아카데미 최우수 작품상을 받은 감독은?", "opts": ["박찬욱", "이창동", "김기덕", "봉준호"], "answer": 3, "why": "봉준호 감독의 &lt;기생충&gt;이 제92회 아카데미에서 작품상·감독상 등 4관왕에 올랐어요. 한국 영화 최초의 작품상 수상입니다."}, {"id": "gen03", "cat": "일반", "q": "태양계에서 가장 큰 행성은 무엇일까요?", "opts": ["금성", "지구", "목성", "토성"], "answer": 2, "why": "지름 약 14만 km인 목성이 태양계에서 가장 큰 행성이에요. 토성이 그 뒤를 잇습니다."}, {"id": "gen04", "cat": "일반", "q": "물의 화학식은 무엇일까요?", "opts": ["H2O", "CO2", "O2", "NaCl"], "answer": 0, "why": "물은 수소 원자 2개와 산소 원자 1개가 결합한 H2O예요. CO2는 이산화탄소, NaCl은 소금(염화나트륨)입니다."}, {"id": "gen05", "cat": "일반", "q": "인체에서 가장 큰 기관은 무엇일까요?", "opts": ["간", "피부", "대장", "뇌"], "answer": 1, "why": "피부는 성인 기준 넓이 약 1.5~2㎡로 인체에서 가장 큰 기관이에요. 몸을 보호하고 체온 조절에도 중요한 역할을 합니다."}, {"id": "gen06", "cat": "일반", "q": "세계에서 국토 면적이 가장 넓은 나라는 어디일까요?", "opts": ["캐나다", "중국", "미국", "러시아"], "answer": 3, "why": "러시아가 약 1,710만 km²로 세계에서 면적이 가장 넓은 나라예요. 캐나다, 중국, 미국이 그 뒤를 잇습니다."}, {"id": "gen07", "cat": "일반", "q": "2023년 기준 세계 인구가 가장 많은 나라는 어디일까요?", "opts": ["중국", "인도", "미국", "인도네시아"], "answer": 1, "why": "유엔은 2023년 인도 인구가 중국을 넘어 세계 최다가 됐다고 추산했어요. 두 나라 모두 14억 명이 넘습니다."}, {"id": "gen08", "cat": "일반", "q": "1년은 약 몇 주일까요?", "opts": ["12주", "24주", "52주", "365주"], "answer": 2, "why": "1년은 365일로, 7일씩 나누면 약 52주(52.14주)예요. 그래서 한 달은 4주 조금 넘습니다."}, {"id": "gen09", "cat": "일반", "q": "에펠탑이 있는 도시는 어디일까요?", "opts": ["런던", "파리", "로마", "베를린"], "answer": 1, "why": "에펠탑은 프랑스 파리에 있어요. 1889년 파리 만국박람회를 기념해 세워졌습니다."}, {"id": "gen10", "cat": "일반", "q": "다음 중 포유류가 아닌 동물은 무엇일까요?", "opts": ["고래", "박쥐", "펭귄", "돌고래"], "answer": 2, "why": "고래·박쥐·돌고래는 모두 포유류예요. 펭귄은 알을 낳고 깃털이 있는 조류입니다."}, {"id": "gen11", "cat": "일반", "q": "대한민국의 국화는 무엇일까요?", "opts": ["개나리", "무궁화", "진달래", "목련"], "answer": 1, "why": "대한민국의 국화는 무궁화예요. ‘영원히 피고 또 피어 지지 않는 꽃’이라는 뜻을 담고 있습니다."}, {"id": "gen12", "cat": "일반", "q": "태극기 네 모서리의 괘 중 ‘하늘’을 뜻하는 것은?", "opts": ["건괘(乾)", "곤괘(坤)", "감괘(坎)", "리괘(離)"], "answer": 0, "why": "건(☰)은 하늘, 곤(☷)은 땅, 감(☵)은 물, 리(☲)는 불을 뜻해요. 태극기 왼쪽 위가 건괘입니다."}, {"id": "gen13", "cat": "일반", "q": "빛이 진공에서 1초 동안 가는 거리는 약 얼마일까요?", "opts": ["3만 km", "30만 km", "300만 km", "3천만 km"], "answer": 1, "why": "빛의 속도는 초속 약 30만 km(29만 9,792km)예요. 달까지 약 1.3초, 태양까지 약 8분 20초가 걸립니다."}, {"id": "gen14", "cat": "일반", "q": "지구에서 가장 가까운 항성(별)은 무엇일까요?", "opts": ["프록시마 센타우리", "시리우스", "태양", "북극성"], "answer": 2, "why": "밤하늘에서 보는 별 중 가장 가까운 별은 프록시마 센타우리(약 4.2광년)지만, 항성으로 치면 태양이 약 1억 5천만 km로 가장 가까워요."}, {"id": "gen15", "cat": "일반", "q": "컴퓨터 메모리에서 쓰는 이진 기준으로 1KB는 몇 바이트일까요?", "opts": ["100바이트", "1,000바이트", "1,024바이트", "2,048바이트"], "answer": 2, "why": "이진 기준에서 1KB는 2의 10제곱, 곧 1,024바이트예요. SI 단위로는 1,000바이트로 정의하지만 컴퓨터 메모리에서는 1,024를 씁니다."}, {"id": "gen16", "cat": "일반", "q": "최초의 근대 올림픽이 열린 도시는 어디일까요?", "opts": ["아테네", "파리", "런던", "로마"], "answer": 0, "why": "1896년 그리스 아테네에서 최초의 근대 올림픽이 열렸어요. 두 번째 대회는 1900년 파리에서 열렸습니다."}];
+  var QUESTIONS = [];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var CAT_ORDER = ["수도", "역사", "금융", "일반"];
+  var CAT_COLOR = {
+    "수도": "linear-gradient(90deg,#7a4ce0,#c3a4ff)",
+    "역사": "linear-gradient(90deg,#b8862f,#f3dc9a)",
+    "금융": "linear-gradient(90deg,#1f9e93,#7cf7ea)",
+    "일반": "linear-gradient(90deg,#b4651f,#ffc79a)"
+  };
+
+  var GRADES = [
+    { min: 9, emoji: "👑", name: "걸어다니는 천재", tag: "상식 마스터 등급!",
+      line: "이 정도면 퀴즈쇼에 나가도 될 실력이에요. 뉴스와 다큐를 취미로 보는 사람의 뇌를 가졌네요." },
+    { min: 7, emoji: "⚡", name: "잡학 브레인", tag: "친구들 사이 백과사전급",
+      line: "모르는 걸 만나면 검색부터 하는 습관이 빛을 발해요. 대화에서 '그거 뭐야?' 소리를 자주 듣는 타입." },
+    { min: 5, emoji: "🕯️", name: "균형 잡힌 교양인", tag: "어디 가서 안 꿀리는 평균 이상!",
+      line: "기본기는 확실한데 함정 문제에서 조금씩 미끄러졌어요. 아래 해설 노트만 훑어도 한 단계 올라갑니다." },
+    { min: 3, emoji: "🌱", name: "상식 새싹", tag: "일상 상식은 기본 장착",
+      line: "아는 게 꽤 있는데 막상 문제로 나오니 낯설었죠. 자주 나오는 유형만 익히면 금방 자라요." },
+    { min: 0, emoji: "🪨", name: "상식 동면기", tag: "아직 잠에서 덜 깬 상태!",
+      line: "겨울잠 중이었나 봐요. 오늘의 해설 노트 10줄이면 절반은 깨어납니다. 내일 다시 도전해 보세요." }
+  ];
+
+  var TOTAL = 10;
+  var CAT_DRAW = { "수도": 3, "역사": 3, "금융": 2, "일반": 2 };
+  var LAST_IDS_KEY = "cozyLab.quizChallenge.lastIds.v1";
+  var STORE_KEY = "cozyLab.quizChallenge.v1";
+  var RING_C = 351.86;
+
+  /* ---------------- el ---------------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = {
+    start: $("screen-start"),
+    quiz: $("screen-quiz"),
+    result: $("screen-result")
+  };
+  var stepNo = $("stepNo"), fill = $("fill"), qLabel = $("qLabel"), qCat = $("qCat");
+  var qText = $("qText"), optsEl = $("opts"), fb = $("fb"), fbHead = $("fbHead");
+  var fbAns = $("fbAns"), fbWhy = $("fbWhy"), nextBtn = $("nextBtn"), backBtn = $("backBtn");
+  var quizAdA = $("quizAdA"), quizAdB = $("quizAdB");
+  var toastEl = $("toast");
+
+  var cur = 0;
+  var picks = new Array(TOTAL).fill(null);
+
+  /* ---------------- helpers ---------------- */
+  function show(name) {
+    for (var k in screens) {
+      if (Object.prototype.hasOwnProperty.call(screens, k)) {
+        screens[k].classList.toggle("on", k === name);
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 1900);
+  }
+
+  function gradeOf(score) {
+    for (var i = 0; i < GRADES.length; i++) {
+      if (score >= GRADES[i].min) return GRADES[i];
+    }
+    return GRADES[GRADES.length - 1];
+  }
+
+  /* ---------------- quiz ---------------- */
+  function renderQuestion() {
+    var q = QUESTIONS[cur];
+    var picked = picks[cur];
+
+    stepNo.textContent = "Q " + (cur < 9 ? "0" : "") + (cur + 1) + " / " + TOTAL;
+    fill.style.width = ((cur + 1) / TOTAL * 100) + "%";
+    qLabel.textContent = "QUESTION " + (cur < 9 ? "0" : "") + (cur + 1);
+    qCat.textContent = q.cat;
+    qText.innerHTML = q.q;
+
+    optsEl.innerHTML = "";
+    q.opts.forEach(function (label, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("data-i", String(i));
+      b.innerHTML = '<span class="ltr">' + LETTERS[i] + "</span><span>" + label + "</span>";
+      b.addEventListener("click", function () { choose(i); });
+      optsEl.appendChild(b);
+    });
+
+    fb.className = "fb";
+    nextBtn.hidden = true;
+    backBtn.disabled = cur === 0;
+
+    if (picked !== null && picked !== undefined) {
+      lockAndExplain(picked);
+    }
+
+    quizAdA.hidden = cur !== 3;  // Q3~Q4 사이
+    quizAdB.hidden = cur !== 7;  // Q7~Q8 사이
+  }
+
+  function lockAndExplain(picked) {
+    var q = QUESTIONS[cur];
+    var buttons = optsEl.querySelectorAll(".opt");
+
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var idx = i;
+      b.setAttribute("disabled", "disabled");
+      if (idx === q.answer) {
+        b.classList.add("right");
+      } else if (idx === picked) {
+        b.classList.add("wrong");
+      } else {
+        b.classList.add("dim");
+      }
+    }
+
+    var ok = picked === q.answer;
+    fb.className = "fb on " + (ok ? "ok" : "no");
+    fbHead.textContent = ok ? "✓ 정답입니다" : "✕ 아쉬워요, 오답";
+    fbAns.innerHTML = "정답 <b>" + LETTERS[q.answer] + ". " + q.opts[q.answer] + "</b>" +
+      (ok ? "" : " &middot; 내 답 " + LETTERS[picked] + ". " + q.opts[picked]);
+    fbWhy.innerHTML = q.why;
+
+    nextBtn.hidden = false;
+    nextBtn.innerHTML = cur === TOTAL - 1 ? "결과 보기 ✦" : "다음 문항 →";
+
+    // 해설이 화면 밖에 있으면 부드럽게 끌어온다
+    setTimeout(function () {
+      var r = fb.getBoundingClientRect();
+      if (r.bottom > window.innerHeight - 24) {
+        fb.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, 60);
+  }
+
+  function choose(i) {
+    if (picks[cur] !== null && picks[cur] !== undefined) return;
+    picks[cur] = i;
+    lockAndExplain(i);
+  }
+
+  function next() {
+    if (cur >= TOTAL - 1) {
+      renderResult();
+      show("result");
+      return;
+    }
+    cur++;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function prev() {
+    if (cur === 0) return;
+    cur--;
+    renderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function readLastIds() {
+    try {
+      var v = JSON.parse(localStorage.getItem(LAST_IDS_KEY) || "[]");
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  /* 분야별로 3·3·2·2문항을 뽑아 총 10문항. 직전 출제 문항은 최대한 피해 매번 다른 문제가 나오게 해요. */
+  function drawQuestions() {
+    var last = readLastIds();
+    var picked = [];
+    CAT_ORDER.forEach(function (c) {
+      var pool = POOL.filter(function (q) { return q.cat === c; });
+      var fresh = pool.filter(function (q) { return last.indexOf(q.id) < 0; });
+      var src = fresh.length >= CAT_DRAW[c] ? fresh : pool;
+      picked = picked.concat(shuffle(src).slice(0, CAT_DRAW[c]));
+    });
+    var drawn = shuffle(picked);
+    try { localStorage.setItem(LAST_IDS_KEY, JSON.stringify(drawn.map(function (q) { return q.id; }))); } catch (e) {}
+    return drawn;
+  }
+  function startQuiz() {
+    QUESTIONS = drawQuestions();
+    cur = 0;
+    picks = new Array(TOTAL).fill(null);
+    renderQuestion();
+    show("quiz");
+  }
+
+  /* ---------------- result ---------------- */
+  function scoreOf(list) {
+    var s = 0;
+    for (var i = 0; i < TOTAL; i++) {
+      if (list[i] === QUESTIONS[i].answer) s++;
+    }
+    return s;
+  }
+
+  function catStats(list) {
+    var out = {};
+    CAT_ORDER.forEach(function (c) { out[c] = { got: 0, total: 0 }; });
+    QUESTIONS.forEach(function (q, i) {
+      out[q.cat].total++;
+      if (list[i] === q.answer) out[q.cat].got++;
+    });
+    return out;
+  }
+
+  function renderResult() {
+    var score = scoreOf(picks);
+    var g = gradeOf(score);
+    var pct = Math.round(score / TOTAL * 100);
+    var stats = catStats(picks);
+
+    $("resScore").textContent = String(score);
+    $("resEmoji").textContent = g.emoji;
+    $("resName").textContent = g.name;
+    $("resLabel").textContent = g.tag;
+    $("resPct").innerHTML = "정답률 <b>" + pct + "%</b> · " + score + "문제 정답";
+    $("resLine").textContent = "한 줄 평 — " + g.line;
+
+    var ring = $("ringFill");
+    ring.style.strokeDashoffset = String(RING_C);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        ring.style.strokeDashoffset = String(RING_C * (1 - score / TOTAL));
+      });
+    });
+
+    // 분야별 바
+    var bars = $("catBars");
+    bars.innerHTML = "";
+    CAT_ORDER.forEach(function (c) {
+      var st = stats[c];
+      var p = st.total ? Math.round(st.got / st.total * 100) : 0;
+      var row = document.createElement("div");
+      row.className = "cat";
+      row.innerHTML =
+        '<div class="cat-top"><span>' + c + '</span><span class="cat-n">' + st.got + "/" + st.total + "</span></div>" +
+        '<div class="cat-track"><div class="cat-fill" style="background:' + CAT_COLOR[c] + '"></div></div>';
+      bars.appendChild(row);
+      var f = row.querySelector(".cat-fill");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { f.style.width = p + "%"; });
+      });
+    });
+
+    // 해설 노트
+    var rv = $("review");
+    rv.innerHTML = "";
+    QUESTIONS.forEach(function (q, i) {
+      var picked = picks[i];
+      var ok = picked === q.answer;
+      var item = document.createElement("div");
+      item.className = "rv " + (ok ? "ok" : "no");
+      item.innerHTML =
+        '<div class="rv-top"><span class="rv-no">Q' + (i < 9 ? "0" : "") + (i + 1) + "</span>" +
+          '<span class="rv-cat">' + q.cat + "</span>" +
+          '<span class="rv-mark ' + (ok ? "ok" : "no") + '">' +
+            (ok ? "✓ 정답" : "✕ 내 답 " + (picked === null || picked === undefined ? "없음" : LETTERS[picked])) +
+          "</span></div>" +
+        '<p class="rv-q">' + q.q + "</p>" +
+        '<p class="rv-line"><b>정답</b> ' + LETTERS[q.answer] + ". " + q.opts[q.answer] + "</p>" +
+        '<p class="rv-why">' + q.why + "</p>";
+      rv.appendChild(item);
+    });
+
+    saveResult();
+    updateLastBtn();
+  }
+
+  function resultText() {
+    var score = scoreOf(picks);
+    var g = gradeOf(score);
+    var pct = Math.round(score / TOTAL * 100);
+    var stats = catStats(picks);
+    var lines = [];
+
+    lines.push("🧠 나의 상식 레벨 테스트 · 랜덤 10문항 챌린지");
+    lines.push(g.emoji + " " + g.name + " — " + score + "/10 (정답률 " + pct + "%)");
+    lines.push(CAT_ORDER.map(function (c) {
+      return c + " " + stats[c].got + "/" + stats[c].total;
+    }).join(" · "));
+    lines.push("");
+
+    var wrongs = [];
+    QUESTIONS.forEach(function (q, i) {
+      if (picks[i] !== q.answer) {
+        wrongs.push("Q" + (i + 1) + " (" + q.cat + ") 정답 " + LETTERS[q.answer] + ". " + q.opts[q.answer].replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
+      }
+    });
+    lines.push(wrongs.length ? "틀린 문항: " + wrongs.join(" / ") : "틀린 문항: 없음 — 만점! 👏");
+    lines.push("");
+    lines.push("한 줄 평: " + g.line);
+    lines.push("");
+    lines.push("코지 테스트 랩 · 나의 상식 레벨 테스트");
+    return lines.join("\n");
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg || "복사했어요!"); };
+    var fail = function () { toast("복사가 안 되면 길게 눌러 직접 복사해 주세요"); };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done, fail); });
+    } else {
+      legacyCopy(text, done, fail);
+    }
+  }
+
+  function legacyCopy(text, done, fail) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { fail(); }
+    } catch (e) {
+      fail();
+    }
+  }
+
+  /* ---------------- 저장 / 지난 결과 ---------------- */
+  function saveResult() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        ids: QUESTIONS.map(function (q) { return q.id; }),
+        picks: picks, at: Date.now()
+      }));
+    } catch (e) { /* 사생활 보호 모드 등 */ }
+  }
+
+  function findById(id) {
+    for (var n = 0; n < POOL.length; n++) { if (POOL[n].id === id) return POOL[n]; }
+    return null;
+  }
+  function loadResult() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !Array.isArray(data.picks) || data.picks.length !== TOTAL) return null;
+      if (!Array.isArray(data.ids) || data.ids.length !== TOTAL) return null;
+      var qs = [];
+      for (var k = 0; k < TOTAL; k++) {
+        var q = findById(data.ids[k]);
+        if (!q) return null;
+        qs.push(q);
+      }
+      for (var i = 0; i < TOTAL; i++) {
+        if (typeof data.picks[i] !== "number") return null;
+      }
+      data.questions = qs;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function updateLastBtn() {
+    var btn = $("lastBtn");
+    var data = loadResult();
+    if (!data) {
+      btn.hidden = true;
+      return;
+    }
+    QUESTIONS = data.questions;
+    var s = scoreOf(data.picks);
+    btn.hidden = false;
+    btn.textContent = "지난 결과 다시 보기 · " + s + "/10 " + gradeOf(s).emoji;
+  }
+
+  /* ---------------- events ---------------- */
+  $("startBtn").addEventListener("click", startQuiz);
+  $("lastBtn").addEventListener("click", function () {
+    var data = loadResult();
+    if (!data) return;
+    QUESTIONS = data.questions;
+    picks = data.picks.slice();
+    renderResult();
+    show("result");
+  });
+  nextBtn.addEventListener("click", next);
+  backBtn.addEventListener("click", prev);
+  $("retryBtn").addEventListener("click", startQuiz);
+  $("copyBtn").addEventListener("click", function () {
+    copyText(resultText(), "결과를 복사했어요!");
+  });
+  $("shareBtn").addEventListener("click", function () {
+    var text = resultText();
+    if (navigator.share) {
+      navigator.share({
+        title: "나의 상식 레벨 테스트 · 10문항 챌린지",
+        text: text,
+        url: location.href.split("#")[0]
+      }).catch(function () { /* 사용자가 취소 */ });
+    } else {
+      copyText(text, "공유 기능이 없어 복사했어요!");
+    }
+  });
+
+  // 문항 선택 단축키 (1~4 / A~D)
+  document.addEventListener("keydown", function (e) {
+    if (!screens.quiz.classList.contains("on")) return;
+    if (picks[cur] !== null && picks[cur] !== undefined) {
+      if (e.key === "Enter") { e.preventDefault(); next(); }
+      return;
+    }
+    var idx = -1;
+    if (e.key >= "1" && e.key <= "4") idx = parseInt(e.key, 10) - 1;
+    var up = e.key.toUpperCase();
+    if (LETTERS.indexOf(up) >= 0) idx = LETTERS.indexOf(up);
+    if (idx >= 0 && idx < QUESTIONS[cur].opts.length) {
+      e.preventDefault();
+      choose(idx);
+    }
+  });
+
+  /* ---------------- init ---------------- */
+  updateLastBtn();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1ec">
+<meta name="description" content="세계 120개국의 국가와 수도를 10문항 4지선다로 맞혀 보는 세계 수도 퀴즈. 난이도(전체 랜덤·쉬움·입문·중급·심화)를 고르면 중복 없이 10문제가 출제되고, 정답·오답마다 지역·여행 상식 한 줄 해설과 최종 등급, 오답 복습 리스트를 보여 줍니다.">
+<title>세계 수도 퀴즈 · 10문항 챌린지 | 코지 테스트 랩</title>
+<style>
+  :root{
+    --bg:#f5f1ec;
+    --paper:#ffffff;
+    --paper-2:#faf6f1;
+    --card:#ffffff;
+    --ink:#261d18;
+    --ink-2:#5a4a40;
+    --ink-3:#8b7a6e;
+    --accent:#c9542b;
+    --accent-deep:#9c3d1c;
+    --accent-soft:#fdeee6;
+    --ok:#1c7c54;
+    --ok-soft:#e7f5ee;
+    --warn:#b23a2a;
+    --warn-soft:#fdecea;
+    --line:rgba(38,29,24,.12);
+    --line-2:rgba(38,29,24,.07);
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Noto Serif CJK KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    --font-mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(42px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(120% 50% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 62%),
+      radial-gradient(60% 34% at 100% 8%, rgba(201,84,43,.08) 0%, rgba(201,84,43,0) 70%),
+      linear-gradient(180deg,#faf7f3 0%,#f0eae3 100%);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative; background:var(--paper);
+    border:1px solid rgba(38,29,24,.10); border-radius:20px;
+    box-shadow:0 26px 58px -32px rgba(60,35,15,.32), 0 2px 6px rgba(60,35,15,.05);
+    overflow:hidden;
+  }
+  .inner{position:relative; z-index:1; padding:15px 16px 24px;}
+  @media (min-width:480px){ .inner{padding:19px 26px 28px;} }
+
+  .sitenav{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:9px; margin-bottom:14px; border-bottom:1px dashed var(--line);}
+  .sitenav a{font-size:11.5px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{font-size:9.5px; letter-spacing:.22em; color:var(--accent); font-weight:700;}
+
+  .masthead{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:7px; margin-bottom:16px; border-bottom:2px solid var(--line); font-size:9.5px; letter-spacing:.2em; color:var(--ink-3); font-weight:600;}
+  .masthead .m-right{color:var(--accent-deep);}
+  .hero{text-align:center; padding:2px 2px 0;}
+  .emblem{width:132px; height:132px; display:block; margin:0 auto 6px;}
+  .kicker{font-size:9.5px; letter-spacing:.24em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;}
+  .hero h1{font-family:var(--font-display); font-weight:700; font-size:clamp(26px, 7.2vw, 34px); line-height:1.3; letter-spacing:-0.025em; margin:0 0 10px; color:var(--ink);}
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .lede{margin:0 auto; max-width:430px; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+
+  .form-card{margin-top:18px; padding:17px 14px 14px; background:linear-gradient(180deg,#ffffff,#fbf7f2); border:1px solid var(--line); border-radius:16px; box-shadow:inset 0 0 0 4px rgba(255,255,255,.6), 0 10px 24px -22px rgba(60,35,15,.3);}
+  @media (min-width:480px){ .form-card{padding:19px 18px 16px;} }
+  .field-label{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:7px;}
+  .field-label .num{display:inline-grid; place-items:center; width:20px; height:20px; flex:0 0 auto; border-radius:50%; background:var(--accent); color:#ffffff; font-size:9.5px; font-weight:700;}
+  .field-label small{margin-left:auto; font-size:9.5px; font-weight:600; color:var(--ink-3); letter-spacing:.1em; text-transform:uppercase;}
+  .seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:7px;}
+  .seg-btn{
+    appearance:none; -webkit-appearance:none; min-height:48px; padding:8px 4px; border-radius:10px; border:1px solid #dcc9bb; background:#ffffff;
+    color:var(--ink-2); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; line-height:1.3;
+  }
+  .seg-btn small{display:block; font-size:9.5px; font-weight:500; color:var(--ink-3); margin-top:1px;}
+  .seg-btn.on{background:var(--accent); color:#ffffff; border-color:var(--accent); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
+  .seg-btn.on small{color:#fad7c6;}
+  .hint{font-size:11px; color:var(--ink-3); margin:8px 2px 0; line-height:1.55;}
+  .btn-primary{
+    width:100%; height:52px; margin-top:14px; border:0; border-radius:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:linear-gradient(180deg,#d96a3f,#a8411e); color:#ffffff;
+    font:inherit; font-weight:700; font-size:15.5px; letter-spacing:-0.01em;
+    box-shadow:0 14px 26px -16px rgba(156,61,28,.85), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn-primary:active{transform:translateY(1px);}
+  .btn-primary svg{width:17px; height:17px;}
+  .privacy-note{font-size:10.5px; color:var(--ink-3); text-align:center; margin:10px 0 0; line-height:1.55;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .q-count{font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; color:var(--accent-deep); font-weight:700;}
+  .q-cont{font-size:11px; font-weight:700; color:var(--ink-2); background:var(--paper-2); border:1px solid var(--line); border-radius:99px; padding:3px 10px;}
+  .q-bar{height:7px; border-radius:99px; background:#efe4da; overflow:hidden; margin-bottom:16px;}
+  .q-bar-fill{height:100%; border-radius:99px; background:linear-gradient(90deg,#e08a4f,#c9542b); transition:width .25s ease;}
+  .q-card{border:1px solid var(--line); border-radius:18px; background:linear-gradient(180deg,#ffffff,#fbf7f2); padding:18px 16px 16px; box-shadow:0 12px 28px -24px rgba(60,35,15,.35);}
+  .q-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin-bottom:4px;}
+  .q-title{margin:0 0 14px; font-family:var(--font-display); font-size:clamp(20px,5.8vw,25px); line-height:1.4; font-weight:700; letter-spacing:-0.01em;}
+  .q-title em{font-style:normal; color:var(--accent-deep);}
+  .opts{display:grid; grid-template-columns:1fr; gap:8px;}
+  .opt{
+    appearance:none; -webkit-appearance:none; width:100%; min-height:52px; padding:12px 14px; text-align:left;
+    border:1.5px solid #dcc9bb; border-radius:13px; background:#ffffff; color:var(--ink);
+    font:inherit; font-size:15px; font-weight:700; cursor:pointer; line-height:1.4;
+    display:flex; align-items:center; gap:10px;
+  }
+  .opt .on{flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--paper-2); border:1px solid var(--line); font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); font-weight:700;}
+  .opt:hover:not(:disabled){border-color:var(--accent);}
+  .opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt:disabled{cursor:default;}
+  .opt.correct{border-color:#2f9a6c; background:var(--ok-soft); color:#134e35;}
+  .opt.correct .on{background:#2f9a6c; border-color:#2f9a6c; color:#ffffff;}
+  .opt.wrong{border-color:#cf5a48; background:var(--warn-soft); color:#7d2416;}
+  .opt.wrong .on{background:#cf5a48; border-color:#cf5a48; color:#ffffff;}
+  .opt.dim{opacity:.55;}
+  .explain{margin-top:12px; border-radius:13px; padding:12px 13px; border:1px solid var(--line); background:var(--paper-2); font-size:12.5px; line-height:1.7; color:var(--ink-2);}
+  .explain b{color:var(--ink);}
+  .explain .res-line{display:block; font-weight:700; margin-bottom:3px; font-size:13px;}
+  .explain.ok .res-line{color:var(--ok);}
+  .explain.no .res-line{color:var(--warn);}
+  .next-btn{
+    width:100%; height:50px; margin-top:12px; border:0; border-radius:12px; cursor:pointer;
+    background:linear-gradient(180deg,#d96a3f,#a8411e); color:#ffffff; font:inherit; font-weight:700; font-size:15px;
+    box-shadow:0 12px 22px -16px rgba(156,61,28,.9);
+  }
+  .next-btn:active{transform:translateY(1px);}
+
+  /* ---------- result ---------- */
+  .result-hero{text-align:center; border:1px solid rgba(201,84,43,.3); border-radius:18px; padding:18px 16px 16px; background:radial-gradient(120% 120% at 50% 0%, rgba(201,84,43,.13), rgba(201,84,43,0) 62%), linear-gradient(180deg,#ffffff,#fbf6f0);}
+  .rh-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; color:var(--accent-deep); font-weight:700;}
+  .rh-score{font-family:var(--font-display); font-size:clamp(38px,12vw,54px); font-weight:700; line-height:1.15; color:var(--ink); margin:4px 0 2px; font-variant-numeric:tabular-nums;}
+  .rh-score span{font-size:18px; color:var(--ink-3); font-weight:600; margin-left:2px;}
+  .rh-grade{display:inline-block; font-size:15.5px; font-weight:700; color:var(--accent-deep); background:var(--accent-soft); border-radius:99px; padding:5px 14px; margin:4px 0 6px;}
+  .rh-desc{margin:0; font-size:12.5px; line-height:1.7; color:var(--ink-2);}
+  .res-head{display:flex; align-items:center; gap:8px; margin:22px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--line);}
+  .res-no{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--accent); font-weight:700; border:1px solid rgba(201,84,43,.3); border-radius:99px; padding:2px 7px; flex:0 0 auto;}
+  .res-head h2{margin:0; font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.3;}
+  .review-list{display:grid; grid-template-columns:1fr; gap:8px;}
+  .rv{border:1px solid var(--line); border-radius:13px; padding:11px 12px; background:#ffffff;}
+  .rv .rv-q{margin:0 0 4px; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.5;}
+  .rv .rv-a{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:4px;}
+  .rv .rv-a span{font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; line-height:1.5;}
+  .rv .rv-a .my{background:var(--warn-soft); color:#8c2d20; border:1px solid rgba(178,58,42,.25);}
+  .rv .rv-a .ans{background:var(--ok-soft); color:#134e35; border:1px solid rgba(28,124,84,.3);}
+  .rv .rv-f{margin:0; font-size:11.5px; line-height:1.65; color:var(--ink-2);}
+  .perfect{border:1px dashed var(--line); border-radius:13px; padding:16px 14px; text-align:center; font-size:13px; color:var(--ink-2); background:var(--paper-2); line-height:1.7;}
+  .perfect b{color:var(--accent-deep);}
+
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:16px;}
+  .btn-copy{grid-column:1 / -1; height:50px; border-radius:12px; border:1px solid #8c3517; background:linear-gradient(180deg,#d96a3f,#a8411e); color:#ffffff; font:inherit; font-weight:700; font-size:15px; cursor:pointer; box-shadow:0 12px 22px -16px rgba(156,61,28,.9), inset 0 1px 0 rgba(255,255,255,.2);}
+  .btn-copy:active{transform:translateY(1px);}
+  .btn-ghost{height:48px; border-radius:12px; border:1px solid #dcc9bb; background:#ffffff; color:var(--ink-2); font:inherit; font-weight:700; font-size:13.5px; cursor:pointer;}
+  .btn-ghost:hover{color:var(--accent-deep); border-color:var(--accent);}
+  .copy-plain{margin-top:9px; border:1px solid var(--line); border-radius:12px; background:var(--paper-2); padding:0 12px;}
+  .copy-plain summary{cursor:pointer; list-style:none; padding:10px 2px; font-size:12px; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:6px;}
+  .copy-plain summary::-webkit-details-marker{display:none;}
+  .copy-plain summary::before{content:"+"; color:var(--accent); font-weight:700; font-size:14px; line-height:1;}
+  .copy-plain[open] summary::before{content:"−";}
+  .copy-plain pre{margin:0 0 8px; padding:10px 11px; border-radius:9px; background:#ffffff; border:1px solid var(--line-2); font-family:var(--font-body); font-size:12px; line-height:1.7; color:var(--ink); white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text; touch-action:manipulation;}
+  .copy-plain .copy-tip{margin:0 2px 10px; font-size:10.5px; color:var(--ink-3); line-height:1.55;}
+
+  .recs{margin-top:18px;}
+  .recs-title{font-size:10px; letter-spacing:.12em; color:var(--ink-3); font-weight:700; margin-bottom:6px;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:6px;}
+  @media (min-width:420px){ .recs-grid{grid-template-columns:1fr 1fr;} }
+  .rec{display:flex; align-items:center; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:11px; background:#ffffff; text-decoration:none; color:var(--ink); min-width:0;}
+  .rec:hover{border-color:var(--accent);}
+  .rec .rec-t{min-width:0;}
+  .rec b{display:block; font-size:11.5px; line-height:1.4;}
+  .rec span{font-size:9.5px; color:var(--ink-3); display:block; line-height:1.4;}
+  .rec .arrow{margin-left:auto; color:var(--accent); font-size:13px; flex:0 0 auto;}
+  .foot{margin:20px 0 0; padding-top:13px; border-top:1px solid var(--line); text-align:center; font-size:10.5px; line-height:1.75; color:var(--ink-3);}
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(201,84,43,.35);}
+  .foot a:hover{color:var(--accent-deep);}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px); opacity:0; pointer-events:none;
+    background:#261d18; color:#ffffff; font-size:12.5px; font-weight:600;
+    padding:10px 18px; border-radius:99px; z-index:30;
+    box-shadow:0 12px 24px -10px rgba(0,0,0,.4);
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  .screen[hidden]{display:none !important;}
+  .screen.fade{animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  /* clean white overrides for shared .gz.gz-light */
+  .page .gz.gz-light{background:#ffffff; border-color:var(--line); box-shadow:0 14px 34px -28px rgba(60,35,15,.3);}
+  .page .gz.gz-light .gz-kicker{color:var(--accent-deep); border-color:rgba(201,84,43,.3); background:rgba(201,84,43,.05);}
+  .page .gz.gz-light h2{color:var(--ink);}
+  .page .gz.gz-light h2 em{color:var(--accent-deep);}
+  .page .gz.gz-light h3{color:var(--accent-deep);}
+  .page .gz.gz-light h3::before{background:var(--accent); box-shadow:none;}
+  .page .gz.gz-light p, .page .gz.gz-light ul li, .page .gz.gz-light .gz-faq dd{color:#4a3a30;}
+  .page .gz.gz-light p b, .page .gz.gz-light li b, .page .gz.gz-light .gz-faq dt{color:var(--ink);}
+  .page .gz.gz-light ul li::before{color:#b07a1f;}
+  .page .gz.gz-light .gz-faq dt::before{color:var(--accent);}
+  .page .gz.gz-light .gz-faq dd::before{color:#b07a1f;}
+  .page .gz.gz-light .gz-links{border-top-color:var(--line);}
+  .page .gz.gz-light .gz-links a{background:rgba(201,84,43,.07); border-color:rgba(201,84,43,.3); color:var(--accent-deep);}
+  .page .gz.gz-light .gz-links a:hover{background:rgba(201,84,43,.13); border-color:var(--accent); color:var(--ink);}
+  .page .gz.gz-light .gz-links a span{color:var(--ink-3);}
+  .page .gz.gz-light .gz-note{color:var(--ink-3);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.001s !important; animation-duration:.001s !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/capital-quiz.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen fade" id="screen-start">
+        <div class="masthead">
+          <span>VOL. CAPITAL &middot; QUIZ</span>
+          <span class="m-right">세계 수도 &middot; 10문항</span>
+        </div>
+
+        <div class="hero">
+          <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="지구본과 여권 도장 문양">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(201,84,43,.35)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(201,84,43,.22)" stroke-width="1" stroke-dasharray="1 5"/>
+            <circle cx="100" cy="100" r="58" fill="#fdeee6" stroke="#c9542b" stroke-width="1.4"/>
+            <ellipse cx="100" cy="100" rx="26" ry="58" fill="none" stroke="rgba(201,84,43,.55)" stroke-width="1.1"/>
+            <path d="M42 100 h116 M51 72 q49 14 98 0 M51 128 q49 -14 98 0" fill="none" stroke="rgba(201,84,43,.55)" stroke-width="1.1"/>
+            <path d="M124 118 c-7 -10 6 -22 16 -12 c6 6 2 16 -6 18 c-8 2 -14 -2 -18 -10z" fill="#c9542b" opacity=".85"/>
+            <circle cx="66" cy="82" r="5" fill="#c9542b" opacity=".55"/>
+            <path d="M146 34 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#e0a53a" opacity=".9"/>
+            <path d="M46 148 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#c9542b" opacity=".55"/>
+          </svg>
+          <div class="kicker">World Capitals Quiz &middot; 10 Questions</div>
+          <h1>세계 수도,<br><em>몇 개나</em> 알고 있을까?</h1>
+          <p class="lede">아시아부터 유럽·아메리카·오세아니아·아프리카까지, 120개국이 넘는 나라와 수도를 담았어요. 난이도를 고르면 중복 없이 10문제가 출제돼요.</p>
+        </div>
+
+        <div class="form-card">
+          <div class="field-label"><span class="num">01</span> 난이도 선택 <small>Level</small></div>
+          <div class="seg" role="group" aria-label="난이도 선택">
+            <button type="button" class="seg-btn on" data-level="all" aria-pressed="true">전체 랜덤<small>모든 국가</small></button>
+            <button type="button" class="seg-btn" data-level="1" aria-pressed="false">쉬움·입문<small>잘 알려진 국가</small></button>
+            <button type="button" class="seg-btn" data-level="2" aria-pressed="false">중급·심화<small>헷갈리는 국가</small></button>
+          </div>
+          <p class="hint" id="levelHint"></p>
+          <button class="btn-primary" id="startBtn" type="button">
+            <span>세계 수도 퀴즈 시작</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="privacy-note">정답·오답마다 한 줄 지역·여행 상식 해설이 함께 나와요.</p>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz" hidden>
+        <div class="masthead">
+          <span>WORLD CAPITALS &middot; QUIZ</span>
+          <span class="m-right" id="quizMode"></span>
+        </div>
+
+        <div class="quiz-top">
+          <span class="q-count" id="qCount">QUESTION 1 / 10</span>
+          <span class="q-cont" id="qCont"></span>
+        </div>
+        <div class="q-bar"><div class="q-bar-fill" id="qBar" style="width:10%"></div></div>
+
+        <div class="q-card">
+          <div class="q-k">CAPITAL QUIZ</div>
+          <h2 class="q-title" id="qTitle"></h2>
+          <div class="opts" id="opts" role="group" aria-label="보기 선택"></div>
+          <div class="explain" id="explain" hidden></div>
+          <button class="next-btn" id="nextBtn" type="button" hidden>다음 문제</button>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result" hidden>
+        <div class="masthead">
+          <span>WORLD CAPITALS &middot; RESULT</span>
+          <span class="m-right" id="resMode"></span>
+        </div>
+        <div class="result-hero">
+          <div class="rh-k">SCORE</div>
+          <div class="rh-score" id="resScore"></div>
+          <div class="rh-grade" id="resGrade"></div>
+          <p class="rh-desc" id="resDesc"></p>
+        </div>
+
+        <div class="res-head"><span class="res-no">REVIEW</span><h2>오답 복습 리스트</h2></div>
+        <div id="reviewWrap"></div>
+
+        <div class="actions">
+          <button class="btn-copy" id="copyBtn" type="button">결과 복사하기</button>
+          <button class="btn-ghost" id="retryBtn" type="button">같은 난이도 다시 풀기</button>
+          <button class="btn-ghost" id="homeBtn" type="button">난이도 다시 고르기</button>
+        </div>
+
+        <details class="copy-plain" id="copyDetails">
+          <summary>결과 텍스트 펼쳐서 직접 복사하기</summary>
+          <pre id="summaryText" tabindex="0" aria-label="복사할 결과 텍스트"></pre>
+          <p class="copy-tip">복사 버튼이 동작하지 않는 앱에서는 이 텍스트를 길게 눌러 '모두 선택 &rarr; 복사'할 수 있어요.</p>
+        </details>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="quiz-challenge.html">
+              <span class="rec-t"><b>상식 레벨 테스트 · 10문항 챌린지</b><span>수도·역사·금융·일반 상식 64문제 풀</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="overseas-travel.html">
+              <span class="rec-t"><b>해외 여행지 추천 테스트</b><span>비행시간·목적·비자로 찾는 실제 여행지 25곳</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · FAQ (정적 콘텐츠) ===== -->
+      <section class="gz gz-light" aria-labelledby="gz-title">
+        <span class="gz-kicker">CAPITAL QUIZ · 이 퀴즈 안내</span>
+        <h2 id="gz-title">세계 수도 퀴즈 · 10문항 챌린지 — 이렇게 즐겨요</h2>
+        <p>이 퀴즈는 아시아·유럽·북미·중미·남미·오세아니아·아프리카의 <b>120개국</b> 나라와 수도를 담은 무료 지리 퀴즈예요. 난이도(<b>전체 랜덤 · 쉬움·입문 · 중급·심화</b>)를 고르면 조건에 맞는 국가 중에서 중복 없이 10문제가 4지선다로 출제됩니다.</p>
+        <p>정답을 고르면 바로 맞고 틀림이 표시되고, 각 국가에 대한 <b>지역·여행 상식 한 줄 해설</b>이 함께 열려요. 10문제를 다 풀면 점수와 등급, 틀린 문제만 모은 오답 복습 리스트를 보여 줍니다. 브라우저 안에서만 동작하며 어디에도 기록이 전송되지 않아요.</p>
+        <h3>해석 포인트</h3>
+        <ul>
+          <li><b>가장 많은 나라가 헷갈리는 큰 도시와 수도</b> — 시드니와 캔버라, 리우데자네이루와 브라질리아, 이스탄불과 앙카라처럼 유명한 대도시가 수도가 아닌 경우가 많아요.</li>
+          <li><b>쉬움·입문</b>은 뉴스와 여행에서 자주 만나는 나라들이고, <b>중급·심화</b>는 이름은 낯설지만 한 번 알면 지도가 넓어지는 나라들이에요.</li>
+          <li><b>오답 복습 리스트</b>의 한 줄 해설을 다시 읽어 보면 같은 실수를 줄일 수 있어요.</li>
+          <li>결과는 복사 버튼으로 친구에게 공유해 점수 대결을 해 보세요.</li>
+        </ul>
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <dl class="gz-faq">
+          <dt>문제가 매번 달라지나요?</dt><dd>네. 시작할 때마다 조건에 맞는 국가를 무작위로 뽑고 보기 순서도 섞어서 출제해요. 한 라운드 안에서는 같은 국가가 두 번 나오지 않아요.</dd>
+          <dt>남아공은 수도가 세 개라는데요?</dt><dd>남아프리카공화국은 행정 수도 프리토리아, 입법 수도 케이프타운, 사법 수도 블룸폰테인으로 나뉘어 있어요. 이 퀴즈는 대표적으로 쓰이는 행정 수도 프리토리아를 정답으로 했어요.</dd>
+          <dt>싱가포르·룩셈부르크처럼 나라 이름이 보기로 나오면요?</dt><dd>두 나라는 나라 이름과 수도 이름이 같아요. 그래서 정답도 나라 이름과 같은 도시명이에요.</dd>
+          <dt>오답이었는데 정답이 두 개 같아요.</dt><dd>각 문제의 보기는 서로 다른 도시 이름으로 중복 없이 만들었어요. 그래도 이상한 문제가 보이면 한 줄 해설을 확인해 보세요.</dd>
+          <dt>점수가 낮게 나왔어요.</dt><dd>괜찮아요. 세계 수도는 반복해서 접할수록 기억에 남아요. 오답 복습 리스트를 읽고 같은 난이도로 한 번 더 풀어 보세요.</dd>
+        </dl>
+        <div class="gz-links">
+          <a href="quiz-challenge.html">🧠 상식 레벨 테스트 · 10문항 챌린지 <span>테스트 하기</span></a>
+          <a href="overseas-travel.html">✈️ 해외 여행지 추천 테스트 <span>테스트 하기</span></a>
+        </div>
+        <p class="gz-note">이 퀴즈는 재미와 참고를 위한 콘텐츠이며, 모든 출제·채점은 브라우저 안에서만 이루어집니다.</p>
+      </section>
+
+      <p class="foot">
+        <b>코지 테스트 랩</b> &middot; 세계 수도는 널리 쓰이는 일반적인 국가-수도 표기를 기준으로 하며, 국가 정세나 표기에 따라 달라질 수 있어요.<br>
+        출제·채점은 이 화면 안에서만 이루어지고 기록은 저장·전송되지 않아요.<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* [국가, 수도, 대륙, 난이도(1=쉬움·입문, 2=중급·심화), 한 줄 상식] */
+  var DATA = [
+    ["대한민국","서울","아시아",1,"한반도 중부에 자리한 대한민국의 수도예요. 한강이 도시를 가로질러 흐릅니다."],
+    ["일본","도쿄","아시아",1,"혼슈 동부의 도쿄만에 자리한 일본의 수도로, 맑은 날은 후지산이 멀리 보여요."],
+    ["중국","베이징","아시아",1,"중국 북부에 자리한 수도로, 자금성과 천안문 광장이 유명해요."],
+    ["태국","방콕","아시아",1,"동남아시아 태국의 수도. ‘천사의 도시’라는 아주 긴 정식 이름을 갖고 있어요."],
+    ["베트남","하노이","아시아",1,"베트남 북부 홍강 삼각주에 자리한 수도로, 하롱베이 여행의 관문이에요."],
+    ["인도","뉴델리","아시아",1,"인도 북부에 자리한 수도로, 옛 델리 옆에 신도시로 계획된 곳이에요."],
+    ["필리핀","마닐라","아시아",1,"루손섬 마닐라만에 자리한 필리핀의 수도예요."],
+    ["인도네시아","자카르타","아시아",1,"자와섬 북서쪽에 자리한 인도네시아의 수도. 인구가 매우 많은 도시예요."],
+    ["말레이시아","쿠알라룸푸르","아시아",1,"페트로나스 트윈 타워로 유명한 말레이시아의 수도예요. 행정 중심지는 푸트라자야예요."],
+    ["싱가포르","싱가포르","아시아",1,"도시국가라 나라 이름과 수도 이름이 같은 동남아시아의 항구 도시예요."],
+    ["몽골","울란바토르","아시아",1,"몽골 초원의 중심에 자리한 수도. 세계에서 가장 추운 수도 중 하나예요."],
+    ["캄보디아","프놈펜","아시아",2,"메콩강과 톤레사프호가 만나는 곳에 자리한 캄보디아의 수도예요. 앙코르와트로 가는 관문이기도 해요."],
+    ["미얀마","네피도","아시아",2,"2005년 양곤에서 수도를 옮긴 미얀마의 새 행정수도예요."],
+    ["라오스","비엔티안","아시아",2,"메콩강을 사이에 두고 태국과 마주 보는 라오스의 수도예요."],
+    ["네팔","카트만두","아시아",2,"히말라야산맥 남쪽 분지에 자리한 네팔의 수도로, 옛 왕궁과 사원이 많은 곳이에요."],
+    ["방글라데시","다카","아시아",2,"벵골만 북쪽 삼각주 지역에 자리한 방글라데시의 수도. 인구 밀도가 매우 높아요."],
+    ["파키스탄","이슬라마바드","아시아",2,"1960년대 카라치를 대신해 계획도시로 건설한 파키스탄의 수도예요."],
+    ["스리랑카","스리자야와르데네푸라코테","아시아",2,"콜롬보 옆에 새로 세운 스리랑카의 행정 수도예요. 상업 수도는 콜롬보예요."],
+    ["우즈베키스탄","타슈켄트","아시아",2,"실크로드 오아시스 도시에서 출발한 우즈베키스탄의 수도예요."],
+    ["카자흐스탄","아스타나","아시아",2,"2019년부터 2022년까지 ‘누르술탄’으로 불렸던 카자흐스탄의 수도예요."],
+    ["사우디아라비아","리야드","아시아",2,"아라비아반도 중부 사막 한가운데 자리한 사우디아라비아의 수도예요."],
+    ["아랍에미리트","아부다비","아시아",2,"두바이가 아니라 아부다비가 아랍에미리트의 수도예요."],
+    ["카타르","도하","아시아",2,"페르시아만에 접한 반도 국가 카타르의 수도. 2022 월드컵이 열린 곳이에요."],
+    ["이란","테헤란","아시아",2,"엘부르즈산맥 남쪽에 자리한 이란의 수도예요."],
+    ["이라크","바그다드","아시아",2,"티그리스강 가에 자리한 이라크의 수도로, 고대 메소포타미아 문명의 터전이에요."],
+    ["튀르키예","앙카라","아시아",2,"이스탄불이 아니라 앙카라가 튀르키예의 수도예요. 아시아와 유럽의 경계에 있어요."],
+    ["영국","런던","유럽",1,"템스강을 가로지르는 영국의 수도. 빅벤과 런던 아이가 대표 명소예요."],
+    ["프랑스","파리","유럽",1,"센강가의 프랑스 수도. 에펠탑과 루브르 박물관이 있어요."],
+    ["독일","베를린","유럽",1,"냉전 시절 동서로 갈렸던 도시가 통일 뒤 독일의 수도가 되었어요."],
+    ["이탈리아","로마","유럽",1,"고대 로마 제국의 중심이자 콜로세움과 바티칸이 있는 이탈리아의 수도예요."],
+    ["스페인","마드리드","유럽",1,"이베리아반도 한가운데 자리한 스페인의 수도예요."],
+    ["포르투갈","리스본","유럽",1,"대서양을 마주한 항구 도시로, 유럽에서 가장 서쪽에 있는 수도 중 하나예요."],
+    ["네덜란드","암스테르담","유럽",1,"운하와 자전거로 유명한 네덜란드의 수도. 정부 청사는 헤이그에 있어요."],
+    ["벨기에","브뤼셀","유럽",1,"유럽연합(EU) 본부가 있는 ‘유럽의 수도’ 벨기에의 수도예요."],
+    ["오스트리아","빈","유럽",1,"합스부르크 왕가의 궁전과 클래식 음악의 전통이 남아 있는 오스트리아의 수도예요."],
+    ["스위스","베른","유럽",1,"취리히가 아니라 베른이 스위스의 수도예요."],
+    ["스웨덴","스톡홀름","유럽",1,"여러 섬 위에 세워진 ‘북유럽의 베니스’ 스웨덴의 수도예요."],
+    ["노르웨이","오슬로","유럽",1,"피오르드 끝자락에 자리한 노르웨이의 수도예요."],
+    ["덴마크","코펜하겐","유럽",1,"동화 작가 안데르센의 도시, 덴마크의 수도예요."],
+    ["핀란드","헬싱키","유럽",1,"발트해 연안에 자리한 핀란드의 수도. 산타클로스 마을로 가는 관문이에요."],
+    ["폴란드","바르샤바","유럽",1,"제2차 세계대전 뒤 폐허에서 다시 세운 폴란드의 수도예요."],
+    ["그리스","아테네","유럽",1,"아크로폴리스 언덕 위 파르테논 신전이 있는 그리스의 수도예요."],
+    ["아일랜드","더블린","유럽",1,"문학과 펍 문화로 유명한 아일랜드의 수도예요."],
+    ["체코","프라하","유럽",1,"블타바강과 카를교, 프라하성이 어우러진 체코의 수도예요."],
+    ["헝가리","부다페스트","유럽",2,"도나우강을 사이에 두고 부다와 페스트가 마주 보는 헝가리의 수도예요."],
+    ["러시아","모스크바","유럽",1,"붉은 광장과 크렘린궁이 있는 러시아의 수도예요."],
+    ["크로아티아","자그레브","유럽",2,"아드리아해 휴양지로 가는 관문, 크로아티아의 수도예요."],
+    ["슬로바키아","브라티슬라바","유럽",2,"오스트리아 빈과 차로 1시간 거리인 슬로바키아의 수도예요."],
+    ["슬로베니아","류블랴나","유럽",2,"알프스와 지중해 사이에 자리한 작은 나라 슬로베니아의 수도예요."],
+    ["루마니아","부쿠레슈티","유럽",2,"‘작은 파리’라 불리던 동유럽 루마니아의 수도예요."],
+    ["불가리아","소피아","유럽",2,"발칸반도 서쪽에 자리한 불가리아의 수도예요."],
+    ["세르비아","베오그라드","유럽",2,"다뉴브강과 사바강이 만나는 곳에 자리한 세르비아의 수도예요."],
+    ["우크라이나","키이우","유럽",2,"드니프로강 서쪽에 자리한 우크라이나의 수도예요."],
+    ["아이슬란드","레이캬비크","유럽",2,"세계 최북단 수도 중 하나로, 오로라 여행의 출발점이에요."],
+    ["룩셈부르크","룩셈부르크","유럽",2,"나라 이름과 수도 이름이 같은 작은 유럽 국가의 수도예요."],
+    ["몰타","발레타","유럽",2,"지중해 한가운데 작은 섬나라 몰타의 수도예요."],
+    ["리투아니아","빌뉴스","유럽",2,"발트 3국 중 하나인 리투아니아의 수도예요."],
+    ["라트비아","리가","유럽",2,"발트해 연안의 구도시가 아름다운 라트비아의 수도예요."],
+    ["에스토니아","탈린","유럽",2,"중세 성벽이 남은 구도시로 유명한 에스토니아의 수도. 헬싱키와 배로 오가요."],
+    ["알바니아","티라나","유럽",2,"발칸반도 서쪽 알바니아의 수도예요."],
+    ["미국","워싱턴 D.C.","북미·중미",1,"뉴욕이 아니라 워싱턴 D.C.가 미국의 수도예요. 백악관과 국회의사당이 있어요."],
+    ["캐나다","오타와","북미·중미",1,"토론토가 아니라 오타와가 캐나다의 수도예요. 온타리오주에 있어요."],
+    ["멕시코","멕시코시티","북미·중미",1,"고대 아스테카의 수도 터 위에 세워진 멕시코의 수도예요."],
+    ["쿠바","아바나","북미·중미",1,"카리브해 최대 섬나라 쿠바의 수도. 올드카와 옛 건물이 유명해요."],
+    ["파나마","파나마시티","북미·중미",1,"파나마 운하의 태평양 쪽 끝에 자리한 파나마의 수도예요."],
+    ["과테말라","과테말라시티","북미·중미",2,"고원 위에 자리한 과테말라의 수도. 마야 유적 투어의 거점이에요."],
+    ["코스타리카","산호세","북미·중미",2,"‘중미의 스위스’라 불리는 코스타리카의 수도예요."],
+    ["자메이카","킹스턴","북미·중미",2,"레게 음악의 고향 자메이카의 수도예요."],
+    ["도미니카공화국","산토도밍고","북미·중미",2,"신대륙에서 가장 오래된 유럽풍 도시 중 하나인 도미니카공화국의 수도예요."],
+    ["아이티","포르토프랭스","북미·중미",2,"산맥과 항구를 낀 카리브해 나라 아이티의 수도예요."],
+    ["온두라스","테구시갈파","북미·중미",2,"중미 온두라스의 수도예요."],
+    ["니카라과","마나과","북미·중미",2,"호수 옆에 자리한 니카라과의 수도예요."],
+    ["엘살바도르","산살바도르","북미·중미",2,"중미에서 가장 작은 나라 엘살바도르의 수도예요."],
+    ["벨리즈","벨모판","북미·중미",2,"1970년대 벨리즈시티에서 수도를 옮긴 벨리즈의 새 수도예요."],
+    ["바하마","나소","북미·중미",2,"대서양 섬나라 바하마의 수도로, 크루즈 여행지로 유명해요."],
+    ["브라질","브라질리아","남미",1,"리우데자네이루가 아니라 브라질리아가 브라질의 수도예요. 1960년 새로 건설한 계획도시예요."],
+    ["아르헨티나","부에노스아이레스","남미",1,"탱고와 라보카 거리로 유명한 아르헨티나의 수도예요."],
+    ["칠레","산티아고","남미",1,"안데스산맥을 등지고 있는 칠레의 수도예요."],
+    ["페루","리마","남미",1,"태평양 연안 사막 위에 자리한 페루의 수도. 마추픽추로 가는 관문이에요."],
+    ["콜롬비아","보고타","남미",1,"해발 2,600m 고원에 자리한 콜롬비아의 수도예요."],
+    ["베네수엘라","카라카스","남미",2,"카리브해 연안 산골짜기에 자리한 베네수엘라의 수도예요."],
+    ["에콰도르","키토","남미",2,"적도 바로 아래 고원에 자리한 에콰도르의 수도예요."],
+    ["우루과이","몬테비데오","남미",2,"라플라타강 하구에 자리한 우루과이의 수도예요."],
+    ["파라과이","아순시온","남미",2,"파라과이강을 따라 자리한 파라과이의 수도예요."],
+    ["가이아나","조지타운","남미",2,"남미 북쪽 가이아나의 수도예요."],
+    ["수리남","파라마리보","남미",2,"남미에서 가장 작은 나라 수리남의 수도예요."],
+    ["오스트레일리아","캔버라","오세아니아",1,"시드니가 아니라 캔버라가 오스트레일리아의 수도예요. 계획도시로 건설됐어요."],
+    ["뉴질랜드","웰링턴","오세아니아",1,"오클랜드가 아니라 웰링턴이 뉴질랜드의 수도예요. 남섬 북단에 있어요."],
+    ["피지","수바","오세아니아",2,"남태평양 섬나라 피지의 수도. 크루즈 출발점으로 유명해요."],
+    ["파푸아뉴기니","포트모르즈비","오세아니아",2,"뉴기니섬 동쪽 파푸아뉴기니의 수도예요."],
+    ["사모아","아피아","오세아니아",2,"남태평양 사모아의 수도예요."],
+    ["통가","누쿠알로파","오세아니아",2,"남태평양 섬나라 통가의 수도예요."],
+    ["바누아투","포트빌라","오세아니아",2,"에파테섬에 자리한 바누아투의 수도예요."],
+    ["솔로몬제도","호니아라","오세아니아",2,"과달카날섬에 자리한 솔로몬제도의 수도예요."],
+    ["미크로네시아","팔리키르","오세아니아",2,"태평양 섬나라 미크로네시아 연방의 수도예요."],
+    ["마셜제도","마주로","오세아니아",2,"태평양 산호섬 나라 마셜제도의 수도예요."],
+    ["이집트","카이로","아프리카",1,"나일강 유역에 자리한 이집트의 수도. 기자 피라미드가 가까워요."],
+    ["남아프리카공화국","프리토리아","아프리카",1,"프리토리아(행정)·케이프타운(입법)·블룸폰테인(사법) 세 수도가 있어요. 대표로 프리토리아를 꼽아요."],
+    ["케냐","나이로비","아프리카",1,"사파리 여행의 관문인 케냐의 수도예요."],
+    ["모로코","라바트","아프리카",2,"카사블랑카가 아니라 라바트가 모로코의 수도예요."],
+    ["나이지리아","아부자","아프리카",2,"1991년 라고스에서 수도를 옮긴 나이지리아의 수도예요."],
+    ["에티오피아","아디스아바바","아프리카",2,"아프리카연합(AU) 본부가 있는 에티오피아의 수도예요."],
+    ["가나","아크라","아프리카",2,"서아프리카 가나의 수도. 기니만 연안에 있어요."],
+    ["튀니지","튀니스","아프리카",2,"지중해 연안에 자리한 튀니지의 수도예요."],
+    ["알제리","알제","아프리카",2,"북아프리카 알제리의 수도. 지중해 연안의 하얀 도시예요."],
+    ["세네갈","다카르","아프리카",2,"아프리카 대륙 최서단에 자리한 세네갈의 수도예요."],
+    ["탄자니아","도도마","아프리카",2,"다르에스살람이 아니라 도도마가 탄자니아의 수도예요."],
+    ["우간다","캄팔라","아프리카",2,"빅토리아호 북쪽에 자리한 우간다의 수도예요."],
+    ["짐바브웨","하라레","아프리카",2,"아프리카 남부 내륙국 짐바브웨의 수도예요."],
+    ["앙골라","루안다","아프리카",2,"대서양 연안 앙골라의 수도예요."],
+    ["모잠비크","마푸투","아프리카",2,"인도양 연안 모잠비크의 수도예요."],
+    ["잠비아","루사카","아프리카",2,"내륙국 잠비아의 수도예요."],
+    ["보츠와나","가보로네","아프리카",2,"칼라하리 사막 북쪽 보츠와나의 수도예요."],
+    ["마다가스카르","안타나나리보","아프리카",2,"세계에서 네 번째로 큰 섬 마다가스카르의 수도예요."],
+    ["카메룬","야운데","아프리카",2,"서아프리카 카메룬의 수도예요."],
+    ["코트디부아르","야무수크로","아프리카",2,"1983년 아비장에서 수도를 옮긴 코트디부아르의 수도예요."],
+    ["르완다","키갈리","아프리카",2,"‘천 개의 언덕’ 나라 르완다의 수도예요."],
+    ["나미비아","빈트후크","아프리카",2,"나미비아의 수도. 사막 투어의 출발점이에요."],
+    ["말라위","릴롱궤","아프리카",2,"말라위호 남쪽에 자리한 말라위의 수도예요."],
+    ["콩고민주공화국","킨샤사","아프리카",2,"콩고강 건너 브라자빌과 마주 보는 콩고민주공화국의 수도예요."]
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var LEVEL_TXT = { "all": "전체 랜덤", "1": "쉬움·입문", "2": "중급·심화" };
+  var level = "all";
+  var levelBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+  var screenStart = $("screen-start"), screenQuiz = $("screen-quiz"), screenResult = $("screen-result");
+  var optsEl = $("opts"), explainEl = $("explain"), nextBtn = $("nextBtn");
+  var toastTimer = null;
+  var round = null;   // { qs: [...], idx, answers: [{q, options, picked, correct}], level }
+
+  var GRADES = [
+    { min: 10, name: "🏆 세계 지도 마스터", desc: "10문제 만점! 주요 국가의 수도가 머릿속 지도에 그대로 그려져 있어요." },
+    { min: 8, name: "✈️ 여행 고수", desc: "8~9문제면 어지간한 세계 지도는 손안에 있네요. 오답만 다시 보면 만점도 멀지 않아요." },
+    { min: 6, name: "🧭 지리 탐험가", desc: "6~7문제! 헷갈리는 도시를 하나씩 익히면 금세 지도가 넓어져요." },
+    { min: 4, name: "🗺️ 지도 첫걸음", desc: "4~5문제면 기본은 갖춘 셈이에요. 오답 복습 리스트를 읽고 한 번 더 도전해 보세요." },
+    { min: 0, name: "🌏 지구본 새내기", desc: "이제 막 세계 지도에 눈을 뜨는 중이에요. 한 줄 해설을 읽으며 천천히 정복해 보세요." }
+  ];
+
+  function poolFor(lv) {
+    if (lv === "all") return DATA.slice();
+    return DATA.filter(function (d) { return String(d[3]) === lv; });
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function gate(c) { return String(c).replace(/^[,\s]+/, "").trim(); }
+
+  function updateLevelHint() {
+    var n = poolFor(level).length;
+    $("levelHint").textContent = "이 난이도에는 " + n + "개국이 있어요. 그중 10문제가 중복 없이 출제돼요.";
+  }
+
+  function buildOptions(q, lv) {
+    var correct = q[1];
+    var cont = gate(q[2]);
+    var wrong = [];
+    var same = DATA.filter(function (d) { return gate(d[2]) === cont && d[1] !== correct; });
+    shuffle(same);
+    for (var i = 0; i < same.length && wrong.length < 3; i++) {
+      if (wrong.indexOf(same[i][1]) < 0) wrong.push(same[i][1]);
+    }
+    var others = shuffle(DATA.filter(function (d) { return d[1] !== correct && wrong.indexOf(d[1]) < 0; }));
+    for (var k = 0; k < others.length && wrong.length < 3; k++) wrong.push(others[k][1]);
+    return shuffle([correct].concat(wrong));
+  }
+
+  function startRound() {
+    var pool = shuffle(poolFor(level)).slice(0, 10);
+    round = { qs: pool, idx: 0, answers: [], level: level };
+    screenStart.hidden = true; screenResult.hidden = true;
+    screenQuiz.hidden = false; screenQuiz.classList.add("fade");
+    $("quizMode").textContent = "난이도 · " + LEVEL_TXT[level];
+    renderQuestion();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function renderQuestion() {
+    var q = round.qs[round.idx];
+    var n = round.qs.length;
+    $("qCount").textContent = "QUESTION " + (round.idx + 1) + " / " + n;
+    $("qCont").textContent = gate(q[2]);
+    $("qBar").style.width = Math.round((round.idx) / n * 100) + "%";
+    $("qTitle").innerHTML = "<em>" + q[0] + "</em>의 수도는<br>어디일까요?";
+    var options = buildOptions(q, round.level);
+    round.cur = { q: q, options: options, picked: null, correct: q[1] };
+    optsEl.innerHTML = "";
+    var marks = ["A", "B", "C", "D"];
+    options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("data-opt", opt);
+      b.innerHTML = '<span class="on" aria-hidden="true">' + marks[i] + '</span><span>' + opt + '</span>';
+      b.addEventListener("click", function () { pick(b, opt); });
+      optsEl.appendChild(b);
+    });
+    explainEl.hidden = true;
+    explainEl.className = "explain";
+    explainEl.innerHTML = "";
+    nextBtn.hidden = true;
+    nextBtn.textContent = (round.idx === n - 1) ? "결과 보기" : "다음 문제";
+  }
+
+  function pick(btn, opt) {
+    var cur = round.cur;
+    if (cur.picked !== null) return;
+    cur.picked = opt;
+    var ok = opt === cur.correct;
+    var all = Array.prototype.slice.call(optsEl.querySelectorAll(".opt"));
+    all.forEach(function (b) {
+      b.disabled = true;
+      var v = b.getAttribute("data-opt");
+      if (v === cur.correct) b.classList.add("correct");
+      else if (v === opt) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    round.answers.push({ q: cur.q, options: cur.options, picked: opt, correct: cur.correct, ok: ok });
+
+    explainEl.hidden = false;
+    explainEl.className = "explain " + (ok ? "ok" : "no");
+    if (ok) {
+      explainEl.innerHTML = '<span class="res-line">정답이에요! ' + cur.correct + ' ✓</span>' + cur.q[4];
+    } else {
+      explainEl.innerHTML = '<span class="res-line">아쉬워요, 정답은 ' + cur.correct + '예요</span>' + cur.q[4];
+    }
+    nextBtn.hidden = false;
+    $("qBar").style.width = Math.round((round.idx + 1) / round.qs.length * 100) + "%";
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (round.idx < round.qs.length - 1) {
+      round.idx++;
+      renderQuestion();
+      try { $("qTitle").scrollIntoView({ behavior: "auto", block: "center" }); } catch (e) {}
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    var total = round.answers.length;
+    var score = round.answers.filter(function (a) { return a.ok; }).length;
+    var g = GRADES.filter(function (x) { return score >= x.min; })[0];
+    screenQuiz.hidden = true;
+    screenResult.hidden = false; screenResult.classList.add("fade");
+    $("resMode").textContent = "난이도 · " + LEVEL_TXT[round.level];
+    $("resScore").innerHTML = score + "<span>/ " + total + "</span>";
+    $("resGrade").textContent = g.name;
+    $("resDesc").textContent = g.desc;
+
+    var wrong = round.answers.filter(function (a) { return !a.ok; });
+    var wrap = $("reviewWrap");
+    if (!wrong.length) {
+      wrap.innerHTML = '<div class="perfect"><b>오답이 없어요!</b><br>10문제를 모두 맞혔어요. 다른 난이도로 한 번 더 도전해 보세요.</div>';
+    } else {
+      var h = '<div class="review-list">';
+      wrong.forEach(function (a, i) {
+        h += '<div class="rv"><p class="rv-q">' + (i + 1) + '. ' + a.q[0] + '의 수도는?</p>' +
+          '<div class="rv-a"><span class="my">내 답 · ' + a.picked + '</span><span class="ans">정답 · ' + a.correct + '</span></div>' +
+          '<p class="rv-f">' + a.q[4] + '</p></div>';
+      });
+      h += '</div>';
+      wrap.innerHTML = h;
+    }
+    $("summaryText").textContent = buildSummary();
+    $("copyDetails").open = false;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function buildSummary() {
+    if (!round) return "";
+    var total = round.answers.length;
+    var score = round.answers.filter(function (a) { return a.ok; }).length;
+    var g = GRADES.filter(function (x) { return score >= x.min; })[0];
+    var L = [];
+    L.push("🌏 세계 수도 퀴즈 · 10문항 챌린지");
+    L.push("난이도: " + LEVEL_TXT[round.level]);
+    L.push("점수: " + score + " / " + total + " — " + g.name);
+    L.push(g.desc);
+    L.push("");
+    round.answers.forEach(function (a, i) {
+      L.push((i + 1) + ". " + a.q[0] + " → " + a.correct + " " + (a.ok ? "✓" : "✗ (내 답: " + a.picked + ")"));
+      if (!a.ok) L.push("   · " + a.q[4]);
+    });
+    L.push("");
+    L.push("재미와 참고를 위한 세계 수도 퀴즈 · 코지 테스트 랩");
+    return L.join("\n");
+  }
+
+  /* ---------- 이벤트 ---------- */
+  levelBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      level = b.getAttribute("data-level");
+      levelBtns.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      updateLevelHint();
+    });
+  });
+  $("startBtn").addEventListener("click", startRound);
+  $("retryBtn").addEventListener("click", startRound);
+  $("homeBtn").addEventListener("click", function () {
+    screenResult.hidden = true;
+    screenStart.hidden = false; screenStart.classList.add("fade");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+    ta.style.width = "1px"; ta.style.height = "1px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+  }
+  $("copyBtn").addEventListener("click", function () {
+    var text = buildSummary();
+    var done = function () { showToast("결과를 복사했어요!"); };
+    var fail = function () {
+      var d = $("copyDetails");
+      d.open = true;
+      try { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      showToast("펼쳐진 텍스트를 길게 눌러 복사해 주세요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); else fail(); });
+    } else if (fallbackCopy(text)) done();
+    else fail();
+  });
+
+  updateLevelHint();
+
+  /* 테스트/검증용 훅 */
+  window.__capital = { DATA: DATA, poolFor: poolFor, startRound: startRound };
+})();
+</script>
+<script src="assets/cozy-v2.js"></script>
+</body>
+</html>

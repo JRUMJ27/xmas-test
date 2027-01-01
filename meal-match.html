@@ -1,0 +1,3803 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6eddc">
+<title>오늘 뭐 먹지? 점메추·저메추 테스트 | 코지 테스트 랩</title>
+<meta name="description" content="30초면 끝나는 오늘의 메뉴 추천 테스트. 점심·저녁·야식, 배고픔, 음식 스타일, 주재료, 식감, 함께 먹는 사람까지 고르면 오늘의 최종 1픽과 후보 3가지를 뽑아 드려요.">
+<style>
+  :root{
+    --cream:#f6eddc;
+    --paper:#fcf7ec;
+    --paper-2:#f7eeda;
+    --ink:#33231d;
+    --ink-2:#6d5548;
+    --ink-3:#947d6c;
+    --accent:#b8432a;
+    --accent-2:#d55d3a;
+    --accent-deep:#8e2f1b;
+    --accent-pale:#fdf0e7;
+    --green:#2f4a3b;
+    --green-2:#4f7a58;
+    --gold:#b68a42;
+    --line:#e2d3ba;
+    --shadow:0 22px 46px -26px rgba(72,42,30,.55), 0 2px 8px rgba(72,42,30,.07);
+    color-scheme:light;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    min-height:100dvh;
+    padding:calc(16px + env(safe-area-inset-top)) 13px calc(34px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(115% 55% at 50% -12%, #fdf9f0 0%, rgba(253,249,240,0) 62%),
+      repeating-linear-gradient(135deg, rgba(184,67,42,.032) 0 2px, rgba(184,67,42,0) 2px 10px),
+      var(--cream);
+    color:var(--ink);
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+
+  .page{max-width:476px;margin:0 auto;}
+
+  /* ---------- site nav ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:-4px 0 14px; padding-bottom:10px;
+    border-bottom:1px dashed rgba(184,67,42,.18);
+  }
+  .sitenav a{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:12px; color:var(--ink-2); text-decoration:none;
+    padding:3px 0;
+  }
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{
+    font-family:'Bodoni Moda', 'Times New Roman', serif;
+    font-size:9px; letter-spacing:.22em; color:var(--ink-3);
+  }
+
+  /* ---------- card ---------- */
+  .sheet{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(rgba(120,85,60,.055) .9px, transparent .9px),
+      radial-gradient(rgba(120,85,60,.04) .9px, transparent .9px);
+    background-size:5px 5px, 8px 8px;
+    background-position:0 0, 3px 4px;
+    opacity:.9;
+    pointer-events:none;
+    mix-blend-mode:multiply;
+  }
+  .sheet::after{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(184,67,42,.16);
+    border-radius:8px;
+    pointer-events:none;
+  }
+  .inner{position:relative; padding:20px 20px 26px;}
+
+  .masthead{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:12px; margin-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Bodoni Moda', 'Times New Roman', serif;
+    font-size:9.5px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .seal{
+    flex:0 0 auto;
+    width:30px; height:30px; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--accent); color:#fdf4e6;
+    font-family:'Bodoni Moda', serif; font-size:11px; letter-spacing:.02em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), 0 2px 6px -3px rgba(184,67,42,.9);
+    transform:rotate(-7deg);
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:rise .42s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;}}
+  @keyframes pop{0%{opacity:0; transform:scale(.9);} 60%{opacity:1; transform:scale(1.02);} 100%{opacity:1; transform:scale(1);}}
+
+  /* ---------- start ---------- */
+  .kicker{
+    font-family:'Bodoni Moda', 'Times New Roman', serif;
+    font-size:9.5px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:6px;
+  }
+  .title{
+    font-family:'Hahmlet', 'Jua', serif;
+    font-weight:800;
+    font-size:28px;
+    line-height:1.36;
+    letter-spacing:-0.02em;
+    margin:0 0 12px;
+    color:var(--accent);
+  }
+  .title .l1{
+    display:block; font-size:20px; font-weight:600;
+    letter-spacing:0.01em; color:var(--ink-2); margin-bottom:2px;
+  }
+  .title .l2{display:block; color:var(--accent);}
+  .lede{
+    margin:0;
+    font-size:14.5px;
+    color:var(--ink-2);
+    line-height:1.66;
+  }
+  .lede b{color:var(--ink); font-weight:600;}
+
+  .hero{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    margin:14px 0 6px;
+    min-height:186px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:206px; height:206px; border-radius:50%;
+    background:radial-gradient(circle, rgba(182,138,66,.16) 0%, rgba(182,138,66,.06) 52%, rgba(182,138,66,0) 72%);
+  }
+  .hero-svg{width:180px; height:180px; position:relative; display:block;}
+
+  .facts{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin:4px 0 18px;
+    font-size:11.5px; color:var(--ink-3); letter-spacing:.02em;
+  }
+  .facts i{
+    display:inline-block; width:3px; height:3px; border-radius:50%;
+    background:rgba(47,74,59,.45); font-style:normal;
+  }
+
+  .btn{
+    display:block; width:100%;
+    border:0; cursor:pointer;
+    font-family:inherit; font-size:16px; font-weight:700; letter-spacing:.01em;
+    padding:16px 18px; border-radius:11px;
+    background:linear-gradient(180deg, #c9532f 0%, var(--accent) 100%);
+    color:#fdf6ec;
+    box-shadow:0 10px 22px -12px rgba(184,67,42,.95), inset 0 1px 0 rgba(255,255,255,.16);
+    transition:transform .16s ease, box-shadow .16s ease, opacity .16s;
+  }
+  .btn:active{transform:translateY(1px) scale(.994); box-shadow:0 4px 12px -8px rgba(184,67,42,.9);}
+  .btn.ghost{
+    background:transparent; color:var(--accent);
+    border:1px solid rgba(184,67,42,.34);
+    box-shadow:none; font-weight:600; font-size:14.5px; padding:13px 16px;
+  }
+  .btn.ghost:active{background:rgba(184,67,42,.05);}
+  .btn[disabled]{opacity:.45; cursor:default;}
+
+  .again[hidden]{display:none;}
+  .again{
+    margin-top:11px;
+    display:block; width:100%;
+    background:none; border:0; padding:8px; cursor:pointer;
+    font-family:inherit; font-size:12.5px; color:var(--ink-3);
+    text-decoration:underline; text-underline-offset:3px;
+    text-decoration-color:rgba(184,67,42,.3);
+  }
+  .again b{color:var(--accent); font-weight:600;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:10px; min-height:24px;
+  }
+  .back{
+    display:inline-flex; align-items:center; gap:3px;
+    background:none; border:0; padding:4px 2px; cursor:pointer;
+    font-family:inherit; font-size:13px; color:var(--ink-2);
+  }
+  .back[disabled]{opacity:0; pointer-events:none;}
+  .stepno{
+    font-family:'Bodoni Moda', serif; font-size:12.5px; letter-spacing:.16em;
+    color:var(--ink-3);
+  }
+
+  .track{
+    position:relative; height:5px; border-radius:99px;
+    background:#ecdfc6; overflow:hidden;
+  }
+  .fill{
+    position:relative; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, var(--accent-2), var(--accent));
+    transition:width .52s cubic-bezier(.22,.9,.32,1);
+  }
+  .fill::after{
+    content:""; position:absolute; right:0; top:50%;
+    width:7px; height:7px; margin-top:-3.5px; border-radius:50%;
+    background:#fff8ea; box-shadow:0 0 0 1px rgba(184,67,42,.5);
+    opacity:.9;
+  }
+
+  .q-wrap{padding-top:20px;}
+  .q-label{
+    font-family:'Bodoni Moda', serif; font-size:10px; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:7px;
+  }
+  .q-text{
+    font-family:'Hahmlet', 'Jua', serif; font-weight:700;
+    font-size:19.5px; line-height:1.52; letter-spacing:-0.01em;
+    margin:0 0 16px; color:var(--ink);
+  }
+  .stage{min-height:120px;}
+  .stage.anim{animation:rise .34s cubic-bezier(.2,.8,.3,1) both;}
+
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%;
+    text-align:left; cursor:pointer;
+    background:#fffdf7;
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:11px 13px;
+    font-family:inherit; font-size:14.5px; line-height:1.5; color:var(--ink);
+    transition:border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .opt .badge{
+    flex:0 0 auto; width:21px; height:21px; margin-top:1px;
+    display:grid; place-items:center; border-radius:50%;
+    border:1px solid rgba(184,67,42,.3);
+    color:var(--accent); background:#fffdf8;
+    font-family:'Bodoni Moda', serif; font-size:10.5px; line-height:1;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .opt .opt-body{display:flex; flex-direction:column; min-width:0;}
+  .opt .opt-t{font-weight:600; line-height:1.44;}
+  .opt .opt-s{font-size:11.5px; color:var(--ink-3); line-height:1.45; margin-top:1px;}
+  .opt:active{transform:scale(.988);}
+  .opt.sel{
+    border-color:var(--accent);
+    background:var(--accent-pale);
+    box-shadow:0 8px 18px -16px rgba(184,67,42,.9);
+  }
+  .opt.sel .badge{background:var(--accent); color:#fff7ec; border-color:var(--accent);}
+  .opt.sel .opt-s{color:var(--ink-2);}
+
+  /* ---------- ad slot ---------- */
+  .adslot{
+    position:relative; margin:16px 0 4px; padding:15px 12px 14px;
+    border:1.5px dashed rgba(184,67,42,.3); border-radius:10px;
+    background:repeating-linear-gradient(45deg, rgba(184,67,42,.035) 0 6px, rgba(184,67,42,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none;}
+  .adslot .ad-tag{
+    position:absolute; top:-8px; left:11px;
+    padding:0 5px; border-radius:3px;
+    background:var(--paper); border:1px solid rgba(184,67,42,.26);
+    font-family:'Bodoni Moda', serif; font-size:9px; letter-spacing:.2em;
+    color:var(--accent); line-height:1.5;
+  }
+  .adslot .ad-txt{font-size:11px; color:var(--ink-3); letter-spacing:.01em;}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center;}
+  .res-plate{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    width:144px; height:144px; margin:2px auto 2px;
+    animation:pop .55s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .res-plate::before{
+    content:""; position:absolute; inset:8px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fffdf7 0%, #fbefdd 62%, #f6e3cb 100%);
+    border:1px solid var(--line);
+    box-shadow:inset 0 -6px 14px rgba(182,138,66,.14), 0 12px 24px -18px rgba(72,42,30,.6);
+  }
+  .res-plate::after{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    border:1.4px dashed rgba(184,67,42,.3);
+  }
+  .res-plate-ring{
+    position:absolute; inset:-9px; border-radius:50%;
+    background:radial-gradient(circle, rgba(182,138,66,.16), rgba(182,138,66,0) 70%);
+  }
+  .res-emoji{
+    position:relative; font-size:64px; line-height:1;
+    filter:drop-shadow(0 6px 8px rgba(72,42,30,.18));
+  }
+  .res-kicker{
+    font-family:'Bodoni Moda', serif; font-size:9.5px; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--gold); margin-top:8px;
+  }
+  .pick-label{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:9px; padding:4px 12px 5px;
+    border-radius:99px; border:1px solid rgba(184,67,42,.38);
+    background:#fffdf7;
+    font-size:11.5px; font-weight:600; color:var(--accent); letter-spacing:.02em;
+  }
+  .pick-label .dot{
+    display:inline-grid; place-items:center;
+    width:14px; height:14px; border-radius:50%;
+    background:var(--accent); color:#fff7ec; font-size:9px; line-height:1;
+  }
+  .pick-label.confirmed{background:var(--accent); color:#fff7ec; border-color:var(--accent);}
+  .pick-label.confirmed .dot{background:#fff7ec; color:var(--accent);}
+  .res-name{
+    font-family:'Hahmlet', 'Jua', serif; font-weight:800;
+    font-size:26px; line-height:1.34; letter-spacing:-0.015em;
+    margin:8px 0 4px; color:var(--accent);
+  }
+  .res-tags{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:5px;
+    margin-top:6px;
+  }
+  .res-tags span{
+    font-size:11px; color:var(--ink-2);
+    padding:3px 9px 4px; border-radius:99px;
+    background:#fbf2e3; border:1px solid rgba(182,138,66,.3);
+    line-height:1.4;
+  }
+
+  .pick-card{
+    margin-top:16px;
+    border:1px solid var(--line); border-radius:13px;
+    background:#fffdf7;
+    padding:4px 15px 14px;
+  }
+  .block{padding:13px 0 3px;}
+  .block + .block{border-top:1px dashed var(--line);}
+  .block h3{
+    margin:0 0 5px;
+    font-family:'Bodoni Moda', serif; font-size:9.5px; font-weight:400;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  }
+  .block p{margin:0; font-size:14px; line-height:1.72; color:var(--ink-2);}
+  .block p b{color:var(--accent); font-weight:700;}
+  .tip-box{
+    margin-top:11px; padding:10px 12px 11px;
+    border-radius:10px; background:#fbf3e2;
+    border:1px solid rgba(182,138,66,.28);
+  }
+  .tip-box .k{
+    font-size:11.5px; font-weight:700; color:#8a6425; letter-spacing:.01em;
+    margin-bottom:2px;
+  }
+  .tip-box p{margin:0; font-size:13px; line-height:1.62; color:var(--ink-2);}
+
+  .cond{
+    margin-top:16px; padding:11px 13px 12px;
+    border:1px dashed rgba(184,67,42,.24); border-radius:12px;
+    background:rgba(253,240,231,.5);
+  }
+  .cond .k{
+    font-family:'Bodoni Moda', serif; font-size:9.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:6px;
+  }
+  .cond-chips{display:flex; flex-wrap:wrap; gap:5px;}
+  .cond-chips span{
+    font-size:11.5px; color:var(--ink-2);
+    background:#fffdf7; border:1px solid var(--line);
+    padding:3px 9px 4px; border-radius:99px; line-height:1.4;
+  }
+
+  /* ---------- candidates ---------- */
+  .cand-sec{margin-top:22px;}
+  .cand-head{text-align:center; margin-bottom:11px;}
+  .cand-head h3{
+    margin:0;
+    font-family:'Hahmlet', 'Jua', serif; font-weight:800;
+    font-size:18px; letter-spacing:-0.01em; color:var(--ink);
+  }
+  .cand-head .sub{
+    display:inline-block; margin-top:5px;
+    font-size:12px; color:var(--accent); font-weight:600;
+    padding:3px 11px 4px; border-radius:99px;
+    background:var(--accent-pale); border:1px solid rgba(184,67,42,.22);
+  }
+  .cand-head .desc{margin:5px 0 0; font-size:11.5px; color:var(--ink-3);}
+  .cand-grid{
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px;
+  }
+  .cand{
+    position:relative;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    appearance:none; -webkit-appearance:none;
+    font-family:inherit; color:var(--ink); cursor:pointer;
+    background:#fffdf7; border:1.5px solid var(--line); border-radius:13px;
+    padding:13px 7px 10px;
+    transition:border-color .18s ease, background .18s ease, transform .16s ease, box-shadow .18s ease;
+  }
+  .cand:active{transform:scale(.975);}
+  .cand-emoji{font-size:31px; line-height:1; margin-bottom:6px;}
+  .cand-name{
+    font-family:'Hahmlet', 'Jua', serif; font-weight:700;
+    font-size:13px; line-height:1.36; letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .cand-short{
+    font-size:10px; line-height:1.42; color:var(--ink-3);
+    margin-top:4px; min-height:28px;
+  }
+  .cand-cta{
+    margin-top:8px; width:100%;
+    font-size:10.5px; font-weight:700; color:var(--accent);
+    background:var(--accent-pale); border:1px solid rgba(184,67,42,.2);
+    border-radius:99px; padding:5px 2px 6px;
+    line-height:1.3;
+  }
+  .cand.sel{
+    border-color:var(--accent);
+    background:#fff7f0;
+    box-shadow:0 10px 20px -16px rgba(184,67,42,.9);
+  }
+  .cand.sel .cand-cta{background:var(--accent); color:#fff7ec; border-color:var(--accent);}
+  .cand-mark{
+    position:absolute; top:-8px; right:-6px;
+    width:21px; height:21px; border-radius:50%;
+    display:none; place-items:center;
+    background:var(--accent); color:#fff7ec;
+    font-size:11px; line-height:1;
+    box-shadow:0 3px 8px -3px rgba(184,67,42,.9);
+  }
+  .cand.sel .cand-mark{display:grid;}
+
+  .cand-actions{margin-top:11px;}
+  .reroll-note{
+    margin:8px 0 0; text-align:center;
+    font-size:10.5px; color:var(--ink-3);
+  }
+
+  /* ---------- receipt / share ---------- */
+  .receipt{
+    margin-top:20px;
+    background:#fffdf6;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px 11px;
+    user-select:text; -webkit-user-select:text;
+  }
+  .receipt pre{
+    margin:0;
+    font-family:'Pretendard', -apple-system, sans-serif;
+    font-size:12px; line-height:1.78; color:var(--ink-2);
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .copy-row{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .copy-btn{
+    flex:1; cursor:pointer; font-family:inherit;
+    font-size:12.5px; font-weight:600; color:var(--accent);
+    background:#fdf2ef; border:1px solid rgba(184,67,42,.28);
+    border-radius:9px; padding:9px 10px;
+    transition:background .16s ease;
+  }
+  .copy-btn.primary{background:var(--accent); color:#fff7ec; border-color:var(--accent);}
+  .copy-btn:active{background:#f9e6e2;}
+  .copy-btn.primary:active{background:var(--accent-deep);}
+  .hint{font-size:10.5px; color:var(--ink-3); white-space:nowrap;}
+
+  .res-actions{margin-top:14px;}
+  .share-tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0;}
+
+  .quote{
+    position:relative;
+    margin:18px 0 2px; padding:0 14px;
+    text-align:center;
+    font-family:'Hahmlet', serif; font-size:14px; color:var(--accent);
+    line-height:1.6;
+  }
+  .quote::before, .quote::after{
+    content:""; display:block; width:26px; height:1px; margin:0 auto 8px;
+    background:rgba(182,138,66,.6);
+  }
+  .quote::after{margin:8px auto 0;}
+
+  /* ---------- recommendations ---------- */
+  .recs{margin-top:22px;}
+  .recs-title{
+    font-family:'Bodoni Moda', serif; font-size:9.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold);
+    text-align:center; margin-bottom:9px;
+  }
+  .recs-grid{display:grid; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:12px;
+    background:#fffdf7; padding:11px 12px;
+    text-decoration:none; color:var(--ink);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .rec:active{transform:scale(.99);}
+  .rec-ico{
+    flex:0 0 auto; width:36px; height:36px; border-radius:9px;
+    display:grid; place-items:center; background:#fdf2ef;
+  }
+  .rec-ico svg{width:23px; height:23px; display:block;}
+  .rec-body{display:flex; flex-direction:column; min-width:0;}
+  .rec-body b{font-size:12.5px; font-weight:700; line-height:1.38; color:var(--ink); word-break:keep-all;}
+  .rec-body span{font-size:10.5px; color:var(--ink-3); margin-top:2px; line-height:1.45;}
+  .rec-arrow{margin-left:auto; color:var(--accent); font-size:14px; flex:0 0 auto;}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:18px; padding-top:12px;
+    border-top:1px solid var(--line);
+    font-size:10.5px; line-height:1.7; color:var(--ink-3);
+    text-align:center; letter-spacing:.01em;
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(184,67,42,.3);}
+  .foot a:hover{color:var(--accent);}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    background:rgba(51,35,29,.94); color:#fdf6ec;
+    font-size:12.5px; padding:9px 16px; border-radius:99px;
+    opacity:0; pointer-events:none;
+    transition:opacity .24s ease, transform .24s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  /* ---------- wide ---------- */
+  @media (min-width: 700px){
+    html[data-wide] body{padding-top:34px; padding-bottom:44px;}
+    html[data-wide] .page{max-width:520px;}
+    html[data-wide] .inner{padding:26px 28px 30px;}
+    html[data-wide] .title{font-size:33px;}
+    html[data-wide] .opts{gap:9px;}
+  }
+  @media (min-width: 420px){
+    .recs-grid{grid-template-columns:1fr 1fr;}
+    .cand-name{font-size:13.5px;}
+  }
+
+  @media (prefers-color-scheme: dark){
+    body{
+      background:
+        radial-gradient(110% 50% at 50% -10%, #3a2a22 0%, rgba(58,42,34,0) 60%),
+        repeating-linear-gradient(135deg, rgba(255,235,210,.02) 0 2px, rgba(255,235,210,0) 2px 10px),
+        #17110e;
+    }
+    .sheet{box-shadow:0 24px 50px -28px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.5);}
+    .foot, .hint, .eyebrow{color:#8a7464;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/meal-match.html">
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <header class="masthead">
+        <span class="eyebrow">Lunch &amp; Dinner Edition &middot; No.09</span>
+        <span class="seal">09</span>
+      </header>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">Today's Meal Pick</div>
+        <h1 class="title"><span class="l1">오늘 뭐 먹지?</span><span class="l2">점메추·저메추</span>테스트</h1>
+        <p class="lede">30초면 끝나는<br>오늘의 <b>메뉴 추천</b> — 6가지만 고르면 1픽과 후보 3가지를 뽑아 드려요</p>
+
+        <div class="hero">
+          <svg class="hero-svg" viewBox="0 0 180 180" role="img" aria-label="김이 모락모락 나는 밥그릇과 젓가락 일러스트">
+            <circle cx="90" cy="92" r="76" fill="none" stroke="rgba(184,67,42,.3)" stroke-width="1.4" stroke-dasharray="2 7"/>
+            <ellipse cx="90" cy="150" rx="58" ry="8" fill="#3a2418" opacity=".08"/>
+            <g stroke="#8a5a3a" stroke-width="3.2" stroke-linecap="round">
+              <path d="M142 26 L167 98"/>
+              <path d="M132 30 L157 100"/>
+            </g>
+            <g fill="none" stroke="#c98b6c" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+              <path d="M64 54 c-5 -7 5 -11 0 -18"/>
+              <path d="M90 46 c-5 -8 5 -12 0 -19"/>
+              <path d="M116 54 c-5 -7 5 -11 0 -18"/>
+            </g>
+            <g>
+              <path d="M24 124 L24 62" stroke="#c9a05a" stroke-width="3.4" stroke-linecap="round"/>
+              <ellipse cx="24" cy="53" rx="9" ry="12" fill="#e8cf9a" stroke="#c9a05a" stroke-width="2"/>
+            </g>
+            <path d="M36 96 H144 C140 128 120 142 90 142 C60 142 40 128 36 96 Z" fill="#fdf8ef" stroke="#b8432a" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M41 108 C56 118 124 118 139 108 L136 121 C122 131 58 131 44 121 Z" fill="#f3d7c9" opacity=".75"/>
+            <ellipse cx="90" cy="96" rx="54" ry="12" fill="#fdf8ef" stroke="#b8432a" stroke-width="2.6"/>
+            <path d="M48 95 C52 68 70 56 90 56 C110 56 128 68 132 95 C118 101 62 101 48 95 Z" fill="#ffffff" stroke="#e6d5b8" stroke-width="1.6"/>
+            <g fill="#efe3cd" opacity=".9">
+              <ellipse cx="68" cy="82" rx="3.2" ry="1.4" transform="rotate(-18 68 82)"/>
+              <ellipse cx="86" cy="74" rx="3" ry="1.3" transform="rotate(14 86 74)"/>
+              <ellipse cx="104" cy="82" rx="3.2" ry="1.4" transform="rotate(-8 104 82)"/>
+              <ellipse cx="76" cy="90" rx="3" ry="1.3" transform="rotate(22 76 90)"/>
+              <ellipse cx="98" cy="90" rx="3" ry="1.3" transform="rotate(-20 98 90)"/>
+            </g>
+            <ellipse cx="108" cy="80" rx="15" ry="12" fill="#fffdf8" stroke="#e6d5b8" stroke-width="1.4"/>
+            <circle cx="108" cy="79" r="6.2" fill="#f2b33d"/>
+            <circle cx="106" cy="77" r="1.6" fill="#f9d98d"/>
+            <g stroke="#4f7a58" stroke-width="2.6" stroke-linecap="round" fill="none">
+              <path d="M62 76 l6 5 l7 -5"/>
+              <path d="M72 84 l6 4 l6 -4"/>
+            </g>
+            <g fill="#c9a05a">
+              <path d="M34 30 l1.6 3.8 3.8 1.6 -3.8 1.6 -1.6 3.8 -1.6 -3.8 -3.8 -1.6 3.8 -1.6z"/>
+              <path d="M158 54 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z" opacity=".8"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="facts">
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>메뉴 <span id="menuCount">80</span>종</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">오늘의 메뉴 뽑기 시작</button>
+        <button class="again" id="lastBtn" type="button" hidden></button>
+
+        <!-- ===== ① 시작 화면 하단 AD 배너 자리 ===== -->
+        <div class="adslot" id="startAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">
+            <span aria-hidden="true">‹</span> 이전
+          </button>
+          <span class="stepno" id="stepNo">Q 01 / 06</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <div class="q-wrap">
+          <!-- ② 2~3번 문항 광고 자리 -->
+          <div class="adslot" id="quizAdA" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+            <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+          </div>
+          <!-- ③ 5~6번 문항 광고 자리 -->
+          <div class="adslot" id="quizAdB" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+            <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="q-label" id="qLabel">QUESTION 01</div>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="opts" id="opts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="res-plate" aria-hidden="true">
+            <span class="res-plate-ring"></span>
+            <span class="res-emoji" id="resEmoji">🍲</span>
+          </div>
+          <div class="res-kicker">Today's Meal Pick</div>
+          <div class="pick-label" id="pickLabel">
+            <span class="dot" id="pickDot" aria-hidden="true">✓</span>
+            <span id="pickText">오늘의 최종 1픽</span>
+          </div>
+          <h2 class="res-name" id="resName"></h2>
+          <div class="res-tags" id="resTags"></div>
+        </div>
+
+        <!-- ④ 결과 상단 AD 배너 자리 -->
+        <div class="adslot" id="resultTopAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 상단 광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="pick-card">
+          <div class="block">
+            <h3>Why this &middot; 한 줄 추천 이유</h3>
+            <p id="resReason"></p>
+          </div>
+          <div class="tip-box">
+            <div class="k">🍚 어울리는 사이드·음료 팁</div>
+            <p id="resTip"></p>
+          </div>
+        </div>
+
+        <div class="cond">
+          <div class="k">Today's Conditions &middot; 오늘의 조건</div>
+          <div class="cond-chips" id="condChips"></div>
+        </div>
+
+        <div class="cand-sec">
+          <div class="cand-head">
+            <h3>함께 고르기 좋은 후보 3가지</h3>
+            <span class="sub">이 중 하나만 고르세요!</span>
+            <p class="desc">마음에 드는 카드를 탭하면 오늘의 최종 픽으로 확정돼요.</p>
+          </div>
+          <div class="cand-grid" id="candGrid"></div>
+          <div class="cand-actions">
+            <button class="btn ghost" id="rerollBtn" type="button">🔄 다른 후보 다시 뽑기</button>
+            <p class="reroll-note">후보가 다 별로라면 다시 뽑아 보세요. 조건은 그대로 유지돼요.</p>
+          </div>
+        </div>
+
+        <div class="receipt">
+          <pre id="resSummary"></pre>
+          <div class="copy-row">
+            <button class="copy-btn primary" id="copyBtn" type="button">결과 복사하기</button>
+            <button class="copy-btn" id="shareBtn" type="button">공유하기</button>
+          </div>
+          <p class="hint" style="margin:7px 0 0; text-align:center;">카톡·스레드에 붙여넣거나 바로 공유해 보세요.</p>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn ghost" id="retryBtn" type="button">조건 바꿔서 다시 하기</button>
+        </div>
+
+        <!-- ⑤ 결과 하단 AD 배너 자리 -->
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="xmas-dessert.html">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#fff6e6" stroke="#7c2434" stroke-width="1.4"/><path d="M4 12c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z" fill="#ffffff" stroke="#7c2434" stroke-width="1.4"/><circle cx="12" cy="7.5" r="1.5" fill="#c0394d"/></svg>
+              </span>
+              <span class="rec-body">
+                <b>나와 찰떡인 크리스마스 디저트 테스트</b>
+                <span>연말 소비·휴식 성향까지 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="spending-type.html">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z" fill="#ffffff" stroke="#2f6b4f" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6M9 15h3.5" stroke="#2f6b4f" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="rec-body">
+                <b>내 소비·텅장 방어 유형 테스트</b>
+                <span>무지출 챌린저부터 충동 장바구니러까지 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz gz-light" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">오늘 뭐 먹지? 점메추·저메추 테스트 — 이 테스트 안내</h2>
+  <p>오늘 기분과 상황을 몇 가지 고르면 점심·저녁 메뉴와 메뉴에 어울리는 음료·디저트를 추천해 주는 점메추·저메추 테스트예요.</p>
+  <p>결과는 가볍게 참고해 선택을 줄이는 용도예요. 가격·영업시간은 매장마다 달라요.</p>
+  <p class="gz-extra-text">점메추·저메추는 메뉴 고민을 줄이기 위한 가벼운 추천이에요. 결과에 나온 메뉴가 오늘 기분과 맞지 않으면 다시 돌려 보거나, 비슷한 종류의 다른 메뉴로 바꿔 보세요. 알레르기·식이 제한은 직접 확인해 주세요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>기분·날씨·시간대·동행을 반영해 메뉴를 고르는 재미용 도구예요.</li><li>메뉴와 어울리는 와인·위스키 추천도 함께 볼 수 있어요.</li><li>결과는 기기에만 저장돼요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>결과가 매번 다른가요?</dt><dd>선택에 따라 달라져요.</dd><dt>다이어트 중인데요?</dt><dd>가볍게 고를 수 있도록 질문에 선택지를 맞춰 보세요.</dd><dt>지역 맛집 추천인가요?</dt><dd>아니요, 메뉴 종류를 추천해요. 실제 식당 정보는 지도 앱에서 확인해 주세요.</dd></dl>
+  <div class="gz-links"><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a><a href="guides/monthly-budget-50-30-20.html">📖 합리적인 소비 습관을 만드는 월간 예산 배분 가이드 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> · 점선 박스는 광고가 들어갈 자리<br>
+        <a href="index.html">전체 테스트</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="guides/index.html">가이드</a> · <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- menu database ---------------- */
+  var MENUS = [
+  {
+    "id": "kimchi-jjigae",
+    "name": "김치찌개",
+    "emoji": "🍲",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "얼큰한 국물 밥도둑",
+    "pitch": "잘 익은 김치와 돼지고기를 푹 끓여 속까지 얼큰하게 채워 줘요.",
+    "tip": "공기밥 한 공기와 계란후라이, 시원한 보리차를 곁들이면 최고!"
+  },
+  {
+    "id": "doenjang-jjigae",
+    "name": "된장찌개",
+    "emoji": "🥘",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "group"
+    ],
+    "short": "구수하고 담백한 집밥",
+    "pitch": "구수한 된장에 두부와 애호박을 듬뿍 넣어 담백하게 속을 데워요.",
+    "tip": "돌솥밥이나 계란찜 하나를 추가하면 든든한 한 상!"
+  },
+  {
+    "id": "bibimbap",
+    "name": "비빔밥",
+    "emoji": "🥗",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "알록달록 비벼 먹는 한 그릇",
+    "pitch": "알록달록한 나물과 고추장을 쓱쓱 비벼 내 취향대로 맛을 내요.",
+    "tip": "계란후라이 사리와 된장국 한 그릇이면 완벽한 한 끼!"
+  },
+  {
+    "id": "jeyuk",
+    "name": "제육볶음",
+    "emoji": "🥘",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "spicy",
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "group",
+      "date"
+    ],
+    "short": "매콤 불맛에 밥도둑",
+    "pitch": "매콤한 양념에 볶아낸 돼지고기를 공기밥 위에 올리면 밥도둑이에요.",
+    "tip": "상추쌈과 된장찌개, 시원한 탄산수를 곁들이면 매운맛이 싹 잡혀요."
+  },
+  {
+    "id": "samgyeopsal",
+    "name": "삼겹살",
+    "emoji": "🥓",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "노릇하게 구워 먹는 저녁",
+    "pitch": "노릇하게 구운 삼겹살을 파채와 쌈에 싸 먹는 저녁의 정석이에요.",
+    "tip": "된장찌개와 볶음밥 마무리, 그리고 시원한 소주 한 잔!"
+  },
+  {
+    "id": "bulgogi",
+    "name": "불고기",
+    "emoji": "🍖",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "달큰한 양념 구이",
+    "pitch": "간장 양념에 재운 고기를 달큰하게 구워내 밥과 쌈에 모두 잘 어울려요.",
+    "tip": "상추쌈과 미역국, 사이다 한 잔을 곁들이면 깔끔해요."
+  },
+  {
+    "id": "galbitang",
+    "name": "갈비탕",
+    "emoji": "🍲",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "soup"
+    ],
+    "companions": [
+      "solo",
+      "group",
+      "date"
+    ],
+    "short": "진한 사골 국물 보양 한 끼",
+    "pitch": "오래 끓인 진한 사골 국물에 부드러운 갈비를 뜯어 먹는 보양 한 끼예요.",
+    "tip": "당면과 깍두기, 파를 듬뿍 올려 국물까지 싹 비워 보세요."
+  },
+  {
+    "id": "naengmyeon",
+    "name": "냉면",
+    "emoji": "❄️",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "시원한 국물 한 그릇",
+    "pitch": "차가운 육수에 쫄깃한 면을 말아 시원하게 입맛을 돋워요.",
+    "tip": "수육 한 접시나 만두를 곁들이고, 식초·겨자를 취향껏!"
+  },
+  {
+    "id": "budae",
+    "name": "부대찌개",
+    "emoji": "🍲",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "나눠 먹기 좋은 얼큰 전골",
+    "pitch": "햄과 소시지, 라면 사리를 넣고 얼큰하게 끓여 여럿이 나눠 먹기 좋아요.",
+    "tip": "라면 사리와 치즈 한 장 추가, 밥은 볶음밥으로 마무리!"
+  },
+  {
+    "id": "sundubu",
+    "name": "해물순두부찌개",
+    "emoji": "🍤",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "group"
+    ],
+    "short": "개운하고 얼큰한 순두부",
+    "pitch": "부드러운 순두부에 새우와 바지락을 넣어 얼큰하고 개운해요.",
+    "tip": "날계란 하나 톡 깨 넣고, 공기밥에 찌개 국물을 슥슥 비벼 드세요."
+  },
+  {
+    "id": "samgyetang",
+    "name": "삼계탕",
+    "emoji": "🍗",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "soup"
+    ],
+    "companions": [
+      "solo",
+      "group"
+    ],
+    "short": "닭 한 마리 보양식",
+    "pitch": "닭 한 마리를 인삼과 찹쌀에 고아낸 든든한 보양식이에요.",
+    "tip": "김치 한 접시와 인삼주 한 잔이면 보양의 정석!"
+  },
+  {
+    "id": "kongguksu",
+    "name": "콩국수",
+    "emoji": "🥣",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "고소하고 시원한 여름 한 끼",
+    "pitch": "고소하게 갈아낸 콩물에 쫄깃한 면을 말아 시원하고 담백해요.",
+    "tip": "오이와 토마토를 올리고, 물김치 국물 한 사발 곁들이기!"
+  },
+  {
+    "id": "ojingeo",
+    "name": "오징어볶음",
+    "emoji": "🦑",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "spicy",
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "date",
+      "solo"
+    ],
+    "short": "탱글 매콤 해산물 볶음",
+    "pitch": "탱글한 오징어를 매콤한 양념에 볶아 고소한 참기름 향으로 마무리해요.",
+    "tip": "소면 사리나 공기밥을 비벼 먹고, 시원한 미역국을 곁들이세요."
+  },
+  {
+    "id": "bossam",
+    "name": "보쌈",
+    "emoji": "🥬",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "clean",
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "쌈에 싸 먹는 부드러운 수육",
+    "pitch": "부드럽게 삶아낸 수육과 겉절이를 배춧잎에 싸 먹는 푸짐한 메뉴예요.",
+    "tip": "새콤한 무김치와 막국수, 시원한 한 잔을 곁들이면 더 좋아요."
+  },
+  {
+    "id": "gamjatang",
+    "name": "감자탕",
+    "emoji": "🍲",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "얼큰한 뼈 해장 전골",
+    "pitch": "뼈에 붙은 살을 뜯고 얼큰한 국물에 우거지를 넣어 먹는 푸짐한 저녁이에요.",
+    "tip": "볶음밥 사리와 깍두기, 시원한 이온 음료를 곁들이세요."
+  },
+  {
+    "id": "beef-seaweed-soup",
+    "name": "소고기 미역국",
+    "emoji": "🥣",
+    "cuisines": [
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "부드럽고 진한 국물 한 상",
+    "pitch": "고소하게 볶은 소고기와 미역을 푹 끓여 부담 없이 든든한 국물이에요.",
+    "tip": "공기밥을 말아 김가루와 참기름 한 방울, 계란말이를 곁들이면 완벽!"
+  },
+  {
+    "id": "tteokbokki",
+    "name": "떡볶이",
+    "emoji": "🍢",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "매콤달콤 국민 분식",
+    "pitch": "쫄깃한 떡에 매콤달콤한 양념이 착 붙어 생각날 때마다 땡겨요.",
+    "tip": "튀김 몇 가지와 삼각김밥, 얼음 동동 식혜 한 잔이면 끝!"
+  },
+  {
+    "id": "rose-tteok",
+    "name": "로제떡볶이",
+    "emoji": "🍢",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "크리미하게 매콤한 떡볶이",
+    "pitch": "크리미한 로제 소스에 떡과 베이컨을 버무려 부드럽게 매콤해요.",
+    "tip": "치즈 한 장 올리고, 바게트 빵을 찍어 먹으면 소스까지 싹!"
+  },
+  {
+    "id": "gimbap",
+    "name": "김밥",
+    "emoji": "🍙",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "한입에 쏙 든든한 한 줄",
+    "pitch": "밥과 채소, 계란을 한입에 넣어 꼬마김밥부터 꽉 찬 김밥까지 든든해요.",
+    "tip": "떡볶이 국물이나 어묵탕을 곁들여 같이 골라 보세요!"
+  },
+  {
+    "id": "ramyeon",
+    "name": "라면",
+    "emoji": "🍜",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "solo"
+    ],
+    "short": "5분이면 완성되는 국민 한 끼",
+    "pitch": "얼큰한 국물에 탱탱한 면을 호로록, 5분이면 완성되는 국민 한 끼예요.",
+    "tip": "계란과 대파는 필수! 김치 한 종지와 차가운 음료를 곁들이세요."
+  },
+  {
+    "id": "chicken",
+    "name": "치킨",
+    "emoji": "🍗",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "date",
+      "solo"
+    ],
+    "short": "바삭한 야식과 모임의 답",
+    "pitch": "바삭한 튀김옷에 육즙 가득한 치킨은 모임과 야식의 영원한 답이에요.",
+    "tip": "치킨무와 피클, 시원한 콜라를 빼면 섭섭하겠죠."
+  },
+  {
+    "id": "gopchang",
+    "name": "곱창·막창",
+    "emoji": "🥘",
+    "cuisines": [
+      "korean",
+      "bunsik"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "crispy",
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "불향 솔솔 고소한 야식",
+    "pitch": "불판에 지글지글 구워 불향을 입힌 곱창은 고소하고 쫄깃해요.",
+    "tip": "부추와 양념된장, 그리고 시원한 소주 한 잔이 국룰!"
+  },
+  {
+    "id": "jokbal",
+    "name": "족발",
+    "emoji": "🍖",
+    "cuisines": [
+      "korean",
+      "bunsik"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "clean",
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "쫀득한 야식 대표 메뉴",
+    "pitch": "쫀득하게 삶아낸 족발을 매콤한 양념과 상추쌈에 싸 먹어요.",
+    "tip": "막국수와 새콤한 무절임, 시원한 맥주를 곁들이기!"
+  },
+  {
+    "id": "dakbal",
+    "name": "닭발",
+    "emoji": "🌶️",
+    "cuisines": [
+      "korean",
+      "bunsik"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "매콤 쫀득 스트레스 해소",
+    "pitch": "매콤한 양념에 쫀득하게 볶아낸 닭발은 스트레스가 확 풀려요.",
+    "tip": "주먹밥으로 양념까지 비벼 먹고, 달콤한 음료로 불을 꺼 주세요."
+  },
+  {
+    "id": "eomuk-tang",
+    "name": "어묵탕",
+    "emoji": "🍢",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "group",
+      "date"
+    ],
+    "short": "따뜻한 국물로 속 달래기",
+    "pitch": "다양한 어묵을 시원한 육수에 끓여낸 야식으로 속이 편안해요.",
+    "tip": "김가루와 간장 양념을 곁들이고, 우동 사리 추가도 추천!"
+  },
+  {
+    "id": "tteok-mandu-guk",
+    "name": "떡만둣국",
+    "emoji": "🥟",
+    "cuisines": [
+      "bunsik",
+      "korean"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "떡과 만두가 든든한 따뜻한 국물",
+    "pitch": "깔끔한 사골 육수에 떡과 만두를 가득 넣어 따뜻하게 속을 채워요.",
+    "tip": "김가루와 간장 양념, 계란 지단을 올리면 더 고소해요."
+  },
+  {
+    "id": "malatang",
+    "name": "마라탕",
+    "emoji": "🌶️",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "noodle",
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "spicy",
+      "soup"
+    ],
+    "companions": [
+      "solo",
+      "group",
+      "date"
+    ],
+    "short": "얼얼고소 내 맘대로 한 그릇",
+    "pitch": "얼얼하고 고소한 마라 국물에 고기와 채소, 면까지 취향대로 담아요.",
+    "tip": "중국당면과 두부피를 꼭 넣고, 시원한 요구르트나 콜라로 중화!"
+  },
+  {
+    "id": "jjajang",
+    "name": "짜장면",
+    "emoji": "🍜",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "group",
+      "date"
+    ],
+    "short": "고소한 국민 중식 한 그릇",
+    "pitch": "불에 볶아 고소한 춘장 소스에 쫄깃한 면을 비벼 먹는 국민 중식이에요.",
+    "tip": "단무지와 양파는 필수, 계란탕이나 탕수육을 같이 골라요."
+  },
+  {
+    "id": "jjamppong",
+    "name": "짬뽕",
+    "emoji": "🍲",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "group",
+      "date"
+    ],
+    "short": "불맛 가득 해물 얼큰 국물",
+    "pitch": "해물과 채소를 센 불에 볶아 불맛 가득한 얼큰한 국물이에요.",
+    "tip": "군만두와 단무지를 곁들이고, 짜장과 반반으로 골라도 좋아요."
+  },
+  {
+    "id": "yuringi",
+    "name": "유린기",
+    "emoji": "🍗",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "crispy",
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "바삭 닭튀김에 새콤매콤 소스",
+    "pitch": "바삭하게 튀긴 닭고기에 새콤매콤한 소스를 끼얹어 포인트 요리로 좋아요.",
+    "tip": "게살볶음밥이나 짜장면과 함께하면 든든한 한 상차림!"
+  },
+  {
+    "id": "dimsum",
+    "name": "딤섬",
+    "emoji": "🥟",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "seafood"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "한입에 쏙 쫀득한 만두",
+    "pitch": "샤오롱바오부터 하가우까지 한입에 쏙 들어가는 쫀득한 만두들이에요.",
+    "tip": "중국식 홍차와 새콤한 흑초를 찍어 먹으면 딤섬이 더 맛있어요."
+  },
+  {
+    "id": "tangsuyuk",
+    "name": "탕수육",
+    "emoji": "🍖",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "새콤달콤 바삭한 중식 대표",
+    "pitch": "바삭한 튀김옷에 새콤달콤한 소스를 부어 먹는 중식 대표 메뉴예요.",
+    "tip": "짜장면과 짬뽕 중 하나를 곁들이면 완벽한 중식 한 상!"
+  },
+  {
+    "id": "malaxiangguo",
+    "name": "마라샹궈",
+    "emoji": "🌶️",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "spicy",
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "solo"
+    ],
+    "short": "마라 불향 볶음 요리",
+    "pitch": "마라 향에 볶아낸 고기와 채소가 불향 가득 매콤해요.",
+    "tip": "공기밥과 콜라 한 캔, 꼭 곁들여야 매운맛이 중화돼요."
+  },
+  {
+    "id": "zhonghua-naengmyeon",
+    "name": "중화냉면",
+    "emoji": "🥢",
+    "cuisines": [
+      "chinese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "새콤달콤 시원한 중국식 냉면",
+    "pitch": "새콤달콤한 겨자 소스에 쫄깃한 면과 채소를 버무린 시원한 중식 냉면이에요.",
+    "tip": "군만두 한 접시와 따뜻한 계란탕을 곁들이면 딱 좋아요."
+  },
+  {
+    "id": "sushi",
+    "name": "초밥",
+    "emoji": "🍣",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "noodle"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "한입에 즐기는 깔끔한 한 끼",
+    "pitch": "신선한 생선을 밥 위에 올려 한입에 즐기는 깔끔한 한 끼예요.",
+    "tip": "미소 된장국과 초생강, 따뜻한 녹차 한 잔을 곁들이세요."
+  },
+  {
+    "id": "kaisendon",
+    "name": "카이센동",
+    "emoji": "🐟",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "noodle"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "생선회를 가득 올린 해산물 덮밥",
+    "pitch": "제철 생선회를 밥 위에 가득 얹어 와사비 간장에 비벼 먹어요.",
+    "tip": "미소 된장국과 오차 한 잔, 계란 노른자를 올리면 더 고소해요."
+  },
+  {
+    "id": "donkatsu",
+    "name": "돈카츠",
+    "emoji": "🍱",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "두툼하고 바삭한 돼지고기 튀김",
+    "pitch": "두툼한 돼지고기를 바삭하게 튀겨 부드러운 속살을 즐겨요.",
+    "tip": "양배추 샐러드와 돈카츠 소스, 미소 된장국이면 완성!"
+  },
+  {
+    "id": "ramen",
+    "name": "라멘",
+    "emoji": "🍜",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "soup"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "진한 육수에 반숙 계란 한 그릇",
+    "pitch": "진하게 우려낸 육수에 챠슈와 반숙 계란을 올린 뜨끈한 한 그릇이에요.",
+    "tip": "교자 만두와 아지타마(간장 계란) 추가, 공기밥에 국물까지!"
+  },
+  {
+    "id": "mazesoba",
+    "name": "마제소바",
+    "emoji": "🍜",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "고소매콤 비빔 라멘",
+    "pitch": "고소한 간장 소스와 매콤한 고춧기름을 면에 비벼 먹는 비빔 라멘이에요.",
+    "tip": "치즈 토핑을 올리고, 남은 양념에 작은 밥 한 공기를 넣어 마무리!"
+  },
+  {
+    "id": "udon",
+    "name": "우동",
+    "emoji": "🍲",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "맑고 담백한 국물 면",
+    "pitch": "탱탱한 굵은 면을 맑고 시원한 국물에 후루룩 넘기는 담백한 한 끼예요.",
+    "tip": "새우 튀김(에비텐)과 가쓰오부시를 올리면 우동집 맛 그대로!"
+  },
+  {
+    "id": "gyudon",
+    "name": "규동",
+    "emoji": "🍚",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo"
+    ],
+    "short": "달콤짭짤 소고기 덮밥",
+    "pitch": "달콤짭짤하게 조린 소고기를 밥 위에 듬뿍 올린 든든한 덮밥이에요.",
+    "tip": "반숙 계란 노른자와 미소 된장국, 생강 절임을 곁들이세요."
+  },
+  {
+    "id": "tendon",
+    "name": "텐동",
+    "emoji": "🍤",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "seafood",
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "튀김을 바삭하게 올린 덮밥",
+    "pitch": "새우와 채소 튀김을 바삭하게 올려 단짠 타레에 찍어 먹어요.",
+    "tip": "미소 된장국과 오이 절임으로 느끼함을 깔끔하게 잡아 주세요."
+  },
+  {
+    "id": "sashimi",
+    "name": "사시미",
+    "emoji": "🐟",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "seafood"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "담백한 제철 생선 한 접시",
+    "pitch": "신선한 제철 생선을 얇게 썰어 담백하게 즐기는 한 접시예요.",
+    "tip": "사케나 하이볼 한 잔, 그리고 미소 된장국으로 마무리!"
+  },
+  {
+    "id": "okonomiyaki",
+    "name": "오코노미야끼",
+    "emoji": "🥞",
+    "cuisines": [
+      "japanese"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "date",
+      "group"
+    ],
+    "short": "철판에 구운 바삭한 일본식 부침",
+    "pitch": "채소와 해산물을 반죽에 섞어 철판에 구워 소스와 마요를 뿌려요.",
+    "tip": "생강절임을 곁들이고, 하이볼 한 잔이면 오사카 기분!"
+  },
+  {
+    "id": "vongole",
+    "name": "봉골레 파스타",
+    "emoji": "🍝",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "noodle"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "바지락 향 가득한 깔끔 파스타",
+    "pitch": "바지락과 화이트와인 향이 은은한 오일 기반의 깔끔한 파스타예요.",
+    "tip": "화덕 구운 바게트와 화이트와인 한 잔, 레몬 한 조각 챙기세요."
+  },
+  {
+    "id": "cream-pasta",
+    "name": "크림 파스타",
+    "emoji": "🍝",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "꾸덕고소한 크림 소스",
+    "pitch": "고소한 크림 소스에 베이컨과 버섯을 더해 꾸덕하게 즐겨요.",
+    "tip": "블랙페퍼를 듬뿍 갈고, 탄산수나 아메리카노로 느끼함을 잡아요."
+  },
+  {
+    "id": "steak",
+    "name": "스테이크",
+    "emoji": "🥩",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "date",
+      "group"
+    ],
+    "short": "겉바속촉 육즙 한 접시",
+    "pitch": "겉은 바삭, 속은 촉촉하게 구워낸 고기의 육즙을 그대로 즐겨요.",
+    "tip": "레드와인과 구운 채소, 갈릭 버터 한 조각을 곁들이세요."
+  },
+  {
+    "id": "risotto",
+    "name": "리조또",
+    "emoji": "🍚",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "date",
+      "solo"
+    ],
+    "short": "크리미하게 볶아낸 쌀 요리",
+    "pitch": "크리미하게 볶아낸 쌀에 버섯이나 해산물을 더한 부드러운 한 접시예요.",
+    "tip": "그라나 파다노 치즈를 넉넉히 갈고, 레몬 워터 한 잔!"
+  },
+  {
+    "id": "burger",
+    "name": "수제버거",
+    "emoji": "🍔",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "두툼한 패티 한입 가득",
+    "pitch": "두툼한 패티와 치즈, 신선한 채소를 한입에 꽉 채운 버거예요.",
+    "tip": "트러플 감자튀김과 탄산음료, 피클을 빼먹지 마세요!"
+  },
+  {
+    "id": "pizza",
+    "name": "화덕피자",
+    "emoji": "🍕",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "dinner",
+      "late"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "쫄깃 도우에 바삭한 가장자리",
+    "pitch": "화덕에 구워 도우는 쫄깃하고 가장자리는 바삭한 피자예요.",
+    "tip": "콜라 한 잔과 갈릭 디핑 소스, 피클을 곁들이면 좋아요."
+  },
+  {
+    "id": "hamburg",
+    "name": "함박스테이크",
+    "emoji": "🍖",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "육즙 가득 데미글라스 함박",
+    "pitch": "육즙 가득한 수제 함박에 달콤한 데미글라스 소스를 끼얹어요.",
+    "tip": "버터 라이스와 스프 한 그릇을 같이 골라 보세요."
+  },
+  {
+    "id": "aglio",
+    "name": "매콤 알리오올리오",
+    "emoji": "🌶️",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "noodle"
+    ],
+    "textures": [
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "마늘 향 솔솔 매콤 오일 파스타",
+    "pitch": "마늘과 페페론치노를 올리브오일에 볶아 매콤하고 고소한 파스타예요.",
+    "tip": "새우 몇 마리 올리고 차가운 탄산수 한 잔이면 딱!"
+  },
+  {
+    "id": "mushroom-soup",
+    "name": "양송이 크림 수프",
+    "emoji": "🥣",
+    "cuisines": [
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "부드럽게 속을 데우는 수프",
+    "pitch": "버터에 볶은 양송이와 생크림을 곱게 갈아낸 진하고 부드러운 수프예요.",
+    "tip": "바게트 슬라이스와 발사믹 샐러드를 곁들이면 한 끼로 충분해요."
+  },
+  {
+    "id": "bacon-potato-soup",
+    "name": "베이컨 감자 수프",
+    "emoji": "🥔",
+    "cuisines": [
+      "western",
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "고소하고 든든한 따뜻한 수프",
+    "pitch": "고소하게 볶은 베이컨과 부드러운 감자를 푹 끓인 진한 수프예요.",
+    "tip": "바삭한 크루통과 통곡물 빵, 따뜻한 홍차 한 잔을 곁들이세요."
+  },
+  {
+    "id": "padthai",
+    "name": "팟타이",
+    "emoji": "🍜",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "seafood"
+    ],
+    "textures": [
+      "clean",
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "새콤달콤 땅콩 볶음면",
+    "pitch": "쫄깃한 쌀국수에 새우와 땅콩을 볶아 새콤달콤한 태국식 볶음면이에요.",
+    "tip": "라임을 듬뿍 짜서 비비고, 타이 밀크티를 곁들이면 여행 기분!"
+  },
+  {
+    "id": "pho",
+    "name": "쌀국수",
+    "emoji": "🍜",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "soup",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "향긋하고 맑은 베트남 육수",
+    "pitch": "맑고 깊은 육수에 쌀국수와 차돌박이를 말아 향긋한 한 그릇이에요.",
+    "tip": "숙주와 바질, 라임을 넉넉히 넣고 튀김만두를 곁들이세요."
+  },
+  {
+    "id": "bun-cha",
+    "name": "분짜",
+    "emoji": "🍝",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "date",
+      "group"
+    ],
+    "short": "숯불 돼지고기와 쌀국수 한 상",
+    "pitch": "숯불에 구운 돼지고기와 쌀국수를 새콤한 소스에 곁들여 먹어요.",
+    "tip": "베트남식 튀김만두와 월남쌈, 연한 녹차를 곁들이면 좋아요."
+  },
+  {
+    "id": "green-curry",
+    "name": "그린커리",
+    "emoji": "🌿",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "spicy",
+      "soup"
+    ],
+    "companions": [
+      "date",
+      "solo",
+      "group"
+    ],
+    "short": "코코넛 향 매콤 태국 커리",
+    "pitch": "코코넛 밀크에 향신료와 채소를 넣어 매콤하고 부드러운 태국 커리예요.",
+    "tip": "카오팟(볶음밥)이나 난을 곁들여 소스까지 싹스레!"
+  },
+  {
+    "id": "tomyum",
+    "name": "똠얌꿍",
+    "emoji": "🦐",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "date",
+      "group"
+    ],
+    "short": "새콤매콤 태국식 해물탕",
+    "pitch": "새우와 레몬그라스, 고추를 넣어 새콤매콤하게 끓인 태국 국물 요리예요.",
+    "tip": "공기밥에 국물을 부어 먹거나 팟타이와 같이 골라 보세요."
+  },
+  {
+    "id": "nasi-goreng",
+    "name": "나시고렝",
+    "emoji": "🍚",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "seafood"
+    ],
+    "textures": [
+      "clean",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "향신료 솔솔 인도네시아 볶음밥",
+    "pitch": "새우와 채소를 넣고 볶아낸 인도네시아식 볶음밥이에요.",
+    "tip": "계란후라이 사리와 삼발 소스, 새콤한 아차르 절임을 곁들이세요."
+  },
+  {
+    "id": "banhmi",
+    "name": "반미",
+    "emoji": "🥖",
+    "cuisines": [
+      "sea",
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "바삭 바게트 베트남 샌드위치",
+    "pitch": "바삭한 바게트에 고기와 절임 채소를 가득 채운 베트남식 샌드위치예요.",
+    "tip": "연한 녹차나 베트남식 커피 한 잔과 함께하면 든든해요."
+  },
+  {
+    "id": "khao-pad",
+    "name": "카오팟",
+    "emoji": "🍳",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "noodle",
+      "seafood",
+      "meat"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "불향 가득 태국식 볶음밥",
+    "pitch": "불향 가득 볶아낸 태국식 볶음밥에 계란후라이를 올려 간단히 든든해요.",
+    "tip": "피시소스와 고추를 곁들이고, 똠얌꿍 수프를 함께 골라도 좋아요."
+  },
+  {
+    "id": "rendang",
+    "name": "렌당 비프",
+    "emoji": "🍛",
+    "cuisines": [
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "진하게 끓여낸 인도네시아 소고기",
+    "pitch": "코코넛 밀크와 향신료에 소고기를 푹 졸여낸 진하고 매콤한 렌당이에요.",
+    "tip": "바스마티 라이스나 공기밥, 새콤한 아차르 절임을 곁들이세요."
+  },
+  {
+    "id": "taco",
+    "name": "타코",
+    "emoji": "🌮",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "crispy",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "한입 가득 멕시칸 타코",
+    "pitch": "토르티야에 고기와 채소, 라임을 넣어 한입에 꽉 채워 먹어요.",
+    "tip": "나쵸와 과카몰리를 곁들이고, 라임 탄산수 한 잔!"
+  },
+  {
+    "id": "burrito-bowl",
+    "name": "부리또 볼",
+    "emoji": "🥗",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean",
+      "spicy"
+    ],
+    "companions": [
+      "solo"
+    ],
+    "short": "밥과 고기, 채소를 담은 멕시칸 볼",
+    "pitch": "밥과 콩, 고기, 채소를 그릇에 담아 소스와 비벼 먹는 든든한 한 끼예요.",
+    "tip": "사워크림과 살사 소스를 듬뿍, 토르티야 칩도 곁들이기!"
+  },
+  {
+    "id": "quesadilla",
+    "name": "치즈 퀘사디아",
+    "emoji": "🫓",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "치즈가 늘어나는 바삭한 구이",
+    "pitch": "쫄깃한 토르티야 사이에 치즈와 고기를 넣고 바삭하게 구워요.",
+    "tip": "살사와 과카몰리 디핑 소스, 라임 탄산수를 곁들이세요."
+  },
+  {
+    "id": "shrimp-taco",
+    "name": "새우 타코",
+    "emoji": "🍤",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "crispy",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "탱글 새우 살사 타코",
+    "pitch": "탱글한 새우에 매콤한 살사와 아보카도를 올려 상큼하게 즐겨요.",
+    "tip": "라임을 듬뿍 짜고, 콘칩과 함께 곁들이면 바다 향 가득!"
+  },
+  {
+    "id": "butter-chicken",
+    "name": "버터치킨 커리",
+    "emoji": "🍛",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "부드럽고 진한 인도 커리",
+    "pitch": "토마토와 버터, 생크림을 넣어 부드럽고 진하게 끓인 인도 커리예요.",
+    "tip": "고소한 난을 떼어 찍어 먹고, 라씨 한 잔으로 매운맛을 부드럽게!"
+  },
+  {
+    "id": "tikka-masala",
+    "name": "치킨 티카 마살라",
+    "emoji": "🍛",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat"
+    ],
+    "textures": [
+      "spicy",
+      "clean"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "향신료 가득 매콤 크림 커리",
+    "pitch": "향신료에 재운 닭고기를 매콤한 토마토 크림 소스에 끓여낸 인도 요리예요.",
+    "tip": "난이나 바스마티 라이스와 함께, 매운맛이 부담되면 라씨 한 잔!"
+  },
+  {
+    "id": "biryani",
+    "name": "브리야니",
+    "emoji": "🍚",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "noodle",
+      "meat"
+    ],
+    "textures": [
+      "clean",
+      "spicy"
+    ],
+    "companions": [
+      "group",
+      "date"
+    ],
+    "short": "향신료 가득 인도식 볶음밥",
+    "pitch": "향신료와 고기, 장립종 쌀을 함께 지어낸 인도식 궁중 볶음밥이에요.",
+    "tip": "라씨와 오이 라이타 요거트 소스를 곁들이면 향이 살아나요."
+  },
+  {
+    "id": "veg-curry",
+    "name": "인도 채소 커리",
+    "emoji": "🍛",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "spicy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "병아리콩과 시금치 채소 커리",
+    "pitch": "병아리콩과 시금치, 토마토를 향신료와 함께 끓인 담백한 채소 커리예요.",
+    "tip": "통밀 난이나 현미밥을 곁들이고, 라씨 한 잔이면 든든해요."
+  },
+  {
+    "id": "falafel-salad",
+    "name": "팔라펠 샐러드",
+    "emoji": "🥙",
+    "cuisines": [
+      "asian"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "바삭 병아리콩과 신선 채소",
+    "pitch": "바삭하게 튀긴 팔라펠에 신선한 채소와 후무스를 곁들인 샐러드예요.",
+    "tip": "피타 브레드와 레몬 드레싱, 민트티 한 잔을 곁들이세요."
+  },
+  {
+    "id": "salmon-poke",
+    "name": "연어 포케",
+    "emoji": "🥗",
+    "cuisines": [
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "seafood",
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "생연어와 아보카도에 비벼 먹는 밥",
+    "pitch": "밥 위에 생연어와 아보카도, 채소를 올려 소스에 비벼 먹어요.",
+    "tip": "아보카도와 날치알을 추가하고, 그린티 한 잔을 곁들이세요."
+  },
+  {
+    "id": "chicken-salad",
+    "name": "닭가슴살 샐러드",
+    "emoji": "🥗",
+    "cuisines": [
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "solo"
+    ],
+    "short": "가볍지만 든든한 단백질 한 그릇",
+    "pitch": "닭가슴살에 아보카도와 구운 채소를 더해 든든하고 가벼운 샐러드예요.",
+    "tip": "발사믹 드레싱과 삶은 계란 하나, 탄산수 한 잔이 찰떡!"
+  },
+  {
+    "id": "greek-yogurt",
+    "name": "그릭요거트 볼",
+    "emoji": "🥣",
+    "cuisines": [
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "clean",
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "꾸덕 요거트에 그래놀라 과일",
+    "pitch": "꾸덕한 그릭요거트에 그래놀라와 과일, 꿀을 올린 산뜻한 한 그릇이에요.",
+    "tip": "아몬드와 블루베리를 듬뿍 올리고, 아이스 아메리카노 한 잔!"
+  },
+  {
+    "id": "vietnamese-wrap",
+    "name": "월남쌈",
+    "emoji": "🥬",
+    "cuisines": [
+      "brunch",
+      "sea"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "meat",
+      "seafood"
+    ],
+    "textures": [
+      "clean"
+    ],
+    "companions": [
+      "date",
+      "group"
+    ],
+    "short": "채소 가득 싸 먹는 라이스페이퍼",
+    "pitch": "라이스페이퍼에 채소와 고기, 새우를 싸서 새콤한 소스에 찍어 먹어요.",
+    "tip": "땅콩 소스와 숙주를 넉넉히 준비하고, 연한 녹차 한 잔!"
+  },
+  {
+    "id": "avocado-toast",
+    "name": "아보카도 토스트",
+    "emoji": "🥑",
+    "cuisines": [
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "바삭한 식빵에 아보카도와 수란",
+    "pitch": "바삭한 통밀 식빵에 아보카도와 수란을 올려 부드럽게 즐겨요.",
+    "tip": "방울토마토와 아몬드, 아이스 라떼 한 잔이면 브런치 완성!"
+  },
+  {
+    "id": "eggs-benedict",
+    "name": "에그베네딕트",
+    "emoji": "🍳",
+    "cuisines": [
+      "brunch",
+      "western"
+    ],
+    "times": [
+      "lunch"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "noodle",
+      "veg"
+    ],
+    "textures": [
+      "clean",
+      "crispy"
+    ],
+    "companions": [
+      "date",
+      "solo"
+    ],
+    "short": "흐르는 노른자와 홀랜다이즈",
+    "pitch": "노른자가 흐르는 수란과 홀랜다이즈 소스를 잉글리시 머핀에 올렸어요.",
+    "tip": "아삭한 사이드 샐러드와 아이스 아메리카노 한 잔이면 브런치 완성!"
+  },
+  {
+    "id": "club-sandwich",
+    "name": "클럽 샌드위치",
+    "emoji": "🥪",
+    "cuisines": [
+      "brunch",
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "late"
+    ],
+    "weight": "light",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "켜켜이 쌓은 카페식 샌드위치",
+    "pitch": "닭가슴살과 베이컨, 채소를 식빵 사이에 켜켜이 넣어 든든해요.",
+    "tip": "감자칩과 피클, 아이스티 한 잔을 곁들이면 카페 브런치 느낌!"
+  },
+  {
+    "id": "shrimp-wrap",
+    "name": "새우 아보카도 랩",
+    "emoji": "🌯",
+    "cuisines": [
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "seafood",
+      "veg"
+    ],
+    "textures": [
+      "clean",
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "새우와 아보카도를 말아 넣은 랩",
+    "pitch": "탱글한 새우와 아보카도, 채소를 또르띠야에 말아 가볍게 즐겨요.",
+    "tip": "라임 요거트 드레싱과 방울토마토, 탄산수 한 잔!"
+  },
+  {
+    "id": "tomato-soup-grilled",
+    "name": "토마토 수프 & 그릴드 치즈",
+    "emoji": "🍅",
+    "cuisines": [
+      "brunch",
+      "western"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "light",
+    "mains": [
+      "veg",
+      "noodle"
+    ],
+    "textures": [
+      "soup",
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "따뜻한 수프와 바삭한 그릴드 치즈",
+    "pitch": "새콤한 토마토 바질 수프에 치즈가 늘어나는 그릴드 치즈 샌드위치를 곁들여요.",
+    "tip": "바삭한 크루통을 띄우고, 따뜻한 블랙티 한 잔을 곁들이세요."
+  },
+  {
+    "id": "spicy-chicken-wrap",
+    "name": "스파이시 치킨 랩",
+    "emoji": "🌯",
+    "cuisines": [
+      "brunch"
+    ],
+    "times": [
+      "lunch",
+      "dinner"
+    ],
+    "weight": "medium",
+    "mains": [
+      "meat",
+      "veg"
+    ],
+    "textures": [
+      "spicy",
+      "crispy"
+    ],
+    "companions": [
+      "solo",
+      "date"
+    ],
+    "short": "매콤 닭고기와 채소를 말아 넣은 랩",
+    "pitch": "매콤한 양념에 볶은 닭고기와 아삭한 채소를 또르띠야에 꽉 말았어요.",
+    "tip": "그릭요거트 디핑 소스와 감자튀김, 탄산수 한 잔!"
+  },
+  {
+    "id": "brunch-big-plate",
+    "name": "브런치 빅 플레이트",
+    "emoji": "🍽️",
+    "cuisines": [
+      "brunch",
+      "western"
+    ],
+    "times": [
+      "lunch"
+    ],
+    "weight": "heavy",
+    "mains": [
+      "meat",
+      "noodle"
+    ],
+    "textures": [
+      "crispy",
+      "clean"
+    ],
+    "companions": [
+      "solo",
+      "date",
+      "group"
+    ],
+    "short": "팬케이크·베이컨·계란 한 상",
+    "pitch": "폭신한 팬케이크에 바삭한 베이컨, 계란과 감자를 가득 담은 푸짐한 브런치예요.",
+    "tip": "메이플 시럽을 듬뿍 붓고, 오렌지 주스나 아이스 라떼 한 잔!"
+  }
+];
+
+  var BY_ID = {};
+  MENUS.forEach(function (m) { BY_ID[m.id] = m; });
+
+  var WEIGHT_IDX = { light: 0, medium: 1, heavy: 2 };
+
+  var LABELS = {
+    time: { lunch: "점심 (점메추)", dinner: "저녁 (저메추)", late: "야식·간단한 한 끼" },
+    weight: { light: "가볍고 라이트하게", medium: "적당히 든든하게", heavy: "푸짐하고 묵직하게" },
+    cuisine: {
+      korean: "한식", chinese: "중식", japanese: "일식", western: "양식",
+      sea: "태국·동남아", asian: "아시안·퓨전", brunch: "브런치·라이트", bunsik: "분식·야식", any: "상관없음(랜덤)"
+    },
+    main: { meat: "고기", seafood: "해산물", noodle: "면·밥류", veg: "채소·가벼운 식단" },
+    texture: { soup: "따끈한 국물", spicy: "매콤·칼칼", crispy: "바삭·불향 구이", clean: "시원·깔끔·담백" },
+    companion: { solo: "혼밥", date: "친구·연인", group: "직장 동료·모임" }
+  };
+  var CUISINE_NAME = {
+    korean: "한식", chinese: "중식", japanese: "일식", western: "양식",
+    sea: "태국·동남아", asian: "아시안·퓨전", brunch: "브런치·라이트", bunsik: "분식·야식"
+  };
+  var WEIGHT_TAG = { light: "가볍게", medium: "든든하게", heavy: "묵직하게" };
+  var MAIN_NAME = { meat: "고기", seafood: "해산물", noodle: "면·밥류", veg: "채소" };
+  var TEX_NAME = { soup: "따끈한 국물", spicy: "매콤·칼칼", crispy: "바삭·불향 구이", clean: "시원·담백" };
+
+  var TIME_SHORT = { lunch: "점메추", dinner: "저메추", late: "야식·간단 한 끼" };
+  var WEIGHT_PHRASE = { light: "가볍고 라이트하게", medium: "적당히 든든하게", heavy: "푸짐하고 묵직하게" };
+  var TEX_SHORT = { soup: "따끈한 국물", spicy: "매콤·칼칼", crispy: "바삭·불향 구이", clean: "시원·깔끔·담백" };
+  var MAIN_SHORT = { meat: "고기", seafood: "해산물", noodle: "면·밥류", veg: "채소 위주" };
+  var COMP_PHRASE = {
+    solo: "혼자서도 부담 없이 즐기기 좋아요.",
+    date: "친구나 연인과 함께 나누기 좋아요.",
+    group: "직장 동료나 모임에서 나눠 먹기 좋아요."
+  };
+
+  /* ---------------- questions ---------------- */
+  var QUESTIONS = [
+    {
+      key: "time",
+      label: "QUESTION 01 · TIME",
+      q: "오늘은 언제 먹는 한 끼인가요?",
+      opts: [
+        { v: "lunch", t: "점심 · 점메추!", s: "한낮, 뭐 먹을지 고민될 때" },
+        { v: "dinner", t: "저녁 · 저메추!", s: "하루 끝, 퇴근 후 한 끼" },
+        { v: "late", t: "야식 · 간단한 한 끼", s: "늦은 밤 출출하거나 간단히 때울 때" }
+      ]
+    },
+    {
+      key: "weight",
+      label: "QUESTION 02 · HUNGER",
+      q: "배고픔은 어느 정도인가요?",
+      opts: [
+        { v: "light", t: "가볍고 라이트하게", s: "부담 없이 산뜻하게" },
+        { v: "medium", t: "적당히 든든하게", s: "배는 든든히, 과하지 않게" },
+        { v: "heavy", t: "푸짐하고 묵직하게", s: "오늘은 제대로 채워야지!" }
+      ]
+    },
+    {
+      key: "cuisine",
+      label: "QUESTION 03 · FOOD STYLE",
+      q: "오늘 끌리는 음식 스타일은?",
+      opts: [
+        { v: "korean", t: "한식", s: "집밥 같은 든든함" },
+        { v: "chinese", t: "중식", s: "마라탕·짜장·짬뽕·딤섬" },
+        { v: "japanese", t: "일식", s: "초밥·라멘·돈카츠·덮밥" },
+        { v: "western", t: "양식", s: "파스타·스테이크·버거·피자" },
+        { v: "sea", t: "태국·동남아", s: "팟타이·쌀국수·커리·똠얌꿍" },
+        { v: "asian", t: "아시안·퓨전 (멕시칸·인도)", s: "타코·부리또·버터치킨 커리·난" },
+        { v: "brunch", t: "브런치·라이트", s: "포케·샐러드·에그베네딕트" },
+        { v: "bunsik", t: "분식·야식", s: "떡볶이·김밥·치킨·족발" },
+        { v: "any", t: "상관없음 (랜덤)", s: "다 골고루! 운에게 맡기기" }
+      ]
+    },
+    {
+      key: "main",
+      label: "QUESTION 04 · MAIN INGREDIENT",
+      q: "오늘의 주재료는 어떤 쪽?",
+      opts: [
+        { v: "meat", t: "고기", s: "삼겹살·치킨·스테이크·불고기" },
+        { v: "seafood", t: "해산물", s: "초밥·해물탕·새우·생선" },
+        { v: "noodle", t: "면·밥류", s: "파스타·국수·덮밥·볶음밥" },
+        { v: "veg", t: "채소·가벼운 식단", s: "샐러드·포케·채소 커리" }
+      ]
+    },
+    {
+      key: "texture",
+      label: "QUESTION 05 · TASTE & TEMP",
+      q: "지금 당기는 식감·온도는?",
+      opts: [
+        { v: "soup", t: "따끈한 국물", s: "김치찌개·라멘·쌀국수처럼 뜨끈하게" },
+        { v: "spicy", t: "매콤·칼칼", s: "떡볶이·마라탕·제육처럼 얼큰하게" },
+        { v: "crispy", t: "바삭·불향 구이", s: "돈카츠·삼겹살·치킨처럼 고소하게" },
+        { v: "clean", t: "시원·깔끔·담백", s: "초밥·냉면·포케처럼 담백하게" }
+      ]
+    },
+    {
+      key: "companion",
+      label: "QUESTION 06 · WITH WHOM",
+      q: "누구랑 같이 먹나요?",
+      opts: [
+        { v: "solo", t: "혼밥", s: "혼자 편하게 먹기 좋게" },
+        { v: "date", t: "친구·연인", s: "둘이서 알맞게 나눠 먹기" },
+        { v: "group", t: "직장 동료·모임", s: "여럿이 같이 먹기 좋게" }
+      ]
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+  var STORE_KEY = "mealMatch.lastResult.v1";
+
+  /* ---------------- element refs ---------------- */
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    startBtn: document.getElementById("startBtn"),
+    lastBtn: document.getElementById("lastBtn"),
+    backBtn: document.getElementById("backBtn"),
+    stepNo: document.getElementById("stepNo"),
+    fill: document.getElementById("fill"),
+    stage: document.getElementById("stage"),
+    qLabel: document.getElementById("qLabel"),
+    qText: document.getElementById("qText"),
+    opts: document.getElementById("opts"),
+    quizAdA: document.getElementById("quizAdA"),
+    quizAdB: document.getElementById("quizAdB"),
+    resultTopAd: document.getElementById("resultTopAd"),
+    resultAd: document.getElementById("resultAd"),
+    resEmoji: document.getElementById("resEmoji"),
+    resName: document.getElementById("resName"),
+    pickLabel: document.getElementById("pickLabel"),
+    pickDot: document.getElementById("pickDot"),
+    pickText: document.getElementById("pickText"),
+    resTags: document.getElementById("resTags"),
+    resReason: document.getElementById("resReason"),
+    resTip: document.getElementById("resTip"),
+    condChips: document.getElementById("condChips"),
+    candGrid: document.getElementById("candGrid"),
+    rerollBtn: document.getElementById("rerollBtn"),
+    resSummary: document.getElementById("resSummary"),
+    copyBtn: document.getElementById("copyBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    toast: document.getElementById("toast"),
+    menuCount: document.getElementById("menuCount")
+  };
+
+  var answers = {};
+  var idx = 0;
+  var state = null;          // { answers, pick, cands, confirmed }
+  var advanceTimer = null;
+
+  el.menuCount.textContent = String(MENUS.length);
+
+  /* ---------------- helpers ---------------- */
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------------- scoring ---------------- */
+  function scoreMenu(m, a) {
+    var s = 0;
+    s += (m.times.indexOf(a.time) > -1) ? 3 : -1.5;
+
+    var wd = Math.abs(WEIGHT_IDX[m.weight] - WEIGHT_IDX[a.weight]);
+    s += [4, 1.5, -2.5][wd];
+
+    var mi = m.mains.indexOf(a.main);
+    if (mi > -1) s += [3.5, 2.5, 1.5][mi];
+
+    var ti = m.textures.indexOf(a.texture);
+    if (ti > -1) s += [4, 2, 1][ti];
+
+    if (m.companions.indexOf(a.companion) > -1) s += 1.5;
+
+    return s;
+  }
+
+  function rankedFor(a) {
+    var pool = a.cuisine === "any"
+      ? MENUS
+      : MENUS.filter(function (m) { return m.cuisines.indexOf(a.cuisine) > -1; });
+    return pool.map(function (m, i) { return { m: m, s: scoreMenu(m, a), i: i }; })
+      .sort(function (x, y) { return (y.s - x.s) || (x.i - y.i); });
+  }
+
+  function initialSet(a) {
+    var ranked = rankedFor(a);
+    var cands = [];
+    for (var i = 1; i < ranked.length && cands.length < 3; i++) {
+      cands.push(ranked[i].m.id);
+    }
+    return { pick: ranked[0].m.id, cands: cands };
+  }
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function setKey(ids) {
+    var seen = {};
+    return ids.filter(function (id) {
+      if (seen[id]) return false;
+      seen[id] = true;
+      return true;
+    }).sort().join("|");
+  }
+
+  function rerollSet(a, prevIds) {
+    var ranked = rankedFor(a);
+    var pickPool = ranked.slice(0, Math.min(4, ranked.length));   // 1픽은 상위 4개 안에서
+    var topPool = ranked.slice(0, Math.min(8, ranked.length));    // 후보는 상위 8개 안에서
+    var prevKey = setKey(prevIds);
+    var best = { pick: ranked[0].m.id, cands: ranked.slice(1, 4).map(function (x) { return x.m.id; }) };
+
+    for (var t = 0; t < 40; t++) {
+      var pick = pickPool[Math.floor(Math.random() * pickPool.length)].m.id;
+      var others = [];
+      for (var i = 0; i < topPool.length; i++) {
+        if (topPool[i].m.id !== pick) others.push(topPool[i].m.id);
+      }
+      others = shuffle(others);
+      var rest = others.slice(0, 3);
+      if (rest.length < 3) continue;
+      var ids = [pick].concat(rest);
+      if (setKey(ids) !== prevKey) return { pick: pick, cands: rest };
+      best = { pick: pick, cands: rest };
+    }
+    return best;
+  }
+
+  /* ---------------- reason ---------------- */
+  function buildReason(m, a) {
+    var cond = [];
+    if (m.times.indexOf(a.time) > -1) cond.push(TIME_SHORT[a.time]);
+    if (m.weight === a.weight) cond.push(WEIGHT_PHRASE[a.weight]);
+    else if (Math.abs(WEIGHT_IDX[m.weight] - WEIGHT_IDX[a.weight]) === 1) cond.push(WEIGHT_PHRASE[m.weight]);
+    if (m.textures.indexOf(a.texture) > -1) cond.push(TEX_SHORT[a.texture]);
+    if (m.mains.indexOf(a.main) > -1) cond.push(MAIN_SHORT[a.main]);
+
+    var head = cond.length
+      ? cond.join(" · ") + " — 오늘 조건에 딱 맞는 한 끼예요. "
+      : "오늘 기분에 딱 맞는 한 끼예요. ";
+    var s = head + m.pitch;
+    if (m.companions.indexOf(a.companion) > -1) s += " " + COMP_PHRASE[a.companion];
+    return s;
+  }
+
+  function conditionLine(a) {
+    return [
+      LABELS.time[a.time], LABELS.weight[a.weight], LABELS.cuisine[a.cuisine],
+      LABELS.main[a.main], LABELS.texture[a.texture], LABELS.companion[a.companion]
+    ].join(" · ");
+  }
+
+  function summarize() {
+    if (!state) return "";
+    var m = BY_ID[state.pick];
+    var a = state.answers;
+    var candNames = state.cands.map(function (id) {
+      var c = BY_ID[id];
+      return c.emoji + " " + c.name;
+    }).join(", ");
+    return [
+      "🍽️ 오늘 뭐 먹지? 점메추·저메추 테스트",
+      "오늘의 최종 1픽: " + m.emoji + " " + m.name + (state.confirmed ? " (후보에서 확정!)" : ""),
+      "· 한 줄 추천 이유: " + buildReason(m, a),
+      "· 사이드·음료 팁: " + m.tip,
+      "· 오늘의 조건: " + conditionLine(a),
+      "· 후보 3가지: " + candNames,
+      "",
+      "30초면 끝나는 오늘의 메뉴 추천 — 코지 테스트 랩"
+    ].join("\n");
+  }
+
+  /* ---------------- start / last result ---------------- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !data.answers || !BY_ID[data.pick] || !data.cands || data.cands.length !== 3) return null;
+      var keys = ["time", "weight", "cuisine", "main", "texture", "companion"];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        if (typeof data.answers[k] !== "string") return null;
+      }
+      for (var j = 0; j < data.cands.length; j++) {
+        if (!BY_ID[data.cands[j]]) return null;
+      }
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function paintLastButton() {
+    var last = readLast();
+    if (!last) { el.lastBtn.hidden = true; return; }
+    var m = BY_ID[last.pick];
+    el.lastBtn.hidden = false;
+    el.lastBtn.innerHTML = "지난번 픽 다시 보기 · <b>" + m.emoji + " " + m.name + "</b>";
+  }
+
+  el.startBtn.addEventListener("click", function () { startQuiz(); });
+
+  el.lastBtn.addEventListener("click", function () {
+    var last = readLast();
+    if (!last) return;
+    state = {
+      answers: last.answers,
+      pick: last.pick,
+      cands: last.cands.slice(),
+      confirmed: !!last.confirmed
+    };
+    renderResult();
+    show(el.result);
+  });
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz() {
+    answers = {};
+    idx = 0;
+    renderQuestion();
+    show(el.quiz);
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[idx];
+    el.stepNo.textContent = "Q " + pad(idx + 1) + " / " + pad(QUESTIONS.length);
+    el.qLabel.textContent = q.label;
+    el.qText.textContent = q.q;
+    el.fill.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el.backBtn.disabled = idx === 0;
+    el.quizAdA.hidden = !(idx === 1 || idx === 2);   // Q2~3
+    el.quizAdB.hidden = !(idx === 4 || idx === 5);   // Q5~6
+
+    el.opts.innerHTML = "";
+    var picked = answers[q.key];
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (picked === o.v ? " sel" : "");
+      b.setAttribute("aria-pressed", picked === o.v ? "true" : "false");
+
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = LETTERS[i];
+
+      var body = document.createElement("span");
+      body.className = "opt-body";
+      var t = document.createElement("span");
+      t.className = "opt-t";
+      t.textContent = o.t;
+      var s = document.createElement("span");
+      s.className = "opt-s";
+      s.textContent = o.s;
+      body.appendChild(t);
+      body.appendChild(s);
+
+      b.appendChild(badge);
+      b.appendChild(body);
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+
+    var stage = el.stage;
+    stage.classList.remove("anim");
+    void stage.offsetWidth;
+    stage.classList.add("anim");
+  }
+
+  function pick(i) {
+    var q = QUESTIONS[idx];
+    answers[q.key] = q.opts[i].v;
+    var nodes = el.opts.querySelectorAll(".opt");
+    for (var k = 0; k < nodes.length; k++) {
+      var on = k === i;
+      nodes[k].classList.toggle("sel", on);
+      nodes[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (idx === QUESTIONS.length - 1) {
+        finish();
+      } else {
+        idx += 1;
+        renderQuestion();
+      }
+    }, 290);
+  }
+
+  el.backBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    window.clearTimeout(advanceTimer);
+    idx -= 1;
+    renderQuestion();
+  });
+
+  function finish() {
+    var ans = {};
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      ans[QUESTIONS[i].key] = answers[QUESTIONS[i].key];
+    }
+    var first = initialSet(ans);
+    state = {
+      answers: ans,
+      pick: first.pick,
+      cands: first.cands,
+      confirmed: false
+    };
+    saveState();
+    renderResult();
+    paintLastButton();
+    show(el.result);
+  }
+
+  function saveState() {
+    if (!state) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        answers: state.answers,
+        pick: state.pick,
+        cands: state.cands,
+        confirmed: state.confirmed,
+        at: new Date().toISOString()
+      }));
+    } catch (e) { /* storage may be blocked; the test still works */ }
+  }
+
+  /* ---------------- result rendering ---------------- */
+  function renderTags(m) {
+    el.resTags.innerHTML = "";
+    var tags = [
+      CUISINE_NAME[m.cuisines[0]],
+      WEIGHT_TAG[m.weight],
+      MAIN_NAME[m.mains[0]],
+      TEX_NAME[m.textures[0]]
+    ];
+    tags.forEach(function (txt) {
+      var span = document.createElement("span");
+      span.textContent = txt;
+      el.resTags.appendChild(span);
+    });
+  }
+
+  function renderConditionChips(a) {
+    el.condChips.innerHTML = "";
+    var items = [
+      "🕐 " + LABELS.time[a.time],
+      "🍚 " + LABELS.weight[a.weight],
+      "🍽️ " + LABELS.cuisine[a.cuisine],
+      "🥩 " + LABELS.main[a.main],
+      "✨ " + LABELS.texture[a.texture],
+      "👥 " + LABELS.companion[a.companion]
+    ];
+    items.forEach(function (txt) {
+      var span = document.createElement("span");
+      span.textContent = txt;
+      el.condChips.appendChild(span);
+    });
+  }
+
+  function renderCandidates() {
+    el.candGrid.innerHTML = "";
+    state.cands.forEach(function (id) {
+      var m = BY_ID[id];
+      var on = state.confirmed && state.pick === id;
+
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cand" + (on ? " sel" : "");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("data-id", id);
+
+      var mark = document.createElement("span");
+      mark.className = "cand-mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "✓";
+
+      var emoji = document.createElement("span");
+      emoji.className = "cand-emoji";
+      emoji.setAttribute("aria-hidden", "true");
+      emoji.textContent = m.emoji;
+
+      var name = document.createElement("span");
+      name.className = "cand-name";
+      name.textContent = m.name;
+
+      var short = document.createElement("span");
+      short.className = "cand-short";
+      short.textContent = m.short;
+
+      var cta = document.createElement("span");
+      cta.className = "cand-cta";
+      cta.textContent = on ? "✓ 확정!" : "이걸로 픽";
+
+      b.appendChild(mark);
+      b.appendChild(emoji);
+      b.appendChild(name);
+      b.appendChild(short);
+      b.appendChild(cta);
+      b.addEventListener("click", function () { confirmPick(id); });
+      el.candGrid.appendChild(b);
+    });
+
+    el.rerollBtn.textContent = "🔄 다른 후보 다시 뽑기";
+  }
+
+  function renderResult() {
+    if (!state) return;
+    var m = BY_ID[state.pick];
+    var a = state.answers;
+
+    el.resEmoji.textContent = m.emoji;
+    el.resName.textContent = m.name;
+    el.pickLabel.classList.toggle("confirmed", !!state.confirmed);
+    el.pickText.textContent = state.confirmed ? "오늘의 최종 1픽 · 확정!" : "오늘의 최종 1픽";
+    el.pickDot.textContent = state.confirmed ? "✓" : "1";
+
+    renderTags(m);
+    el.resReason.textContent = buildReason(m, a);
+    el.resTip.textContent = m.tip;
+    renderConditionChips(a);
+    renderCandidates();
+    el.resSummary.textContent = summarize();
+  }
+
+  function confirmPick(id) {
+    if (!BY_ID[id]) return;
+    state.pick = id;
+    state.confirmed = true;
+    saveState();
+    renderResult();
+    toast("「" + BY_ID[id].name + "」 오늘의 최종 픽 확정! 🎉");
+  }
+
+  el.rerollBtn.addEventListener("click", function () {
+    if (!state) return;
+    var prev = [state.pick].concat(state.cands);
+    var next = rerollSet(state.answers, prev);
+    state.pick = next.pick;
+    state.cands = next.cands;
+    state.confirmed = false;
+    saveState();
+    renderResult();
+    toast("새로운 후보를 다시 뽑았어요!");
+  });
+
+  el.retryBtn.addEventListener("click", function () {
+    startQuiz();
+  });
+
+  /* ---------------- copy / share ---------------- */
+  function selectSummary() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.resSummary);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fallbackCopy(okMsg) {
+    if (!selectSummary()) { toast("요약 박스를 길게 눌러 주세요"); return; }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    toast(ok ? (okMsg || "복사했어요!") : "길게 눌러 복사해 주세요");
+  }
+
+  function copyResult(okMsg) {
+    var text = summarize();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { toast(okMsg || "복사했어요!"); },
+        function () { fallbackCopy(okMsg); }
+      );
+    } else {
+      fallbackCopy(okMsg);
+    }
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!state) return;
+    copyResult("복사했어요! 카톡·스레드에 붙여넣어 보세요");
+  });
+
+  el.shareBtn.addEventListener("click", function () {
+    if (!state) return;
+    var text = summarize();
+    if (navigator.share) {
+      navigator.share({
+        title: "오늘 뭐 먹지? 점메추·저메추 테스트",
+        text: text,
+        url: location.href.split("#")[0]
+      }).then(function () {
+        toast("공유했어요!");
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyResult("공유 대신 복사했어요!");
+      });
+    } else {
+      copyResult("공유 대신 복사했어요! 붙여넣어 보내 보세요");
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  paintLastButton();
+})();
+</script>
+</body>
+</html>

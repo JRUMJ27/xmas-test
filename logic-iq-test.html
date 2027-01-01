@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1ec">
+<meta name="description" content="수열·규칙 5문제, 도형·시각 패턴 5문제, 논리·조건 추리 5문제 — 정답이 딱 하나인 15문항 4지선다 논리 퍼즐. 15문제를 다 풀면 총점과 재미용 두뇌 유형 배지, 영역별 점수 바 차트, 전 문항 풀이 해설을 보여 줍니다. 실제 지능 검사가 아닌 재미로 즐기는 논리·패턴 추리 퀴즈예요.">
+<title>논리·패턴 두뇌 테스트 (재미용 15문항) | 코지 테스트 랩</title>
+<style>
+:root{
+    --bg:#f5f1ec;
+    --paper:#ffffff;
+    --paper-2:#faf6f1;
+    --card:#ffffff;
+    --ink:#261d18;
+    --ink-2:#5a4a40;
+    --ink-3:#8b7a6e;
+    --accent:#5b4bd6;
+    --accent-deep:#3d31a6;
+    --accent-soft:#eeeafc;
+    --ok:#1c7c54;
+    --ok-soft:#e7f5ee;
+    --warn:#b23a2a;
+    --warn-soft:#fdecea;
+    --line:rgba(38,29,24,.12);
+    --line-2:rgba(38,29,24,.07);
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Noto Serif CJK KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    --font-mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(42px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(120% 50% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 62%),
+      radial-gradient(60% 34% at 100% 8%, rgba(91,75,214,.08) 0%, rgba(91,75,214,0) 70%),
+      linear-gradient(180deg,#faf7f3 0%,#f0eae3 100%);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:560px; margin:0 auto;}
+  .sheet{
+    position:relative; background:var(--paper);
+    border:1px solid rgba(38,29,24,.10); border-radius:20px;
+    box-shadow:0 26px 58px -32px rgba(60,35,15,.32), 0 2px 6px rgba(60,35,15,.05);
+    overflow:hidden;
+  }
+  .inner{position:relative; z-index:1; padding:15px 16px 24px;}
+  @media (min-width:480px){ .inner{padding:19px 26px 28px;} }
+
+  .sitenav{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:9px; margin-bottom:14px; border-bottom:1px dashed var(--line);}
+  .sitenav a{font-size:11.5px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--accent);}
+  .sitenav .brand{font-size:9.5px; letter-spacing:.22em; color:var(--accent); font-weight:700;}
+
+  .masthead{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:7px; margin-bottom:16px; border-bottom:2px solid var(--line); font-size:9.5px; letter-spacing:.2em; color:var(--ink-3); font-weight:600;}
+  .masthead .m-right{color:var(--accent-deep);}
+  .hero{text-align:center; padding:2px 2px 0;}
+  .emblem{width:132px; height:132px; display:block; margin:0 auto 6px;}
+  .kicker{font-size:9.5px; letter-spacing:.24em; color:var(--accent); font-weight:700; text-transform:uppercase; margin-bottom:6px;}
+  .hero h1{font-family:var(--font-display); font-weight:700; font-size:clamp(26px, 7.2vw, 34px); line-height:1.3; letter-spacing:-0.025em; margin:0 0 10px; color:var(--ink);}
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .lede{margin:0 auto; max-width:430px; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+
+  .form-card{margin-top:18px; padding:17px 14px 14px; background:linear-gradient(180deg,#ffffff,#fbf7f2); border:1px solid var(--line); border-radius:16px; box-shadow:inset 0 0 0 4px rgba(255,255,255,.6), 0 10px 24px -22px rgba(60,35,15,.3);}
+  @media (min-width:480px){ .form-card{padding:19px 18px 16px;} }
+  .field-label{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:7px;}
+  .field-label .num{display:inline-grid; place-items:center; width:20px; height:20px; flex:0 0 auto; border-radius:50%; background:var(--accent); color:#ffffff; font-size:9.5px; font-weight:700;}
+  .field-label small{margin-left:auto; font-size:9.5px; font-weight:600; color:var(--ink-3); letter-spacing:.1em; text-transform:uppercase;}
+  .seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:7px;}
+  .seg-btn{
+    appearance:none; -webkit-appearance:none; min-height:48px; padding:8px 4px; border-radius:10px; border:1px solid #cfc7e6; background:#ffffff;
+    color:var(--ink-2); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; line-height:1.3;
+  }
+  .seg-btn small{display:block; font-size:9.5px; font-weight:500; color:var(--ink-3); margin-top:1px;}
+  .seg-btn.on{background:var(--accent); color:#ffffff; border-color:var(--accent); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
+  .seg-btn.on small{color:#d9d2fb;}
+  .hint{font-size:11px; color:var(--ink-3); margin:8px 2px 0; line-height:1.55;}
+  .btn-primary{
+    width:100%; height:52px; margin-top:14px; border:0; border-radius:13px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:linear-gradient(180deg,#7b6cf0,#4a3bc4); color:#ffffff;
+    font:inherit; font-weight:700; font-size:15.5px; letter-spacing:-0.01em;
+    box-shadow:0 14px 26px -16px rgba(74,59,196,.85), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn-primary:active{transform:translateY(1px);}
+  .btn-primary svg{width:17px; height:17px;}
+  .privacy-note{font-size:10.5px; color:var(--ink-3); text-align:center; margin:10px 0 0; line-height:1.55;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .q-count{font-family:var(--font-mono); font-size:11px; letter-spacing:.12em; color:var(--accent-deep); font-weight:700;}
+  .q-cont{font-size:11px; font-weight:700; color:var(--ink-2); background:var(--paper-2); border:1px solid var(--line); border-radius:99px; padding:3px 10px;}
+  .q-bar{height:7px; border-radius:99px; background:#e7e2f8; overflow:hidden; margin-bottom:16px;}
+  .q-bar-fill{height:100%; border-radius:99px; background:linear-gradient(90deg,#8f7ff0,#5b4bd6); transition:width .25s ease;}
+  .q-card{border:1px solid var(--line); border-radius:18px; background:linear-gradient(180deg,#ffffff,#fbf7f2); padding:18px 16px 16px; box-shadow:0 12px 28px -24px rgba(60,35,15,.35);}
+  .q-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; color:var(--accent); font-weight:700; margin-bottom:4px;}
+  .q-title{margin:0 0 14px; font-family:var(--font-display); font-size:clamp(20px,5.8vw,25px); line-height:1.4; font-weight:700; letter-spacing:-0.01em;}
+  .q-title em{font-style:normal; color:var(--accent-deep);}
+  .opts{display:grid; grid-template-columns:1fr; gap:8px;}
+  .opt{
+    appearance:none; -webkit-appearance:none; width:100%; min-height:52px; padding:12px 14px; text-align:left;
+    border:1.5px solid #cfc7e6; border-radius:13px; background:#ffffff; color:var(--ink);
+    font:inherit; font-size:15px; font-weight:700; cursor:pointer; line-height:1.4;
+    display:flex; align-items:center; gap:10px;
+  }
+  .opt .on{flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--paper-2); border:1px solid var(--line); font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); font-weight:700;}
+  .opt:hover:not(:disabled){border-color:var(--accent);}
+  .opt:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .opt:disabled{cursor:default;}
+  .opt.correct{border-color:#2f9a6c; background:var(--ok-soft); color:#134e35;}
+  .opt.correct .on{background:#2f9a6c; border-color:#2f9a6c; color:#ffffff;}
+  .opt.wrong{border-color:#cf5a48; background:var(--warn-soft); color:#7d2416;}
+  .opt.wrong .on{background:#cf5a48; border-color:#cf5a48; color:#ffffff;}
+  .opt.dim{opacity:.55;}
+  .explain{margin-top:12px; border-radius:13px; padding:12px 13px; border:1px solid var(--line); background:var(--paper-2); font-size:12.5px; line-height:1.7; color:var(--ink-2);}
+  .explain b{color:var(--ink);}
+  .explain .res-line{display:block; font-weight:700; margin-bottom:3px; font-size:13px;}
+  .explain.ok .res-line{color:var(--ok);}
+  .explain.no .res-line{color:var(--warn);}
+  .next-btn{
+    width:100%; height:50px; margin-top:12px; border:0; border-radius:12px; cursor:pointer;
+    background:linear-gradient(180deg,#7b6cf0,#4a3bc4); color:#ffffff; font:inherit; font-weight:700; font-size:15px;
+    box-shadow:0 12px 22px -16px rgba(74,59,196,.9);
+  }
+  .next-btn:active{transform:translateY(1px);}
+
+  /* ---------- result ---------- */
+  .result-hero{text-align:center; border:1px solid rgba(91,75,214,.3); border-radius:18px; padding:18px 16px 16px; background:radial-gradient(120% 120% at 50% 0%, rgba(91,75,214,.13), rgba(91,75,214,0) 62%), linear-gradient(180deg,#ffffff,#fbf6f0);}
+  .rh-k{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; color:var(--accent-deep); font-weight:700;}
+  .rh-score{font-family:var(--font-display); font-size:clamp(38px,12vw,54px); font-weight:700; line-height:1.15; color:var(--ink); margin:4px 0 2px; font-variant-numeric:tabular-nums;}
+  .rh-score span{font-size:18px; color:var(--ink-3); font-weight:600; margin-left:2px;}
+  .rh-grade{display:inline-block; font-size:15.5px; font-weight:700; color:var(--accent-deep); background:var(--accent-soft); border-radius:99px; padding:5px 14px; margin:4px 0 6px;}
+  .rh-desc{margin:0; font-size:12.5px; line-height:1.7; color:var(--ink-2);}
+  .res-head{display:flex; align-items:center; gap:8px; margin:22px 0 10px; padding-bottom:7px; border-bottom:1px solid var(--line);}
+  .res-no{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--accent); font-weight:700; border:1px solid rgba(91,75,214,.3); border-radius:99px; padding:2px 7px; flex:0 0 auto;}
+  .res-head h2{margin:0; font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1.3;}
+  .review-list{display:grid; grid-template-columns:1fr; gap:8px;}
+  .rv{border:1px solid var(--line); border-radius:13px; padding:11px 12px; background:#ffffff;}
+  .rv .rv-q{margin:0 0 4px; font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.5;}
+  .rv .rv-a{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:4px;}
+  .rv .rv-a span{font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; line-height:1.5;}
+  .rv .rv-a .my{background:var(--warn-soft); color:#8c2d20; border:1px solid rgba(178,58,42,.25);}
+  .rv .rv-a .ans{background:var(--ok-soft); color:#134e35; border:1px solid rgba(28,124,84,.3);}
+  .rv .rv-f{margin:0; font-size:11.5px; line-height:1.65; color:var(--ink-2);}
+  .perfect{border:1px dashed var(--line); border-radius:13px; padding:16px 14px; text-align:center; font-size:13px; color:var(--ink-2); background:var(--paper-2); line-height:1.7;}
+  .perfect b{color:var(--accent-deep);}
+
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:16px;}
+  .btn-copy{grid-column:1 / -1; height:50px; border-radius:12px; border:1px solid #35278f; background:linear-gradient(180deg,#7b6cf0,#4a3bc4); color:#ffffff; font:inherit; font-weight:700; font-size:15px; cursor:pointer; box-shadow:0 12px 22px -16px rgba(74,59,196,.9), inset 0 1px 0 rgba(255,255,255,.2);}
+  .btn-copy:active{transform:translateY(1px);}
+  .btn-ghost{height:48px; border-radius:12px; border:1px solid #cfc7e6; background:#ffffff; color:var(--ink-2); font:inherit; font-weight:700; font-size:13.5px; cursor:pointer;}
+  .btn-ghost:hover{color:var(--accent-deep); border-color:var(--accent);}
+  .copy-plain{margin-top:9px; border:1px solid var(--line); border-radius:12px; background:var(--paper-2); padding:0 12px;}
+  .copy-plain summary{cursor:pointer; list-style:none; padding:10px 2px; font-size:12px; font-weight:700; color:var(--ink-2); display:flex; align-items:center; gap:6px;}
+  .copy-plain summary::-webkit-details-marker{display:none;}
+  .copy-plain summary::before{content:"+"; color:var(--accent); font-weight:700; font-size:14px; line-height:1;}
+  .copy-plain[open] summary::before{content:"−";}
+  .copy-plain pre{margin:0 0 8px; padding:10px 11px; border-radius:9px; background:#ffffff; border:1px solid var(--line-2); font-family:var(--font-body); font-size:12px; line-height:1.7; color:var(--ink); white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text; touch-action:manipulation;}
+  .copy-plain .copy-tip{margin:0 2px 10px; font-size:10.5px; color:var(--ink-3); line-height:1.55;}
+
+  .recs{margin-top:18px;}
+  .recs-title{font-size:10px; letter-spacing:.12em; color:var(--ink-3); font-weight:700; margin-bottom:6px;}
+  .recs-grid{display:grid; grid-template-columns:1fr; gap:6px;}
+  @media (min-width:420px){ .recs-grid{grid-template-columns:1fr 1fr;} }
+  .rec{display:flex; align-items:center; gap:8px; padding:9px 10px; border:1px solid var(--line); border-radius:11px; background:#ffffff; text-decoration:none; color:var(--ink); min-width:0;}
+  .rec:hover{border-color:var(--accent);}
+  .rec .rec-t{min-width:0;}
+  .rec b{display:block; font-size:11.5px; line-height:1.4;}
+  .rec span{font-size:9.5px; color:var(--ink-3); display:block; line-height:1.4;}
+  .rec .arrow{margin-left:auto; color:var(--accent); font-size:13px; flex:0 0 auto;}
+  .foot{margin:20px 0 0; padding-top:13px; border-top:1px solid var(--line); text-align:center; font-size:10.5px; line-height:1.75; color:var(--ink-3);}
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(91,75,214,.35);}
+  .foot a:hover{color:var(--accent-deep);}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px); opacity:0; pointer-events:none;
+    background:#261d18; color:#ffffff; font-size:12.5px; font-weight:600;
+    padding:10px 18px; border-radius:99px; z-index:30;
+    box-shadow:0 12px 24px -10px rgba(0,0,0,.4);
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  .screen[hidden]{display:none !important;}
+  .screen.fade{animation:fadeIn .25s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  /* clean white overrides for shared .gz.gz-light */
+  .page .gz.gz-light{background:#ffffff; border-color:var(--line); box-shadow:0 14px 34px -28px rgba(60,35,15,.3);}
+  .page .gz.gz-light .gz-kicker{color:var(--accent-deep); border-color:rgba(91,75,214,.3); background:rgba(91,75,214,.05);}
+  .page .gz.gz-light h2{color:var(--ink);}
+  .page .gz.gz-light h2 em{color:var(--accent-deep);}
+  .page .gz.gz-light h3{color:var(--accent-deep);}
+  .page .gz.gz-light h3::before{background:var(--accent); box-shadow:none;}
+  .page .gz.gz-light p, .page .gz.gz-light ul li, .page .gz.gz-light .gz-faq dd{color:#4a3a30;}
+  .page .gz.gz-light p b, .page .gz.gz-light li b, .page .gz.gz-light .gz-faq dt{color:var(--ink);}
+  .page .gz.gz-light ul li::before{color:#7a68e8;}
+  .page .gz.gz-light .gz-faq dt::before{color:var(--accent);}
+  .page .gz.gz-light .gz-faq dd::before{color:#7a68e8;}
+  .page .gz.gz-light .gz-links{border-top-color:var(--line);}
+  .page .gz.gz-light .gz-links a{background:rgba(91,75,214,.07); border-color:rgba(91,75,214,.3); color:var(--accent-deep);}
+  .page .gz.gz-light .gz-links a:hover{background:rgba(91,75,214,.13); border-color:var(--accent); color:var(--ink);}
+  .page .gz.gz-light .gz-links a span{color:var(--ink-3);}
+  .page .gz.gz-light .gz-note{color:var(--ink-3);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.001s !important; animation-duration:.001s !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- logic-iq-test additions ---------- */
+  .seg-item{border:1px solid #cfc7e6; border-radius:10px; background:#ffffff; padding:9px 4px; text-align:center;}
+  .seg-item b{display:block; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.35;}
+  .seg-item small{display:block; font-size:9.5px; font-weight:600; color:var(--ink-3); margin-top:1px;}
+  .disc-note{margin:12px 2px 0; padding:9px 11px; border-radius:11px; border:1px dashed rgba(91,75,214,.4); background:var(--accent-soft); font-size:11.5px; line-height:1.6; color:var(--accent-deep); font-weight:600; text-align:center;}
+  .stem{margin:0 0 14px;}
+  .q-title.long{font-size:clamp(16.5px,4.7vw,19.5px); line-height:1.5;}
+  .seq-tw{font-family:var(--font-mono); font-size:clamp(19px,5.6vw,24px); font-weight:700; text-align:center; letter-spacing:.02em; padding:14px 8px; border-radius:14px; background:var(--paper-2); border:1px solid var(--line); color:var(--ink);}
+  .seq-tw b{color:var(--accent);}
+  .figrow{display:flex; align-items:center; justify-content:center; gap:6px; margin:2px 0 2px; min-width:0;}
+  .figrow .fig{width:58px; height:58px; flex:0 0 auto; display:block;}
+  .figrow.small .fig{width:48px; height:48px;}
+  .figq{width:52px; height:52px; flex:0 0 auto; border:1.5px dashed #b9addf; border-radius:12px; display:grid; place-items:center; font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--accent-deep); background:#ffffff;}
+  .figq.sm{width:44px; height:44px; font-size:18px;}
+  .op{font-family:var(--font-mono); font-size:17px; font-weight:700; color:var(--ink-3); flex:0 0 auto;}
+  .xo{margin:0 0 8px;}
+  .xo:last-child{margin-bottom:0;}
+  .xo-k{display:block; font-size:10px; letter-spacing:.14em; font-weight:700; color:var(--accent-deep); margin-bottom:3px; text-align:center;}
+  .xo .figrow{background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:8px 4px;}
+  .opts.two{grid-template-columns:1fr 1fr;}
+  .opts.two .opt{padding:9px 8px; gap:6px; min-height:76px;}
+  .opt-svg{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-width:0;}
+  .opt-svg .fig{width:50px; height:50px; display:block;}
+  .rh-badge-k{font-size:10px; letter-spacing:.14em; color:var(--ink-3); font-weight:700; margin-top:4px;}
+  .rh-note{margin:10px 0 0; font-size:11px; line-height:1.6; color:var(--ink-3);}
+  .area-chart{display:grid; grid-template-columns:minmax(0,1fr); gap:10px;}
+  .ac-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:700; color:var(--ink-2); margin-bottom:4px;}
+  .ac-val{font-family:var(--font-mono); font-size:11.5px; color:var(--accent-deep);}
+  .ac-bar{height:12px; border-radius:99px; background:#e7e2f8; overflow:hidden;}
+  .ac-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#9a8cf5,#5b4bd6); transition:width .45s ease;}
+  .qa-list{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+  .qa{border:1px solid var(--line); border-radius:13px; background:#ffffff; padding:0 12px; min-width:0;}
+  .qa summary{cursor:pointer; list-style:none; padding:11px 2px; display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.5;}
+  .qa summary::-webkit-details-marker{display:none;}
+  .qa summary::after{content:"+"; margin-left:4px; color:var(--accent); font-weight:700; font-size:15px; line-height:1; flex:0 0 auto;}
+  .qa[open] summary::after{content:"\2212";}
+  .qa-n{font-family:var(--font-mono); font-size:10.5px; color:var(--accent-deep); flex:0 0 auto;}
+  .qa-t{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .qa-mark{flex:0 0 auto; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:99px; line-height:1.4;}
+  .qa-mark.ok{background:var(--ok-soft); color:#134e35; border:1px solid rgba(28,124,84,.3);}
+  .qa-mark.no{background:var(--warn-soft); color:#8c2d20; border:1px solid rgba(178,58,42,.25);}
+  .qa-body{padding:10px 2px 12px; border-top:1px dashed var(--line);}
+  .qa-stem{margin-bottom:8px;}
+  .qa-stem .figrow .fig{width:42px; height:42px;}
+  .qa-stem .figq{width:38px; height:38px; font-size:16px;}
+  .qa-stem .seq-tw{font-size:19px; padding:10px 6px;}
+  .qa-stem .xo .figrow{padding:6px 4px;}
+  .qa-stem .figrow.small .fig{width:36px; height:36px;}
+  .qa-stem .figq.sm{width:32px; height:32px; font-size:15px;}
+  .qa-fig{display:flex; align-items:center; gap:8px; margin:6px 0 6px; font-size:11px; color:var(--ink-3); font-weight:700;}
+  .qa-fig .fig{width:42px; height:42px; display:block;}
+  .rv-a{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 6px;}
+  .rv-a span{font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; line-height:1.5;}
+  .rv-a .my{background:var(--warn-soft); color:#8c2d20; border:1px solid rgba(178,58,42,.25);}
+  .rv-a .ans{background:var(--ok-soft); color:#134e35; border:1px solid rgba(28,124,84,.3);}
+  .rv-f{margin:0; font-size:12px; line-height:1.7; color:var(--ink-2);}
+  .rv-f b{color:var(--ink);}
+  .btn-ghost.wide{grid-column:1 / -1;}
+  .page .gz.gz-light .gz-warn{border:1px solid rgba(91,75,214,.28); background:var(--accent-soft); border-radius:12px; padding:10px 12px; color:var(--accent-deep); font-weight:600;}
+  .page .gz.gz-light .gz-warn b{color:var(--accent-deep);}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/logic-iq-test.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
+</head>
+<body>
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= START ================= -->
+      <section class="screen fade" id="screen-start">
+        <div class="masthead">
+          <span>VOL. LOGIC &middot; BRAIN QUIZ</span>
+          <span class="m-right">논리·패턴 &middot; 15문항</span>
+        </div>
+
+        <div class="hero">
+          <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="규칙을 찾는 점 퍼즐 문양">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(91,75,214,.35)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(91,75,214,.22)" stroke-width="1" stroke-dasharray="1 5"/>
+            <circle cx="100" cy="100" r="58" fill="#eeeafc" stroke="#5b4bd6" stroke-width="1.4"/>
+            <circle cx="78" cy="78" r="7.5" fill="#5b4bd6"/>
+            <circle cx="100" cy="78" r="7.5" fill="#5b4bd6"/>
+            <circle cx="122" cy="78" r="7.5" fill="#5b4bd6" opacity=".35"/>
+            <circle cx="78" cy="100" r="7.5" fill="#5b4bd6"/>
+            <circle cx="100" cy="100" r="7.5" fill="#5b4bd6" opacity=".35"/>
+            <circle cx="122" cy="100" r="7.5" fill="#5b4bd6" opacity=".35"/>
+            <circle cx="78" cy="122" r="7.5" fill="#5b4bd6" opacity=".35"/>
+            <circle cx="100" cy="122" r="7.5" fill="#5b4bd6" opacity=".35"/>
+            <text x="122" y="129" text-anchor="middle" font-size="24" font-weight="700" fill="#3d31a6" font-family="Georgia, serif">?</text>
+            <path d="M146 34 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#8f7ff0" opacity=".9"/>
+            <path d="M46 148 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#5b4bd6" opacity=".55"/>
+          </svg>
+          <div class="kicker">Logic &amp; Pattern Quiz &middot; 15 Questions</div>
+          <h1>보이는 규칙,<br><em>숨은 규칙</em> 찾기</h1>
+          <p class="lede">수열·규칙 5문제, 도형·시각 패턴 5문제, 논리·조건 추리 5문제. 조건만 잘 따져 보면 답이 딱 하나로 정해지는 4지선다 15문항이에요.</p>
+        </div>
+
+        <div class="form-card">
+          <div class="field-label"><span class="num">01</span> 구성 <small>15 Questions</small></div>
+          <div class="seg" role="group" aria-label="테스트 구성">
+            <div class="seg-item"><b>수열·규칙</b><small>5문제</small></div>
+            <div class="seg-item"><b>도형·패턴</b><small>5문제</small></div>
+            <div class="seg-item"><b>논리·추리</b><small>5문제</small></div>
+          </div>
+          <p class="hint">보기를 고르면 정답·오답과 풀이가 바로 열려요. 15문제를 다 풀면 총점, 재미용 두뇌 유형 배지, 영역별 점수 바 차트, 전 문항 풀이 해설을 보여 드려요.</p>
+          <button class="btn-primary" id="startBtn" type="button">
+            <span>논리·패턴 테스트 시작</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="disc-note">실제 WAIS·멘사 같은 의학적 지능 검사가 아닌, 재미로 풀어 보는 논리·패턴 추리 퀴즈예요.</p>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz" hidden>
+        <div class="masthead">
+          <span>LOGIC &amp; PATTERN &middot; QUIZ</span>
+          <span class="m-right" id="quizMode">15문항</span>
+        </div>
+
+        <div class="quiz-top">
+          <span class="q-count" id="qCount">QUESTION 1 / 15</span>
+          <span class="q-cont" id="qCont"></span>
+        </div>
+        <div class="q-bar"><div class="q-bar-fill" id="qBar" style="width:6.6%"></div></div>
+
+        <div class="q-card">
+          <div class="q-k" id="qK"></div>
+          <h2 class="q-title" id="qTitle"></h2>
+          <div class="stem" id="qStem" hidden></div>
+          <div class="opts" id="opts" role="group" aria-label="보기 선택"></div>
+          <div class="explain" id="explain" hidden></div>
+          <button class="next-btn" id="nextBtn" type="button" hidden>다음 문제</button>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result" hidden>
+        <div class="masthead">
+          <span>LOGIC &amp; PATTERN &middot; RESULT</span>
+          <span class="m-right">15문항 완주</span>
+        </div>
+        <div class="result-hero">
+          <div class="rh-k">SCORE</div>
+          <div class="rh-score" id="resScore"></div>
+          <div class="rh-badge-k">재미용 두뇌 유형</div>
+          <div class="rh-grade" id="resGrade"></div>
+          <p class="rh-desc" id="resDesc"></p>
+          <p class="rh-note">실제 WAIS·멘사 같은 의학적 지능 검사가 아닌, 재미로 풀어 보는 논리·패턴 추리 퀴즈예요.</p>
+        </div>
+
+        <div class="res-head"><span class="res-no">AREA</span><h2>영역별 점수</h2></div>
+        <div class="area-chart" id="areaChart"></div>
+
+        <div class="res-head"><span class="res-no">REVIEW</span><h2>전 문항 풀이 해설</h2></div>
+        <div class="qa-list" id="qaList"></div>
+
+        <div class="actions">
+          <button class="btn-copy" id="copyBtn" type="button">결과 복사하기</button>
+          <button class="btn-ghost wide" id="retryBtn" type="button">다시 풀기</button>
+        </div>
+
+        <details class="copy-plain" id="copyDetails">
+          <summary>결과 텍스트 펼쳐서 직접 복사하기</summary>
+          <pre id="summaryText" tabindex="0" aria-label="복사할 결과 텍스트"></pre>
+          <p class="copy-tip">복사 버튼이 동작하지 않는 앱에서는 이 텍스트를 길게 눌러 '모두 선택 &rarr; 복사'할 수 있어요.</p>
+        </details>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="quiz-challenge.html">
+              <span class="rec-t"><b>상식 레벨 테스트 · 10문항 챌린지</b><span>수도·역사·금융·일반 상식 64문제 풀</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="capital-quiz.html">
+              <span class="rec-t"><b>세계 수도 퀴즈 · 10문항 챌린지</b><span>120개국 수도 4지선다, 지역·여행 상식 해설</span></span>
+              <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · FAQ (정적 콘텐츠) ===== -->
+      <section class="gz gz-light" aria-labelledby="gz-title">
+        <span class="gz-kicker">LOGIC &amp; PATTERN · 이 테스트 안내</span>
+        <h2 id="gz-title">논리·패턴 두뇌 테스트 — 이렇게 즐겨요</h2>
+        <p>이 테스트는 <b>수열·규칙 찾기 5문제, 도형·시각 패턴 5문제, 논리·조건 추리 5문제</b>로 이루어진 총 <b>15문항</b>의 논리 퍼즐이에요. 모든 문제는 조건만 잘 따져 보면 <b>정답이 딱 하나</b>로 정해지도록 만들었어요. 보기를 고르면 바로 맞고 틀림이 표시되고, 문제마다 풀이 해설이 함께 열려요.</p>
+        <p>15문제를 모두 풀면 총점과 <b>재미용 두뇌 유형 배지</b>, <b>영역별 점수 바 차트</b>, 그리고 <b>전 문항 풀이 해설</b>을 볼 수 있어요. 맞힌 문제도 왜 그 답이 나오는지 다시 한번 확인해 보면 규칙을 알아보는 눈이 한 뼘 더 자라요. 채점은 브라우저 안에서만 이루어지고 어디에도 기록이 전송되지 않아요.</p>
+        <p class="gz-warn"><b>꼭 읽어 주세요.</b> 실제 WAIS·멘사 같은 의학적 지능 검사가 아닌, 재미로 풀어 보는 논리·패턴 추리 퀴즈예요. 점수와 배지는 IQ를 재는 공식 수치가 아니에요.</p>
+        <h3>영역별 풀이 포인트</h3>
+        <ul>
+          <li><b>수열·규칙 찾기</b> — 이웃한 수의 차이, 곱해지는 수, 번갈아 나오는 규칙을 먼저 적어 보면 답이 보여요.</li>
+          <li><b>도형·시각 패턴</b> — 개수, 회전(방향과 각도), 칠해지는 위치를 따로따로 세어 보세요.</li>
+          <li><b>논리·조건 추리</b> — 조건을 하나씩 적용해 보거나, "만약 A라고 하면" 하고 경우를 직접 넣어 보면 헷갈리지 않아요.</li>
+          <li>틀린 문제는 풀이를 읽고 <b>같은 유형을 한 번 더 풀어 보는 것</b>이 가장 빠른 방법이에요.</li>
+        </ul>
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <dl class="gz-faq">
+          <dt>IQ 점수가 몇 점인지 알려 주나요?</dt><dd>아니요. 이 테스트는 재미로 즐기는 추리 퀴즈라서 IQ 점수나 등급을 내지 않아요. 15문항에서 맞힌 개수와 재미용 두뇌 유형 배지만 보여 드려요.</dd>
+          <dt>문제 순서나 보기가 매번 바뀌나요?</dt><dd>문항과 보기 순서는 늘 같아요. 그래서 풀이를 읽고 다시 풀 때 규칙을 다시 확인하며 연습하기 좋아요.</dd>
+          <dt>도형 문제는 어떻게 답을 고르나요?</dt><dd>보기 그림마다 짧은 이름(예: 육각형)이 붙어 있어요. 그림을 보고 고르면 되고, 결과 복사하기를 누르면 그림 대신 그 이름이 함께 적혀요.</dd>
+          <dt>틀린 문제만 다시 풀 수 있나요?</dt><dd>결과 화면의 '전 문항 풀이 해설'에서 틀린 문제를 펼쳐 정답 그림과 풀이를 확인한 뒤, '다시 풀기'로 15문항을 새로 시작할 수 있어요.</dd>
+          <dt>점수가 낮게 나왔어요.</dt><dd>괜찮아요. 규칙 찾기는 낯선 유형을 몇 번 접해 보는 것만으로도 금세 눈이 뜨여요. 풀이를 한 문제씩 읽고 한 번 더 도전해 보세요.</dd>
+        </dl>
+        <div class="gz-links">
+          <a href="quiz-challenge.html">🧠 상식 레벨 테스트 · 10문항 챌린지 <span>테스트 하기</span></a>
+          <a href="capital-quiz.html">🌍 세계 수도 퀴즈 · 10문항 챌린지 <span>테스트 하기</span></a>
+        </div>
+        <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 실제 WAIS·멘사 같은 의학적 지능 검사가 아닙니다. 모든 출제·채점은 브라우저 안에서만 이루어집니다.</p>
+      </section>
+
+      <p class="foot">
+        <b>코지 테스트 랩</b> &middot; 논리·패턴 두뇌 테스트는 재미로 즐기는 추리 퀴즈이며, 실제 WAIS·멘사 같은 의학적 지능 검사가 아니에요.<br>
+        출제·채점은 이 화면 안에서만 이루어지고 기록은 저장·전송되지 않아요.<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var MARK = ["A", "B", "C", "D"];
+
+  /* ================= 도형 SVG 생성 ================= */
+  function svg(inner) {
+    return '<svg class="fig" viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  function figGrid(cells) {
+    var s = "";
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        var i = r * 3 + c, x = 14 + c * 25, y = 14 + r * 25;
+        s += '<rect x="' + x + '" y="' + y + '" width="21" height="21" rx="4" fill="' + (cells[i] ? "#5b4bd6" : "#ffffff") +
+          '" stroke="' + (cells[i] ? "#3d31a6" : "#cfc7e6") + '" stroke-width="2"/>';
+      }
+    }
+    return svg(s);
+  }
+  function figArrow(deg) {
+    return svg('<g transform="rotate(' + deg + ' 50 50)"><path d="M50 14 L82 80 L50 66 L18 80 Z" fill="#5b4bd6" stroke="#3d31a6" stroke-width="2.5" stroke-linejoin="round"/></g>');
+  }
+  function figPoly(n) {
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      pts.push((50 + 33 * Math.cos(a)).toFixed(1) + "," + (50 + 33 * Math.sin(a)).toFixed(1));
+    }
+    return svg('<polygon points="' + pts.join(" ") + '" fill="#eeeafc" stroke="#5b4bd6" stroke-width="3.2" stroke-linejoin="round"/>');
+  }
+  var QUAD = [
+    "M50 50 L50 16 A34 34 0 0 0 16 50 Z",
+    "M50 50 L50 16 A34 34 0 0 1 84 50 Z",
+    "M50 50 L84 50 A34 34 0 0 1 50 84 Z",
+    "M50 50 L50 84 A34 34 0 0 1 16 50 Z"
+  ];
+  function figQuad(q) {
+    return svg('<circle cx="50" cy="50" r="34" fill="#ffffff" stroke="#261d18" stroke-width="2.5"/>' +
+      '<path d="' + QUAD[q] + '" fill="#5b4bd6"/>' +
+      '<path d="M50 16 V84 M16 50 H84" stroke="#261d18" stroke-width="2"/>' +
+      '<circle cx="50" cy="50" r="34" fill="none" stroke="#261d18" stroke-width="2.5"/>');
+  }
+  var SIDES = { T: [22, 22, 78, 22], R: [78, 22, 78, 78], B: [78, 78, 22, 78], L: [22, 78, 22, 22] };
+  function figSides(set) {
+    var s = '<rect x="22" y="22" width="56" height="56" rx="4" fill="#ffffff" stroke="#cfc7e6" stroke-width="2"/>';
+    for (var k in SIDES) {
+      if (set.indexOf(k) >= 0) {
+        var p = SIDES[k];
+        s += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[2] + '" y2="' + p[3] + '" stroke="#5b4bd6" stroke-width="7" stroke-linecap="round"/>';
+      }
+    }
+    return svg(s);
+  }
+  function row(figs) {
+    var h = '<div class="figrow">';
+    for (var i = 0; i < figs.length; i++) {
+      h += figs[i] === "?" ? '<span class="figq">?</span>' : figs[i];
+    }
+    return h + '</div>';
+  }
+  function xorRow(label, figs) {
+    var h = '<div class="xo"><span class="xo-k">' + label + '</span><div class="figrow small">';
+    for (var i = 0; i < figs.length; i++) {
+      if (figs[i] === "+" || figs[i] === "=") h += '<span class="op" aria-hidden="true">' + figs[i] + '</span>';
+      else if (figs[i] === "?") h += '<span class="figq sm">?</span>';
+      else h += figs[i];
+    }
+    return h + '</div></div>';
+  }
+
+  /* ================= 문제 데이터 (15문항 · 3영역 × 5) ================= */
+  var AREAS = [
+    { key: "seq", name: "수열·규칙 찾기", short: "수열·규칙" },
+    { key: "shape", name: "도형·시각 패턴", short: "도형·패턴" },
+    { key: "logic", name: "논리·조건 추리", short: "논리·추리" }
+  ];
+
+  var QS = [
+    /* ---------- ① 수열·규칙 찾기 ---------- */
+    { a: 0, q: "빈칸에 들어갈 숫자는 무엇일까요?",
+      stem: '<div class="seq-tw">2, 4, 8, 16, <b>?</b></div>', tag: "2, 4, 8, 16, ?",
+      opts: [{ t: "24" }, { t: "30" }, { t: "32" }, { t: "36" }], ans: 2,
+      ex: "앞의 수에 2를 곱하면 다음 수가 돼요. 2×2=4, 4×2=8, 8×2=16, 그래서 16×2=<b>32</b>예요." },
+
+    { a: 0, q: "빈칸에 들어갈 숫자는 무엇일까요?",
+      stem: '<div class="seq-tw">1, 4, 9, 16, 25, <b>?</b></div>', tag: "1, 4, 9, 16, 25, ?",
+      opts: [{ t: "30" }, { t: "36" }, { t: "42" }, { t: "49" }], ans: 1,
+      ex: "1×1, 2×2, 3×3, 4×4, 5×5처럼 같은 수를 두 번 곱한 제곱수가 이어져요. 다음은 6×6=<b>36</b>이에요." },
+
+    { a: 0, q: "빈칸에 들어갈 숫자는 무엇일까요?",
+      stem: '<div class="seq-tw">2, 3, 5, 8, 12, 17, <b>?</b></div>', tag: "2, 3, 5, 8, 12, 17, ?",
+      opts: [{ t: "21" }, { t: "22" }, { t: "23" }, { t: "24" }], ans: 2,
+      ex: "이웃한 두 수의 차이가 1, 2, 3, 4, 5처럼 하나씩 커져요. 17 + 6 = <b>23</b>이에요." },
+
+    { a: 0, q: "빈칸에 들어갈 숫자는 무엇일까요?",
+      stem: '<div class="seq-tw">7, 14, 12, 24, 22, 44, <b>?</b></div>', tag: "7, 14, 12, 24, 22, 44, ?",
+      opts: [{ t: "40" }, { t: "42" }, { t: "46" }, { t: "88" }], ans: 1,
+      ex: "‘2를 곱하기’와 ‘2 빼기’가 번갈아 나와요. 7→14(×2), 14→12(−2), 12→24(×2), 24→22(−2), 22→44(×2), 그래서 44−2=<b>42</b>예요." },
+
+    { a: 0, q: "빈칸에 들어갈 숫자는 무엇일까요?",
+      stem: '<div class="seq-tw">1, 3, 4, 7, 11, 18, <b>?</b></div>', tag: "1, 3, 4, 7, 11, 18, ?",
+      opts: [{ t: "25" }, { t: "28" }, { t: "29" }, { t: "30" }], ans: 2,
+      ex: "앞의 두 수를 더하면 다음 수가 돼요. 1+3=4, 3+4=7, 4+7=11, 7+11=18, 그래서 11+18=<b>29</b>예요." },
+
+    /* ---------- ② 도형·시각 패턴 ---------- */
+    { a: 1, q: "규칙에 맞는 다음 그림은 무엇일까요?", tag: "3×3 칸 채우기",
+      stem: row([figGrid([1,0,0,0,0,0,0,0,0]), figGrid([1,1,0,0,0,0,0,0,0]), figGrid([1,1,1,0,0,0,0,0,0]), "?"]),
+      opts: [
+        { svg: figGrid([1,1,1,0,0,0,0,0,0]), name: "윗줄 3칸이 그대로인 그림" },
+        { svg: figGrid([1,1,1,1,0,0,0,0,0]), name: "윗줄 3칸과 가운데 줄 왼쪽 1칸" },
+        { svg: figGrid([1,1,1,0,0,0,0,0,1]), name: "윗줄 3칸과 아랫줄 왼쪽 1칸" },
+        { svg: figGrid([1,1,1,1,1,0,0,0,0]), name: "윗줄 3칸과 가운데 줄 2칸" }
+      ], ans: 1,
+      ex: "칸이 왼쪽 위부터 한 칸씩 칠해지고, 한 줄을 다 채우면 바로 아래 줄 왼쪽으로 넘어가요. 윗줄 3칸 다음은 <b>가운데 줄 왼쪽 칸</b>이에요." },
+
+    { a: 1, q: "화살표가 바뀌는 규칙에 맞는 다음 그림은?", tag: "화살표가 도는 규칙",
+      stem: row([figArrow(0), figArrow(90), figArrow(180), "?"]),
+      opts: [
+        { svg: figArrow(315), name: "왼쪽 위를 가리키는 화살표" },
+        { svg: figArrow(270), name: "왼쪽을 가리키는 화살표" },
+        { svg: figArrow(0), name: "위를 가리키는 화살표" },
+        { svg: figArrow(180), name: "아래를 가리키는 화살표" }
+      ], ans: 1,
+      ex: "화살표가 시계 방향으로 90°씩 돌아요. 위 → 오른쪽 → 아래 다음에는 <b>왼쪽</b>을 가리켜요." },
+
+    { a: 1, q: "도형이 바뀌는 규칙에 맞는 다음 그림은?", tag: "도형의 변의 수",
+      stem: row([figPoly(3), figPoly(4), figPoly(5), "?"]),
+      opts: [
+        { svg: figPoly(4), name: "사각형(변 4개)" },
+        { svg: figPoly(5), name: "오각형(변 5개)" },
+        { svg: figPoly(6), name: "육각형(변 6개)" },
+        { svg: figPoly(8), name: "팔각형(변 8개)" }
+      ], ans: 2,
+      ex: "도형의 변의 수가 3, 4, 5로 하나씩 늘어나요. 다음은 변이 6개인 <b>육각형</b>이에요." },
+
+    { a: 1, q: "칠해진 부분이 바뀌는 규칙에 맞는 다음 그림은?", tag: "네 칸 색칠이 도는 규칙",
+      stem: row([figQuad(0), figQuad(1), figQuad(2), "?"]),
+      opts: [
+        { svg: figQuad(1), name: "오른쪽 위가 칠해진 그림" },
+        { svg: figQuad(3), name: "왼쪽 아래가 칠해진 그림" },
+        { svg: figQuad(0), name: "왼쪽 위가 칠해진 그림" },
+        { svg: figQuad(2), name: "오른쪽 아래가 칠해진 그림" }
+      ], ans: 1,
+      ex: "칠해진 부분이 시계 방향으로 90°씩 돌아요. 왼쪽 위 → 오른쪽 위 → 오른쪽 아래 다음은 <b>왼쪽 아래</b>예요." },
+
+    { a: 1, q: "예시와 같은 규칙으로 만들면 빈칸에는 어떤 그림이 올까요?", tag: "겹치는 변은 사라져요",
+      stem: xorRow("예시", [figSides("TB"), "+", figSides("TL"), "=", figSides("BL")]) +
+            xorRow("문제", [figSides("LR"), "+", figSides("LT"), "=", "?"]),
+      opts: [
+        { svg: figSides("RT"), name: "오른쪽 변과 윗변" },
+        { svg: figSides("LRT"), name: "왼쪽·오른쪽·윗변" },
+        { svg: figSides("LT"), name: "왼쪽 변과 윗변" },
+        { svg: figSides("RB"), name: "오른쪽 변과 아랫변" }
+      ], ans: 0,
+      ex: "예시처럼 두 그림에 <b>모두</b> 있는 변은 사라지고, <b>한쪽에만</b> 있는 변만 남아요. 문제에서는 왼쪽 변이 두 그림에 모두 있어 사라지고, 오른쪽 변과 윗변만 남아요." },
+
+    /* ---------- ③ 논리·조건 추리 ---------- */
+    { a: 2, q: "철수는 영희보다 나이가 많고, 영희는 민수보다 나이가 많아요. 세 사람 중 가장 어린 사람은 누구일까요?", tag: "세 사람의 나이 순서",
+      opts: [{ t: "철수" }, { t: "영희" }, { t: "민수" }, { t: "알 수 없다" }], ans: 2,
+      ex: "철수 > 영희 > 민수 순서로 나이가 많아요. 그래서 가장 어린 사람은 <b>민수</b>예요." },
+
+    { a: 2, q: "책 1, 2, 3을 책장 왼쪽부터 차례로 꽂았어요. · 1은 2보다 왼쪽에 있어요. · 3은 1보다 왼쪽에 있어요. 왼쪽에서부터의 순서는?", tag: "책 1·2·3 순서",
+      opts: [{ t: "3 – 1 – 2" }, { t: "3 – 2 – 1" }, { t: "1 – 3 – 2" }, { t: "2 – 3 – 1" }], ans: 0,
+      ex: "3이 1보다 왼쪽이고, 1이 2보다 왼쪽이에요. 3 < 1 < 2 순서라서 왼쪽부터 <b>3 – 1 – 2</b>예요." },
+
+    { a: 2, q: "민지·준호·서연 세 사람 중 한 명만 사과를 먹었고, 한 명만 참말을 해요. 민지: “준호가 사과를 먹었어요.” 준호: “나는 먹지 않았어요.” 서연: “민지는 거짓말을 해요.” 사과를 먹은 사람은 누구일까요?", tag: "한 명만 참말 — 사과는 누가?",
+      opts: [{ t: "민지" }, { t: "준호" }, { t: "서연" }, { t: "알 수 없다" }], ans: 1,
+      ex: "준호가 먹었다고 해 보면 민지의 말은 참, 준호의 말은 거짓, 서연의 말도 거짓이라 참말이 딱 하나예요. 민지가 먹었다면 준호와 서연이 둘 다 참이 되고, 서연이 먹었다면 준호와 서연이 둘 다 참이 돼요. 그래서 <b>준호</b>예요." },
+
+    { a: 2, q: "사과 2개는 귤 1개와 무게가 같고, 귤 1개는 딸기 4개와 무게가 같아요. 사과 1개는 딸기 몇 개와 무게가 같을까요?", tag: "사과·귤·딸기의 무게",
+      opts: [{ t: "2개" }, { t: "4개" }, { t: "6개" }, { t: "8개" }], ans: 0,
+      ex: "사과 2개 = 귤 1개 = 딸기 4개예요. 양쪽을 2로 나누면 사과 1개 = <b>딸기 2개</b>예요." },
+
+    { a: 2, q: "은지·도윤·세라·하람 네 사람이 한 줄로 앉아 있어요. · 은지는 맨 앞에 앉지 않았어요. · 도윤은 은지 바로 오른쪽에 앉았어요. · 세라는 하람보다 왼쪽에 앉았어요. · 하람은 맨 뒤에 앉지 않았어요. 왼쪽부터의 순서는?", tag: "네 사람의 자리 순서",
+      opts: [{ t: "세라 – 하람 – 은지 – 도윤" }, { t: "세라 – 은지 – 도윤 – 하람" }, { t: "하람 – 세라 – 은지 – 도윤" }, { t: "은지 – 도윤 – 세라 – 하람" }], ans: 0,
+      ex: "도윤이 은지 바로 오른쪽이니 ‘은지–도윤’은 붙어 다녀요. 은지가 맨 앞이 아니고 하람이 맨 뒤가 아니려면 이 둘은 맨 뒤 두 자리에 앉아야 해요. 그러면 세라와 하람이 앞 두 자리이고, 세라가 하람보다 왼쪽이니 <b>세라 – 하람 – 은지 – 도윤</b> 순서예요." }
+  ];
+
+  var GRADES = [
+    { min: 14, name: "🧠 전략 설계자", desc: "15문제 중 14개 이상! 여러 규칙이 겹쳐 있어도 척척 풀어 내는 두뇌예요." },
+    { min: 11, name: "🔍 패턴 탐정", desc: "11~13개! 눈에 잘 안 보이는 규칙도 차근차근 찾아내는 패턴 탐정이에요." },
+    { min: 8, name: "🧩 퍼즐 해결사", desc: "8~10개! 기본 규칙은 잘 잡아요. 틀린 문제의 풀이만 읽어도 금세 한 단계 올라가요." },
+    { min: 5, name: "🌱 논리 새싹", desc: "5~7개! 규칙을 찾는 감각이 막 싹트고 있어요. 풀이를 한 문제씩 천천히 읽어 보세요." },
+    { min: 0, name: "🐣 직관 탐험가", desc: "0~4개! 괜찮아요. 이제 막 시작한 단계이니 풀이를 읽고 한 번 더 도전해 보세요." }
+  ];
+
+  var screenStart = $("screen-start"), screenQuiz = $("screen-quiz"), screenResult = $("screen-result");
+  var optsEl = $("opts"), explainEl = $("explain"), nextBtn = $("nextBtn"), stemEl = $("qStem");
+  var toastTimer = null, idx = 0, answers = [];
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function isSvg(q) { return !!q.opts[0].svg; }
+  function optText(q, i) {
+    if (i < 0 || !q.opts[i]) return "고르지 않음";
+    var o = q.opts[i];
+    return o.svg ? (MARK[i] + " (" + o.name + ")") : o.t;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function gradeFor(score) {
+    for (var i = 0; i < GRADES.length; i++) if (score >= GRADES[i].min) return GRADES[i];
+    return GRADES[GRADES.length - 1];
+  }
+  function areaScores() {
+    return AREAS.map(function (ar, ai) {
+      var got = 0, tot = 0;
+      for (var i = 0; i < QS.length; i++) {
+        if (QS[i].a !== ai) continue;
+        tot++;
+        if (answers[i] && answers[i].ok) got++;
+      }
+      return { key: ar.key, name: ar.name, short: ar.short, got: got, total: tot };
+    });
+  }
+
+  function startRound() {
+    idx = 0; answers = [];
+    screenStart.hidden = true; screenResult.hidden = true;
+    screenQuiz.hidden = false; screenQuiz.classList.add("fade");
+    renderQuestion();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function renderQuestion() {
+    var q = QS[idx], n = QS.length;
+    $("qCount").textContent = "QUESTION " + (idx + 1) + " / " + n;
+    $("qCont").textContent = AREAS[q.a].short;
+    $("qK").textContent = AREAS[q.a].name;
+    $("qBar").style.width = Math.round(idx / n * 100) + "%";
+    $("qTitle").className = "q-title" + (q.q.length > 48 ? " long" : "");
+    $("qTitle").textContent = q.q;
+    stemEl.innerHTML = q.stem || "";
+    stemEl.hidden = !q.stem;
+    optsEl.className = "opts" + (isSvg(q) ? " two" : "");
+    optsEl.innerHTML = "";
+    for (var i = 0; i < q.opts.length; i++) {
+      (function (i) {
+        var o = q.opts[i];
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("data-opt", String(i));
+        if (o.svg) {
+          b.setAttribute("aria-label", "보기 " + MARK[i] + ": " + o.name);
+          b.innerHTML = '<span class="on" aria-hidden="true">' + MARK[i] + '</span><span class="opt-svg">' + o.svg + '</span>';
+        } else {
+          b.innerHTML = '<span class="on" aria-hidden="true">' + MARK[i] + '</span><span>' + esc(o.t) + '</span>';
+        }
+        b.addEventListener("click", function () { pick(b, i); });
+        optsEl.appendChild(b);
+      })(i);
+    }
+    explainEl.hidden = true;
+    explainEl.className = "explain";
+    explainEl.innerHTML = "";
+    nextBtn.hidden = true;
+    nextBtn.textContent = (idx === n - 1) ? "결과 보기" : "다음 문제";
+  }
+
+  function pick(btn, chosen) {
+    if (answers[idx]) return;
+    var q = QS[idx];
+    var ok = chosen === q.ans;
+    answers[idx] = { picked: chosen, ok: ok };
+    var all = optsEl.querySelectorAll(".opt");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], v = Number(el.getAttribute("data-opt"));
+      el.disabled = true;
+      if (v === q.ans) el.classList.add("correct");
+      else if (v === chosen) el.classList.add("wrong");
+      else el.classList.add("dim");
+    }
+    explainEl.hidden = false;
+    explainEl.className = "explain " + (ok ? "ok" : "no");
+    explainEl.innerHTML = ok
+      ? '<span class="res-line">정답이에요! ✓</span>' + q.ex
+      : '<span class="res-line">아쉬워요, 정답은 ' + esc(optText(q, q.ans)) + '예요</span>' + q.ex;
+    nextBtn.hidden = false;
+    $("qBar").style.width = Math.round((idx + 1) / QS.length * 100) + "%";
+  }
+
+  nextBtn.addEventListener("click", function () {
+    if (idx < QS.length - 1) {
+      idx++;
+      renderQuestion();
+      try { $("qTitle").scrollIntoView({ behavior: "auto", block: "center" }); } catch (e) {}
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    var total = QS.length;
+    var score = answers.filter(function (a) { return a && a.ok; }).length;
+    var g = gradeFor(score);
+    screenQuiz.hidden = true;
+    screenResult.hidden = false;
+    screenResult.classList.add("fade");
+    $("resScore").innerHTML = score + '<span>/ ' + total + '</span>';
+    $("resGrade").textContent = g.name;
+    $("resDesc").textContent = g.desc;
+
+    /* 영역별 점수 바 차트 */
+    var sc = areaScores();
+    var h = "";
+    for (var i = 0; i < sc.length; i++) {
+      var pct = Math.round(sc[i].got / sc[i].total * 100);
+      h += '<div class="ac-row" data-area="' + sc[i].key + '" data-score="' + sc[i].got + '" data-total="' + sc[i].total + '">' +
+        '<div class="ac-top"><span class="ac-name">' + esc(sc[i].name) + '</span><span class="ac-val">' + sc[i].got + ' / ' + sc[i].total + '</span></div>' +
+        '<div class="ac-bar" role="img" aria-label="' + esc(sc[i].name) + ' ' + sc[i].total + '문제 중 ' + sc[i].got + '개 정답"><i style="width:' + pct + '%"></i></div>' +
+        '</div>';
+    }
+    $("areaChart").innerHTML = h;
+
+    /* 전 문항 풀이 해설 아코디언 */
+    var qh = "";
+    for (var k = 0; k < QS.length; k++) {
+      var it = QS[k], a = answers[k] || { picked: -1, ok: false };
+      qh += '<details class="qa" data-qi="' + k + '" data-ok="' + (a.ok ? "1" : "0") + '">' +
+        '<summary><span class="qa-n">' + pad2(k + 1) + '</span><span class="qa-t">' + esc(it.tag) + '</span>' +
+        '<span class="qa-mark ' + (a.ok ? "ok" : "no") + '">' + (a.ok ? "정답" : "오답") + '</span></summary>' +
+        '<div class="qa-body">' +
+        (it.stem ? '<div class="qa-stem">' + it.stem + '</div>' : '') +
+        '<div class="rv-a"><span class="' + (a.ok ? "ans" : "my") + '">내 답 · ' + esc(optText(it, a.picked)) + '</span>' +
+        (a.ok ? '' : '<span class="ans">정답 · ' + esc(optText(it, it.ans)) + '</span>') + '</div>' +
+        (isSvg(it) ? '<div class="qa-fig"><span>정답 보기</span>' + it.opts[it.ans].svg + '</div>' : '') +
+        '<p class="rv-f">' + it.ex + '</p>' +
+        '</div></details>';
+    }
+    $("qaList").innerHTML = qh;
+
+    $("summaryText").textContent = buildSummary();
+    $("copyDetails").open = false;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function buildSummary() {
+    var total = QS.length;
+    var score = answers.filter(function (a) { return a && a.ok; }).length;
+    var g = gradeFor(score);
+    var sc = areaScores();
+    var L = [];
+    L.push("🧠 논리·패턴 두뇌 테스트 · 15문항 (코지 테스트 랩)");
+    L.push("점수: " + score + " / " + total + " — " + g.name);
+    L.push(g.desc);
+    L.push("영역별: " + sc.map(function (s) { return s.short + " " + s.got + "/" + s.total; }).join(" · "));
+    L.push("");
+    for (var i = 0; i < QS.length; i++) {
+      var a = answers[i], area = AREAS[QS[i].a].short;
+      if (a && a.ok) {
+        L.push((i + 1) + ". [" + area + "] " + QS[i].tag + " → 정답 ✓ (" + optText(QS[i], QS[i].ans) + ")");
+      } else {
+        L.push((i + 1) + ". [" + area + "] " + QS[i].tag + " → 오답 ✗ (정답: " + optText(QS[i], QS[i].ans) + (a ? " / 내 답: " + optText(QS[i], a.picked) : "") + ")");
+      }
+    }
+    L.push("");
+    L.push("※ 실제 WAIS·멘사 같은 의학적 지능 검사가 아닌, 재미로 풀어 보는 논리·패턴 추리 퀴즈예요.");
+    return L.join("\n");
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $("startBtn").addEventListener("click", startRound);
+  $("retryBtn").addEventListener("click", function () {
+    idx = 0; answers = [];
+    screenResult.hidden = true;
+    screenQuiz.hidden = false;
+    screenQuiz.classList.add("fade");
+    renderQuestion();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+    ta.style.width = "1px"; ta.style.height = "1px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showToast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+  }
+  $("copyBtn").addEventListener("click", function () {
+    var text = buildSummary();
+    var done = function () { showToast("결과를 복사했어요!"); };
+    var fail = function () {
+      var d = $("copyDetails");
+      d.open = true;
+      try { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+      showToast("펼쳐진 텍스트를 길게 눌러 복사해 주세요");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); else fail(); });
+    } else if (fallbackCopy(text)) done();
+    else fail();
+  });
+
+  /* 테스트/검증용 훅 */
+  window.__logic = { QS: QS, AREAS: AREAS, startRound: startRound };
+})();
+</script>
+<script src="assets/cozy-v2.js"></script>
+</body>
+</html>

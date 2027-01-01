@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6eddc">
+<title>나만의 위스키 바텐더 추천 테스트 | 코지 테스트 랩</title>
+<meta name="description" content="30초면 나오는 위스키 취향 테스트. 내 입맛과 예산에 딱 맞는 실제 위스키 한 병과 대안, 음용법·안주 팁까지 추천해 드려요.">
+<style>
+  :root{
+    --cream:#f6eddc;
+    --paper:#fcf7ec;
+    --paper-2:#f7eeda;
+    --ink:#33231d;
+    --ink-2:#6d5548;
+    --ink-3:#947d6c;
+    --wine:#7a3f1d;
+    --wine-2:#a25a2a;
+    --wine-pale:#fbf0e4;
+    --green:#2f4a3b;
+    --green-2:#4f7a58;
+    --gold:#b68a42;
+    --line:#e2d3ba;
+    --shadow:0 22px 46px -26px rgba(72,42,30,.55), 0 2px 8px rgba(72,42,30,.07);
+    color-scheme:light;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    min-height:100dvh;
+    padding:calc(16px + env(safe-area-inset-top)) 13px calc(34px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(115% 55% at 50% -12%, #fdf9f0 0%, rgba(253,249,240,0) 62%),
+      repeating-linear-gradient(135deg, rgba(122,63,29,.032) 0 2px, rgba(122,63,29,0) 2px 10px),
+      var(--cream);
+    color:var(--ink);
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+
+  .page{max-width:476px;margin:0 auto;}
+
+  /* ---------- card ---------- */
+  .sheet{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(rgba(120,85,60,.055) .9px, transparent .9px),
+      radial-gradient(rgba(120,85,60,.04) .9px, transparent .9px);
+    background-size:5px 5px, 8px 8px;
+    background-position:0 0, 3px 4px;
+    opacity:.9;
+    pointer-events:none;
+    mix-blend-mode:multiply;
+  }
+  .sheet::after{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(122,63,29,.16);
+    border-radius:8px;
+    pointer-events:none;
+  }
+  .inner{position:relative; padding:20px 20px 26px;}
+
+  .masthead{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:12px; margin-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Bodoni Moda', 'Times New Roman', serif;
+    font-size:9.5px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--ink-3);
+  }
+  .seal{
+    flex:0 0 auto;
+    width:30px; height:30px; border-radius:50%;
+    display:grid; place-items:center;
+    background:var(--wine); color:#fdf4e6;
+    font-family:'Bodoni Moda', serif; font-size:11px; letter-spacing:.02em;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), 0 2px 6px -3px rgba(122,63,29,.9);
+    transform:rotate(-7deg);
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:rise .42s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;}}
+  @keyframes pop{0%{opacity:0; transform:scale(.9);} 60%{opacity:1; transform:scale(1.02);} 100%{opacity:1; transform:scale(1);}}
+
+  /* ---------- start ---------- */
+  .title{
+    font-family:'Hahmlet', 'Jua', serif;
+    font-weight:800;
+    font-size:28px;
+    line-height:1.36;
+    letter-spacing:-0.02em;
+    margin:0 0 12px;
+    color:var(--wine);
+  }
+  .title .l1{
+    display:block; font-size:20px; font-weight:600;
+    letter-spacing:0.01em; color:var(--ink-2); margin-bottom:2px;
+  }
+  .title .l2{display:block; color:var(--wine);}
+  .lede{
+    margin:0;
+    font-size:14.5px;
+    color:var(--ink-2);
+    line-height:1.66;
+  }
+  .lede b{color:var(--ink); font-weight:600;}
+
+  .hero{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    margin:14px 0 6px;
+    min-height:186px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:206px; height:206px; border-radius:50%;
+    background:radial-gradient(circle, rgba(182,138,66,.16) 0%, rgba(182,138,66,.06) 52%, rgba(182,138,66,0) 72%);
+  }
+  .hero .ring{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:186px; height:186px; border-radius:50%;
+    border:1px dashed rgba(122,63,29,.22);
+  }
+  .hero .dessert{width:180px; height:180px; position:relative; display:block;}
+  .sprig{
+    position:absolute; width:44px; height:22px; opacity:.85;
+  }
+  .sprig.l{left:2px; top:22px; transform:rotate(-12deg);}
+  .sprig.r{right:2px; bottom:34px; transform:rotate(168deg);}
+
+  .facts{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin:4px 0 18px;
+    font-size:11.5px; color:var(--ink-3); letter-spacing:.02em;
+  }
+  .facts i{
+    display:inline-block; width:3px; height:3px; border-radius:50%;
+    background:rgba(47,74,59,.45); font-style:normal;
+  }
+
+  .btn{
+    display:block; width:100%;
+    border:0; cursor:pointer;
+    font-family:inherit; font-size:16px; font-weight:700; letter-spacing:.01em;
+    padding:16px 18px; border-radius:11px;
+    background:linear-gradient(180deg, #96501f 0%, var(--wine) 100%);
+    color:#fdf6ec;
+    box-shadow:0 10px 22px -12px rgba(122,63,29,.95), inset 0 1px 0 rgba(255,255,255,.16);
+    transition:transform .16s ease, box-shadow .16s ease, opacity .16s;
+  }
+  .btn:active{transform:translateY(1px) scale(.994); box-shadow:0 4px 12px -8px rgba(122,63,29,.9);}
+  .btn.ghost{
+    background:transparent; color:var(--wine);
+    border:1px solid rgba(122,63,29,.34);
+    box-shadow:none; font-weight:600; font-size:14.5px; padding:13px 16px;
+  }
+  .btn.ghost:active{background:rgba(122,63,29,.05);}
+
+  .again[hidden]{display:none;}
+  .again{
+    margin-top:11px;
+    display:block; width:100%;
+    background:none; border:0; padding:8px; cursor:pointer;
+    font-family:inherit; font-size:12.5px; color:var(--ink-3);
+    text-decoration:underline; text-underline-offset:3px;
+    text-decoration-color:rgba(122,63,29,.3);
+  }
+  .again b{color:var(--wine); font-weight:600;}
+
+  /* ---------- quiz ---------- */
+  .quiz-top{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:10px; min-height:24px;
+  }
+  .back{
+    display:inline-flex; align-items:center; gap:3px;
+    background:none; border:0; padding:4px 2px; cursor:pointer;
+    font-family:inherit; font-size:13px; color:var(--ink-2);
+  }
+  .back[disabled]{opacity:0; pointer-events:none;}
+  .stepno{
+    font-family:'Bodoni Moda', serif; font-size:12.5px; letter-spacing:.16em;
+    color:var(--ink-3);
+  }
+
+  .track{
+    position:relative; height:5px; border-radius:99px;
+    background:#ecdfc6; overflow:hidden;
+  }
+  .fill{
+    position:relative; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, var(--wine-2), var(--wine));
+    transition:width .52s cubic-bezier(.22,.9,.32,1);
+  }
+  .fill::after{
+    content:""; position:absolute; right:0; top:50%;
+    width:7px; height:7px; margin-top:-3.5px; border-radius:50%;
+    background:#fff8ea; box-shadow:0 0 0 1px rgba(122,63,29,.5);
+    opacity:.9;
+  }
+
+  .q-wrap{padding-top:20px;}
+  .q-label{
+    font-family:'Bodoni Moda', serif; font-size:10px; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:7px;
+  }
+  .q-text{
+    font-family:'Hahmlet', 'Jua', serif; font-weight:700;
+    font-size:19.5px; line-height:1.52; letter-spacing:-0.01em;
+    margin:0 0 16px; color:var(--ink);
+  }
+  .stage{min-height:120px;}
+  .stage.anim{animation:rise .34s cubic-bezier(.2,.8,.3,1) both;}
+
+  .opts{display:flex; flex-direction:column; gap:8px;}
+  .opt{
+    display:flex; align-items:flex-start; gap:11px; width:100%;
+    text-align:left; cursor:pointer;
+    background:#fffdf7;
+    border:1px solid var(--line);
+    border-radius:11px;
+    padding:12px 13px;
+    font-family:inherit; font-size:14.5px; line-height:1.5; color:var(--ink);
+    transition:border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .opt .badge{
+    flex:0 0 auto; width:21px; height:21px; margin-top:1px;
+    display:grid; place-items:center; border-radius:50%;
+    border:1px solid rgba(122,63,29,.3);
+    color:var(--wine); background:#fffdf8;
+    font-family:'Bodoni Moda', serif; font-size:10.5px; line-height:1;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .opt:active{transform:scale(.988);}
+  .opt.sel{
+    border-color:var(--wine);
+    background:var(--wine-pale);
+    box-shadow:0 8px 18px -16px rgba(122,63,29,.9);
+  }
+  .opt.sel .badge{background:var(--wine); color:#fff7ec; border-color:var(--wine);}
+
+  /* ---------- result ---------- */
+  .res-head{text-align:center;}
+  .res-ill{
+    position:relative;
+    display:flex; justify-content:center; align-items:center;
+    margin:2px 0 -2px;
+    animation:pop .55s cubic-bezier(.2,.8,.3,1) both;
+  }
+  .res-ill::before{
+    content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle, rgba(182,138,66,.16), rgba(182,138,66,0) 70%);
+  }
+  .res-ill .dessert{width:168px; height:168px; position:relative;}
+  .res-kicker{
+    font-family:'Bodoni Moda', serif; font-size:9.5px; letter-spacing:.26em;
+    text-transform:uppercase; color:var(--gold); margin-top:4px;
+  }
+  .res-brand{
+    font-family:'Bodoni Moda', serif; font-size:10px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--ink-2); margin-top:9px;
+  }
+  .res-name{
+    font-family:'Hahmlet', 'Jua', serif; font-weight:800;
+    font-size:25px; line-height:1.34; letter-spacing:-0.015em;
+    margin:5px 0 2px; color:var(--wine);
+  }
+  .res-en{font-size:11.5px; color:var(--ink-2); letter-spacing:.01em; line-height:1.5;}
+  .res-type{font-size:12px; color:var(--ink-3); margin-top:3px;}
+
+  .specs{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:7px; margin-top:13px;
+  }
+  .spec{
+    border:1px solid var(--line); border-radius:11px; background:#fffdf7;
+    padding:8px 4px 7px; text-align:center;
+  }
+  .spec span{
+    display:block; font-family:'Bodoni Moda', serif; font-size:8.5px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  }
+  .spec b{
+    display:block; margin-top:1px;
+    font-family:'Hahmlet', 'Jua', serif; font-size:19px; font-weight:800;
+    color:var(--wine); line-height:1.3; letter-spacing:-0.01em;
+  }
+  .spec b.sm{font-size:14px; line-height:1.75; color:var(--ink);}
+
+  .match{
+    display:inline-flex; align-items:baseline; gap:5px;
+    margin-top:12px; padding:5px 12px 6px;
+    border-radius:99px;
+    border:1px solid rgba(182,138,66,.45);
+    background:#fdf6e7;
+    font-size:11px; color:#8a6425; letter-spacing:.02em;
+  }
+  .match b{font-family:'Bodoni Moda', serif; font-size:15px; color:var(--wine); font-weight:400;}
+
+  .taste-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin-top:12px;}
+  .taste-chips .chip{
+    font-size:10.5px; color:var(--ink-2);
+    background:#fbf1e3; border:1px solid rgba(182,138,66,.3);
+    border-radius:999px; padding:3px 9px; line-height:1.5;
+  }
+
+  .blocks{margin-top:18px;}
+  .block{padding:14px 0 2px; border-top:1px dashed var(--line);}
+  .block:first-child{border-top:0; padding-top:4px;}
+  .block h3{
+    margin:0 0 5px;
+    font-family:'Bodoni Moda', serif; font-size:9.5px; font-weight:400;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  }
+  .block p{margin:0; font-size:14px; line-height:1.7; color:var(--ink-2);}
+  .block p.price{font-size:13px; color:var(--ink-2);}
+
+  /* flavor gauges */
+  .panel{
+    margin-top:16px; border:1px solid var(--line); border-radius:12px;
+    background:#fffdf7; padding:13px 14px 11px;
+  }
+  .panel h3{
+    margin:0 0 8px;
+    font-family:'Bodoni Moda', serif; font-size:9.5px; font-weight:400;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+  }
+  .gauge-row{
+    display:grid; grid-template-columns:58px 1fr 30px;
+    align-items:center; gap:9px; margin:8px 0;
+  }
+  .gauge-k{font-size:12px; color:var(--ink-2); line-height:1.3;}
+  .gauge-track{display:block; height:8px; border-radius:99px; background:#ecdfc6; overflow:hidden;}
+  .gauge-fill{
+    display:block; height:100%; width:0; border-radius:99px;
+    background:linear-gradient(90deg, #d9b06a, var(--wine-2) 70%, var(--wine));
+    transition:width .7s cubic-bezier(.22,.9,.32,1);
+  }
+  .gauge-v{
+    font-family:'Bodoni Moda', serif; font-size:11.5px; color:var(--ink-3);
+    text-align:right; line-height:1;
+  }
+
+  .duo{display:grid; gap:9px; margin-top:16px;}
+  .duo .card{
+    border:1px solid var(--line); border-radius:12px;
+    padding:12px 13px; background:#fffdf7;
+  }
+  .duo .card.warm{background:#fdf5ea; border-color:rgba(182,138,66,.32);}
+  .duo .k{
+    font-family:'Bodoni Moda', serif; font-size:9px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--green-2);
+  }
+  .duo .card .k{color:var(--wine-2);}
+  .duo .v{
+    font-family:'Hahmlet', 'Jua', serif; font-size:15px; font-weight:700;
+    margin:3px 0 3px; color:var(--ink); line-height:1.4;
+  }
+  .duo .why{margin:0; font-size:12px; line-height:1.62; color:var(--ink-2);}
+
+  .alts{margin-top:20px;}
+  .alts-title{
+    font-family:'Bodoni Moda', serif; font-size:9.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold); margin:0 0 8px;
+  }
+  .alt{
+    display:flex; align-items:center; gap:11px;
+    border:1px solid var(--line); border-radius:12px;
+    background:#fffdf7; padding:10px 12px; margin-top:8px;
+  }
+  .alt-ico{
+    flex:0 0 auto; width:46px; height:46px; border-radius:10px;
+    display:grid; place-items:center; background:#fbf1e3;
+  }
+  .alt-ico svg{width:42px; height:42px; display:block;}
+  .alt-body{min-width:0;}
+  .alt-k{
+    font-family:'Bodoni Moda', serif; font-size:8.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--gold); line-height:1.4;
+  }
+  .alt-name{
+    font-family:'Hahmlet', 'Jua', serif; font-size:14.5px; font-weight:700;
+    color:var(--ink); line-height:1.36;
+  }
+  .alt-spec{font-size:10.5px; color:var(--ink-3); margin-top:1px; line-height:1.45;}
+  .alt-why{font-size:11.5px; color:var(--ink-2); margin-top:3px; line-height:1.5;}
+
+  .quote{
+    position:relative;
+    margin:20px 0 4px; padding:0 14px;
+    text-align:center;
+    font-family:'Hahmlet', serif; font-size:14.5px; color:var(--wine);
+    line-height:1.6;
+  }
+  .quote::before, .quote::after{
+    content:""; display:block; width:26px; height:1px; margin:0 auto 8px;
+    background:rgba(182,138,66,.6);
+  }
+  .quote::after{margin:8px auto 0;}
+
+  .receipt{
+    margin-top:20px;
+    background:#fffdf6;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px 11px;
+    user-select:text; -webkit-user-select:text;
+  }
+  .receipt pre{
+    margin:0;
+    font-family:'Pretendard', -apple-system, sans-serif;
+    font-size:12px; line-height:1.78; color:var(--ink-2);
+    white-space:pre-wrap; word-break:break-word;
+  }
+  .copy-row{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .copy-btn{
+    flex:1; cursor:pointer; font-family:inherit;
+    font-size:12.5px; font-weight:600; color:var(--wine);
+    background:#fdf2ef; border:1px solid rgba(122,63,29,.28);
+    border-radius:9px; padding:9px 10px;
+    transition:background .16s ease;
+  }
+  .copy-btn:active{background:#f9e6e2;}
+  .copy-btn.primary{background:var(--wine); color:#fdf6ec; border-color:var(--wine);}
+  .hint{font-size:10.5px; color:var(--ink-3); white-space:nowrap;}
+
+  .res-actions{margin-top:14px;}
+  .share-tip{text-align:center; font-size:11px; color:var(--ink-3); margin:10px 0 0;}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:18px; padding-top:12px;
+    border-top:1px solid var(--line);
+    font-size:10.5px; line-height:1.7; color:var(--ink-3);
+    text-align:center; letter-spacing:.01em;
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(122,63,29,.3);}
+  .foot a:hover{color:var(--wine);}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    background:rgba(51,35,29,.94); color:#fdf6ec;
+    font-size:12.5px; padding:9px 16px; border-radius:99px;
+    opacity:0; pointer-events:none;
+    transition:opacity .24s ease, transform .24s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  /* ---------- wide ---------- */
+  @media (min-width: 700px){
+    html[data-wide] body{padding-top:34px; padding-bottom:44px;}
+    html[data-wide] .page{max-width:520px;}
+    html[data-wide] .inner{padding:26px 28px 30px;}
+    html[data-wide] .title{font-size:33px;}
+    html[data-wide] .duo{grid-template-columns:1fr 1fr;}
+    html[data-wide] .opts{gap:9px;}
+  }
+  @media (min-width: 420px){
+    .duo{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (prefers-color-scheme: dark){
+    body{
+      background:
+        radial-gradient(110% 50% at 50% -10%, #3a2a22 0%, rgba(58,42,34,0) 60%),
+        repeating-linear-gradient(135deg, rgba(255,235,210,.02) 0 2px, rgba(255,235,210,0) 2px 10px),
+        #17110e;
+    }
+    .sheet{box-shadow:0 24px 50px -28px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.5);}
+    .foot, .hint, .eyebrow{color:#8a7464;}
+  }
+
+  /* ---------- site nav / ad slot / recommendations ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:-4px 0 14px; padding-bottom:10px;
+    border-bottom:1px dashed rgba(122,63,29,.18);
+  }
+  .sitenav a{
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:12px; color:var(--ink-2); text-decoration:none;
+    padding:3px 0;
+  }
+  .sitenav a:hover{color:var(--wine);}
+  .sitenav .brand{
+    font-family:'Bodoni Moda', 'Times New Roman', serif;
+    font-size:9px; letter-spacing:.22em; color:var(--ink-3);
+  }
+  .adslot{
+    position:relative; margin:16px 0 4px; padding:15px 12px 14px;
+    border:1.5px dashed rgba(122,63,29,.3); border-radius:10px;
+    background:repeating-linear-gradient(45deg, rgba(122,63,29,.035) 0 6px, rgba(122,63,29,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot[hidden]{display:none;}
+  .adslot .ad-tag{
+    position:absolute; top:-8px; left:11px;
+    padding:0 5px; border-radius:3px;
+    background:var(--paper); border:1px solid rgba(122,63,29,.26);
+    font-family:'Bodoni Moda', serif; font-size:9px; letter-spacing:.2em;
+    color:var(--wine); line-height:1.5;
+  }
+  .adslot .ad-txt{font-size:11px; color:var(--ink-3); letter-spacing:.01em;}
+  .recs{margin-top:22px;}
+  .recs-title{
+    font-family:'Bodoni Moda', serif; font-size:9.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--gold);
+    text-align:center; margin-bottom:9px;
+  }
+  .recs-grid{display:grid; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:12px;
+    background:#fffdf7; padding:11px 12px;
+    text-decoration:none; color:var(--ink);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .rec:active{transform:scale(.99);}
+  .rec-ico{
+    flex:0 0 auto; width:36px; height:36px; border-radius:9px;
+    display:grid; place-items:center; background:#fdf2ef;
+  }
+  .rec-ico svg{width:23px; height:23px; display:block;}
+  .rec-body{display:flex; flex-direction:column; min-width:0;}
+  .rec-body b{font-size:12.5px; font-weight:700; line-height:1.38; color:var(--ink); word-break:keep-all;}
+  .rec-body span{font-size:10.5px; color:var(--ink-3); margin-top:2px; line-height:1.45;}
+  .rec-arrow{margin-left:auto; color:var(--wine); font-size:14px; flex:0 0 auto;}
+  @media (min-width: 420px){
+    .recs-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important;}
+  }
+</style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/whiskey-match.html">
+</head>
+<body>
+
+<!-- ============ illustration sprites ============ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+  <defs>
+    <symbol id="w-bourbon" viewBox="0 0 160 160">
+      <ellipse cx="80" cy="141" rx="48" ry="6.5" fill="#3a2418" opacity="0.10"/>
+      <path d="M114 96 h28 l-2.6 30 c-.3 4 -3.4 6.5 -7.4 6.5 h-8 c-4 0 -7.1 -2.5 -7.4 -6.5z" fill="#fffdf6" fill-opacity=".55" stroke="#bfa578" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116.6 111 h22.8 l-1.8 15 c-.2 2.6 -2.3 4.2 -4.8 4.2 h-9.6 c-2.5 0 -4.6 -1.6 -4.8 -4.2z" fill="#c97a28" opacity=".9"/>
+      <rect x="120" y="114" width="8" height="7" rx="1.5" fill="#fff" opacity=".38" transform="rotate(-14 124 118)"/>
+      <rect x="69" y="15" width="22" height="10" rx="2.5" fill="#4a2f1d"/>
+      <path d="M72 25 h16 v17 c0 6 20 13 20 30 v50 c0 9 -7 14 -15 14 h-26 c-8 0 -15 -5 -15 -14 v-50 c0 -17 20 -24 20 -30z" fill="#f7ecd2" stroke="#bfa578" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M56 68 h48 v54 c0 8 -5 13 -13 13 h-22 c-8 0 -13 -5 -13 -13z" fill="#c97a28"/>
+      <path d="M59 76 v50" stroke="#fff" stroke-width="2.6" opacity=".3" stroke-linecap="round"/>
+      <rect x="60" y="82" width="40" height="28" rx="3" fill="#fdf8ec" stroke="#c9b083" stroke-width="1"/>
+      <rect x="60" y="82" width="40" height="4" rx="2" fill="#a85b1c"/>
+      <path d="M80 92 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#b68a42"/>
+      <path d="M68 105 h24" stroke="#cdb690" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="w-sherry" viewBox="0 0 160 160">
+      <ellipse cx="80" cy="141" rx="48" ry="6.5" fill="#3a2418" opacity="0.10"/>
+      <path d="M114 96 h28 l-2.6 30 c-.3 4 -3.4 6.5 -7.4 6.5 h-8 c-4 0 -7.1 -2.5 -7.4 -6.5z" fill="#fffdf6" fill-opacity=".55" stroke="#bfa578" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116.6 111 h22.8 l-1.8 15 c-.2 2.6 -2.3 4.2 -4.8 4.2 h-9.6 c-2.5 0 -4.6 -1.6 -4.8 -4.2z" fill="#7e3118" opacity=".92"/>
+      <rect x="120" y="114" width="8" height="7" rx="1.5" fill="#fff" opacity=".3" transform="rotate(-14 124 118)"/>
+      <rect x="69" y="15" width="22" height="10" rx="2.5" fill="#3a2316"/>
+      <path d="M72 25 h16 v17 c0 6 20 13 20 30 v50 c0 9 -7 14 -15 14 h-26 c-8 0 -15 -5 -15 -14 v-50 c0 -17 20 -24 20 -30z" fill="#f4e6cb" stroke="#b99c6e" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M56 68 h48 v54 c0 8 -5 13 -13 13 h-22 c-8 0 -13 -5 -13 -13z" fill="#7e3118"/>
+      <path d="M59 76 v50" stroke="#fff" stroke-width="2.6" opacity=".22" stroke-linecap="round"/>
+      <rect x="60" y="82" width="40" height="28" rx="3" fill="#fbf3e2" stroke="#c0a375" stroke-width="1"/>
+      <rect x="60" y="82" width="40" height="4" rx="2" fill="#5e2110"/>
+      <path d="M80 92 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#b68a42"/>
+      <path d="M68 105 h24" stroke="#c9b083" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="52" cy="60" r="2" fill="#7e3118" opacity=".5"/>
+      <circle cx="109" cy="58" r="1.6" fill="#7e3118" opacity=".45"/>
+    </symbol>
+
+    <symbol id="w-speyside" viewBox="0 0 160 160">
+      <ellipse cx="80" cy="141" rx="48" ry="6.5" fill="#3a2418" opacity="0.10"/>
+      <path d="M114 96 h28 l-2.6 30 c-.3 4 -3.4 6.5 -7.4 6.5 h-8 c-4 0 -7.1 -2.5 -7.4 -6.5z" fill="#fffdf6" fill-opacity=".55" stroke="#bfa578" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116.6 111 h22.8 l-1.8 15 c-.2 2.6 -2.3 4.2 -4.8 4.2 h-9.6 c-2.5 0 -4.6 -1.6 -4.8 -4.2z" fill="#d9a23c" opacity=".9"/>
+      <rect x="120" y="114" width="8" height="7" rx="1.5" fill="#fff" opacity=".4" transform="rotate(-14 124 118)"/>
+      <rect x="69" y="15" width="22" height="10" rx="2.5" fill="#5a3c1c"/>
+      <path d="M72 25 h16 v17 c0 6 20 13 20 30 v50 c0 9 -7 14 -15 14 h-26 c-8 0 -15 -5 -15 -14 v-50 c0 -17 20 -24 20 -30z" fill="#f8efd8" stroke="#c3aa7c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M56 68 h48 v54 c0 8 -5 13 -13 13 h-22 c-8 0 -13 -5 -13 -13z" fill="#d9a23c"/>
+      <path d="M59 76 v50" stroke="#fff" stroke-width="2.6" opacity=".38" stroke-linecap="round"/>
+      <rect x="60" y="82" width="40" height="28" rx="3" fill="#fdf8ec" stroke="#c9b083" stroke-width="1"/>
+      <rect x="60" y="82" width="40" height="4" rx="2" fill="#a9761e"/>
+      <path d="M80 92 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#b68a42"/>
+      <path d="M68 105 h24" stroke="#cdb690" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M46 52 l1.3 3.2 3.2 1.3 -3.2 1.3 -1.3 3.2 -1.3 -3.2 -3.2 -1.3 3.2 -1.3z" fill="#c9a05a" opacity=".8"/>
+    </symbol>
+
+    <symbol id="w-peaty" viewBox="0 0 160 160">
+      <ellipse cx="80" cy="141" rx="48" ry="6.5" fill="#3a2418" opacity="0.10"/>
+      <g fill="none" stroke="#8e957f" stroke-width="1.6" stroke-linecap="round" opacity=".7">
+        <path d="M124 88 c-4 -6 4 -10 0 -16"/>
+        <path d="M132 86 c-3 -5 3 -8 0 -13"/>
+      </g>
+      <path d="M114 96 h28 l-2.6 30 c-.3 4 -3.4 6.5 -7.4 6.5 h-8 c-4 0 -7.1 -2.5 -7.4 -6.5z" fill="#fffdf6" fill-opacity=".55" stroke="#bfa578" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116.6 111 h22.8 l-1.8 15 c-.2 2.6 -2.3 4.2 -4.8 4.2 h-9.6 c-2.5 0 -4.6 -1.6 -4.8 -4.2z" fill="#a97832" opacity=".9"/>
+      <rect x="120" y="114" width="8" height="7" rx="1.5" fill="#fff" opacity=".32" transform="rotate(-14 124 118)"/>
+      <rect x="69" y="15" width="22" height="10" rx="2.5" fill="#3f3a2c"/>
+      <path d="M72 25 h16 v17 c0 6 20 13 20 30 v50 c0 9 -7 14 -15 14 h-26 c-8 0 -15 -5 -15 -14 v-50 c0 -17 20 -24 20 -30z" fill="#f2ead8" stroke="#b3a888" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M56 68 h48 v54 c0 8 -5 13 -13 13 h-22 c-8 0 -13 -5 -13 -13z" fill="#a97832"/>
+      <path d="M59 76 v50" stroke="#fff" stroke-width="2.6" opacity=".26" stroke-linecap="round"/>
+      <rect x="60" y="82" width="40" height="28" rx="3" fill="#faf4e6" stroke="#c2b18c" stroke-width="1"/>
+      <rect x="60" y="82" width="40" height="4" rx="2" fill="#4f5a45"/>
+      <path d="M80 92 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#b68a42"/>
+      <path d="M68 105 h24" stroke="#cdb690" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M44 64 c-3 -5 3 -8 0 -13" fill="none" stroke="#8e957f" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+
+    <symbol id="w-smooth" viewBox="0 0 160 160">
+      <ellipse cx="80" cy="141" rx="48" ry="6.5" fill="#3a2418" opacity="0.10"/>
+      <path d="M114 96 h28 l-2.6 30 c-.3 4 -3.4 6.5 -7.4 6.5 h-8 c-4 0 -7.1 -2.5 -7.4 -6.5z" fill="#fffdf6" fill-opacity=".55" stroke="#bfa578" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116.6 111 h22.8 l-1.8 15 c-.2 2.6 -2.3 4.2 -4.8 4.2 h-9.6 c-2.5 0 -4.6 -1.6 -4.8 -4.2z" fill="#e2b45c" opacity=".9"/>
+      <rect x="120" y="114" width="8" height="7" rx="1.5" fill="#fff" opacity=".42" transform="rotate(-14 124 118)"/>
+      <rect x="69" y="15" width="22" height="10" rx="2.5" fill="#5b4423"/>
+      <path d="M72 25 h16 v17 c0 6 20 13 20 30 v50 c0 9 -7 14 -15 14 h-26 c-8 0 -15 -5 -15 -14 v-50 c0 -17 20 -24 20 -30z" fill="#f8f0dc" stroke="#c6b085" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M56 68 h48 v54 c0 8 -5 13 -13 13 h-22 c-8 0 -13 -5 -13 -13z" fill="#e2b45c"/>
+      <path d="M59 76 v50" stroke="#fff" stroke-width="2.6" opacity=".42" stroke-linecap="round"/>
+      <rect x="60" y="82" width="40" height="28" rx="3" fill="#fdf9ef" stroke="#c9b083" stroke-width="1"/>
+      <rect x="60" y="82" width="40" height="4" rx="2" fill="#b98a2c"/>
+      <path d="M80 92 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z" fill="#b68a42"/>
+      <path d="M68 105 h24" stroke="#cdb690" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="grain" viewBox="0 0 48 24">
+      <g fill="#3f6b46">
+        <path d="M24 12 C20 6 14 4 8 5 C11 9 16 12 24 12 Z"/>
+        <path d="M24 12 C28 6 34 4 40 5 C37 9 32 12 24 12 Z"/>
+        <path d="M24 12 C24 6 27 2 33 1 C33 6 30 10 24 12 Z" opacity="0.85"/>
+      </g>
+      <g fill="#c9952f">
+        <circle cx="18" cy="16" r="2.4"/><circle cx="24" cy="18" r="2.4"/><circle cx="30" cy="16" r="2.4"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <header class="masthead">
+        <span class="eyebrow">Whiskey Edition &middot; No.08</span>
+        <span class="seal">08</span>
+      </header>
+
+      <!-- ================= START ================= -->
+      <section class="screen on" id="screen-start">
+        <h1 class="title"><span class="l1">나만의</span><span class="l2">위스키 바텐더</span>추천 테스트</h1>
+        <p class="lede">30초 만에 찾아 주는<br>내 취향에 딱 맞는 <b>실제 위스키 한 병</b></p>
+
+        <div class="hero">
+          <span class="ring" aria-hidden="true"></span>
+          <svg class="sprig l" viewBox="0 0 48 24" aria-hidden="true"><use href="#grain"/></svg>
+          <svg class="sprig r" viewBox="0 0 48 24" aria-hidden="true"><use href="#grain"/></svg>
+          <svg class="dessert" viewBox="0 0 160 160" role="img" aria-label="위스키 병과 잔 일러스트">
+            <use href="#w-bourbon" x="-22" y="-30" width="204" height="204"/>
+          </svg>
+        </div>
+
+        <div class="facts">
+          <span>총 6문항</span><i></i><span>약 30초</span><i></i><span>실제 위스키 32종</span>
+        </div>
+
+        <button class="btn" id="startBtn" type="button">테스트 시작하기</button>
+        <button class="again" id="lastBtn" type="button" hidden></button>
+
+        <!-- ===== 시작 화면 하단 AD 배너 자리 ===== -->
+        <div class="adslot" id="startAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">시작 화면 하단 광고 영역 · Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="screen" id="screen-quiz">
+        <div class="quiz-top">
+          <button class="back" id="backBtn" type="button" aria-label="이전 문항">
+            <span aria-hidden="true">‹</span> 이전
+          </button>
+          <span class="stepno" id="stepNo">Q 01 / 06</span>
+        </div>
+        <div class="track"><div class="fill" id="fill"></div></div>
+
+        <div class="q-wrap">
+          <!-- ② 2~3번 문항 광고 자리 -->
+          <div class="adslot" id="quizAdA" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 · Google AdSense 배너가 들어갈 자리</span>
+            <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+          </div>
+          <!-- ③ 5~6번 문항 광고 자리 -->
+          <div class="adslot" id="quizAdB" hidden>
+            <span class="ad-tag">AD</span>
+            <span class="ad-txt">광고 영역 · Google AdSense 배너가 들어갈 자리</span>
+            <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="q-label" id="qLabel">QUESTION 01</div>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="opts" id="opts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-head">
+          <div class="res-ill">
+            <svg class="dessert" viewBox="0 0 160 160" id="resIll" role="img" aria-label="추천 위스키 일러스트">
+              <use href="#w-bourbon" id="resUse" x="-20" y="-26" width="200" height="200"/>
+            </svg>
+          </div>
+          <div class="res-kicker">Your Whiskey Match</div>
+          <div class="res-brand" id="resBrand"></div>
+          <h2 class="res-name" id="resName"></h2>
+          <div class="res-en" id="resEn"></div>
+          <div class="res-type" id="resType"></div>
+
+          <div class="specs">
+            <div class="spec"><span>Age</span><b id="resAge">-</b></div>
+            <div class="spec"><span>ABV</span><b id="resAbv">-</b></div>
+            <div class="spec"><span>Origin</span><b class="sm" id="resOrigin">-</b></div>
+          </div>
+
+          <div class="match">취향 일치도 <b id="resMatch">94</b>%</div>
+          <div class="taste-chips" id="resChips"></div>
+        </div>
+
+        <!-- ===== 결과 상단 AD 배너 자리 ===== -->
+        <div class="adslot" id="resultTopAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">결과 상단 광고 영역 · Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="blocks">
+          <div class="block"><h3>Why This Bottle</h3><p id="resWhy"></p></div>
+          <div class="block"><h3>Tasting Notes</h3><p id="resNotes"></p></div>
+          <div class="block"><h3>Price in Korea</h3><p class="price" id="resPrice"></p></div>
+        </div>
+
+        <div class="panel" aria-label="맛 프로필 게이지">
+          <h3>Flavor Gauge</h3>
+          <div class="gauge-row">
+            <span class="gauge-k">달콤함</span>
+            <span class="gauge-track"><span class="gauge-fill" id="gSweet"></span></span>
+            <span class="gauge-v" id="vSweet">0</span>
+          </div>
+          <div class="gauge-row">
+            <span class="gauge-k">피트</span>
+            <span class="gauge-track"><span class="gauge-fill" id="gPeat"></span></span>
+            <span class="gauge-v" id="vPeat">0</span>
+          </div>
+          <div class="gauge-row">
+            <span class="gauge-k">스파이시</span>
+            <span class="gauge-track"><span class="gauge-fill" id="gSpicy"></span></span>
+            <span class="gauge-v" id="vSpicy">0</span>
+          </div>
+          <div class="gauge-row">
+            <span class="gauge-k">바디감</span>
+            <span class="gauge-track"><span class="gauge-fill" id="gBody"></span></span>
+            <span class="gauge-v" id="vBody">0</span>
+          </div>
+        </div>
+
+        <div class="duo">
+          <div class="card">
+            <div class="k">Best Way to Drink</div>
+            <div class="v" id="resServeBest"></div>
+            <p class="why" id="resServeTip"></p>
+          </div>
+          <div class="card warm">
+            <div class="k">Food Pairing</div>
+            <div class="v" id="resFoodBest"></div>
+            <p class="why" id="resFoodTip"></p>
+          </div>
+        </div>
+
+        <div class="alts" aria-label="대안 위스키 추천">
+          <h3 class="alts-title" id="altTitle">이런 한 병도 잘 맞아요</h3>
+          <div class="alt-list" id="altList" style="display:flex;flex-direction:column;gap:10px"></div>
+        </div>
+
+        <p class="quote" id="resQuote"></p>
+
+        <div class="receipt">
+          <pre id="resSummary"></pre>
+          <div class="copy-row">
+            <button class="copy-btn" id="copyBtn" type="button">결과 복사하기</button>
+            <button class="copy-btn primary" id="shareBtn" type="button">공유하기</button>
+          </div>
+        </div>
+
+        <div class="res-actions">
+          <button class="btn ghost" id="retryBtn" type="button">다시 하기</button>
+          <p class="share-tip">결과를 복사해 카톡·스레드·인스타에 공유해 보세요.</p>
+        </div>
+
+        <div class="adslot" id="resultAd">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 · Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="saju-2027.html">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="16" rx="2.5" fill="#f3dcab" stroke="#b68a42" stroke-width="1.4"/><path d="M9 10h6M9 13.5h6M9 17h3.5" stroke="#7a3f1d" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="rec-body">
+                <b>2027 사주·오행 신년운세</b>
+                <span>사주팔자와 오행 밸런스, 2027 정미년 운세 · 1분</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="xmas-dessert.html">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="19" rx="8" ry="2.2" fill="#fdf8ec" stroke="#b68a42" stroke-width="1.3"/><path d="M5.5 10.5 v5 c0 2 2.9 3.4 6.5 3.4 s6.5 -1.4 6.5 -3.4 v-5z" fill="#fcf4e3" stroke="#b68a42" stroke-width="1.3"/><path d="M12 7 c-.8 -1.6 -3.2 -1.2 -3.2 .6 0 1.5 3.2 3.6 3.2 3.6 s3.2 -2.1 3.2 -3.6 c0 -1.8 -2.4 -2.2 -3.2 -.6z" fill="#a63247"/></svg>
+              </span>
+              <span class="rec-body">
+                <b>나와 찰떡인 크리스마스 디저트 테스트</b>
+                <span>연말 소비·휴식 스타일과 닮은 디저트 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="travel-dna.html">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="#e8f0ea" stroke="#2f6b4f" stroke-width="1.4"/><path d="M3.8 12h16.4M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6 -2.6 14.4 0 17" stroke="#2f6b4f" stroke-width="1.2"/></svg>
+              </span>
+              <span class="rec-body">
+                <b>2027 나와 찰떡인 여행지 DNA 테스트</b>
+                <span>내 여행 성향과 어울리는 여행지 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="spending-type.html">
+              <span class="rec-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z" fill="#ffffff" stroke="#2f6b4f" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8h6M9 11.5h6M9 15h3.5" stroke="#2f6b4f" stroke-width="1.4" stroke-linecap="round"/></svg>
+              </span>
+              <span class="rec-body">
+                <b>내 소비·텅장 방어 유형 테스트</b>
+                <span>무지출 챌린저부터 충동 장바구니러까지 · 30초</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz gz-light" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">나만의 위스키 바텐더 추천 테스트 — 이 테스트 안내</h2>
+  <p>어떤 향·단맛·피트·마시는 법·안주·예산을 6문항으로 고르면 32종의 위스키 중 내 취향에 가장 가까운 한 병과 마시는 법, 안주 페어링을 추천해 주는 테스트예요.</p>
+  <p>결과에는 취향 일치도, 향미·도수·가격대, 맛 프로필 게이지와 대안 위스키 5종이 담겨요.</p>
+  <p class="gz-extra-text">위스키 추천은 실제 국내에서 유통되는 제품을 바탕으로 향·단맛·피트·바디 점수를 계산해요. 도수와 숙성 연수는 제품 정보이며, 가격은 판매처·시즌에 따라 달라질 수 있어요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>버번·셰리·스페이사이드·피트·부드러운 스타일 중 취향에 가까운 원액을 찾아요.</li><li>가격은 2026년 12월 국내 판매처 시세 기준 대략값이에요.</li><li>음주는 만 19세 이상부터, 과음은 금물이에요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>위스키를 처음 마셔요.</dt><dd>피트가 적고 달콤·부드러운 스타일을 골라 보세요.</dd><dt>추천은 어떤 기준인가요?</dt><dd>향·단맛·피트·도수·안주·예산 점수를 합산해요.</dd><dt>가격이 실제와 다른데요?</dt><dd>판매처·시즌에 따라 달라질 수 있어요.</dd></dl>
+  <div class="gz-links"><a href="guides/whiskey-beginner-guide.html">📖 위스키 입문 가이드: 싱글몰트·블렌디드·버번 차이와 마시는 법 <span>가이드 읽기</span></a><a href="guides/wine-beginner-guide.html">📖 와인 입문자를 위한 품종·바디감·산도 선택 가이드 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> · 점선 박스는 광고가 들어갈 자리<br>
+        <a href="index.html">전체 테스트</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="guides/index.html">가이드</a> · <a href="terms.html">이용약관</a><br>
+        음주는 만 19세 이상부터, 과음은 금물이에요. 가격은 2026년 12월 국내 시세 기준이에요.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- whiskey database ----------------
+     모든 제품은 웹 검색(2026년 12월 국내 판매처 시세·상품 정보)으로 확인한 실제 제품입니다.
+     가격은 판매처·시즌에 따라 달라질 수 있어 대략적인 가격대로 표기했어요. */
+  var WHISKEYS = [
+    {
+      id: "buffalo",
+      style: "bourbon",
+      brand: "버팔로 트레이스",
+      name: "버팔로 트레이스",
+      en: "Buffalo Trace Kentucky Straight Bourbon Whisky",
+      age: "NAS",
+      abv: "45%",
+      origin: "미국",
+      region: "미국 켄터키",
+      type: "켄터키 스트레이트 버번",
+      price: "약 3.6~4.5만 원대 (750ml)",
+      tier: 1,
+      sweet: 72, peat: 0, spicy: 45, body: 55,
+      serve: ["rocks", "neat", "highball"],
+      serveTip: "얼음을 살짝 띄운 온더락에서 바닐라·오크 향이 또렷해져요. 니트로도 충분히 부드럽고, 하이볼로 즐겨도 가볍지 않아요.",
+      food: ["cheese", "chocolate", "bbq"],
+      foodTip: "체다·고다 같은 치즈나 다크초콜릿 한 조각과 잘 어울려요. 바비큐·육포 같은 짭조름한 안주에도 무난해요.",
+      notes: "바닐라 · 민트 · 토피 · 오크. 달콤함 뒤에 민트처럼 산뜻한 호밀 스파이스와 오크 여운이 길게 남아요.",
+      why: "달콤한 바닐라·캐러멜에 민트처럼 산뜻한 호밀 스파이스가 얹힌 버번 입문의 정석. 45%라는 넉넉한 도수지만 질감이 부드러워 첫 버번으로도 부담이 없어요.",
+      quote: "첫 버번은, 이 한 잔으로 충분해요.",
+      altWhy: "버번 입문·가성비의 표준"
+    },
+    {
+      id: "makers",
+      style: "bourbon",
+      brand: "메이커스 마크",
+      name: "메이커스 마크",
+      en: "Maker's Mark Kentucky Straight Bourbon Whisky",
+      age: "NAS",
+      abv: "45%",
+      origin: "미국",
+      region: "미국 켄터키",
+      type: "휘티드 버번 (윈터 밀)",
+      price: "약 3.5~4.3만 원대 (700~750ml)",
+      tier: 1,
+      sweet: 78, peat: 0, spicy: 28, body: 50,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트로 천천히 음미하면 크리미한 질감이 살아나요. 온더락도 좋고, 진저에일 하이볼로도 달콤함이 잘 살아있어요.",
+      food: ["chocolate", "cheese", "bbq"],
+      foodTip: "다크초콜릿·견과류와 만나면 달콤함이 디저트처럼 겹쳐요. 고소한 치즈나 달콤짭짤한 육포에도 잘 어울려요.",
+      notes: "메이플 시럽 · 바닐라 · 카라멜 · 구운 빵. 호밀의 알싸함 대신 밀 특유의 둥근 단맛과 크리미한 질감이 중심이에요.",
+      why: "호밀 대신 겨울 밀을 써서 버번 특유의 거친 스파이스함을 덜어낸 휘티드 버번. 메이플 시럽과 바닐라처럼 둥근 단맛이 좋아 '달달·부드러움' 취향에 잘 맞아요.",
+      quote: "달콤함도, 당당하게 위스키니까.",
+      altWhy: "달콤·부드러운 휘티드 버번"
+    },
+    {
+      id: "woodford",
+      style: "bourbon",
+      brand: "우드포드 리저브",
+      name: "우드포드 리저브",
+      en: "Woodford Reserve Distiller's Select Kentucky Straight Bourbon Whiskey",
+      age: "NAS",
+      abv: "43.2%",
+      origin: "미국",
+      region: "미국 켄터키",
+      type: "켄터키 스트레이트 버번",
+      price: "약 5.7~7.5만 원대 (700~750ml)",
+      tier: 2,
+      sweet: 66, peat: 0, spicy: 52, body: 62,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트 한 모금 후 물 몇 방울을 떨어뜨리면 카라멜·과일 향이 활짝 열려요. 온더락으로도 훌륭하고 하이볼도 잘 어울려요.",
+      food: ["cheese", "chocolate", "bbq"],
+      foodTip: "숙성 치즈·샤퀴테리와 클래식한 궁합이에요. 다크초콜릿이나 살짝 매콤한 육포에도 잘 맞아요.",
+      notes: "카라멜 · 바닐라 · 말린 과일 · 오크 스파이스. 버번의 달콤함에 과일과 스파이스가 한 겹 더해져요.",
+      why: "버번의 달콤함에 말린 과일과 오크 스파이스가 한 겹 더 얹힌 버전. 도수가 43.2%로 낮아 니트에서도 자극이 적고, 밸런스형 입맛에 가장 안정적으로 맞아요.",
+      quote: "오늘의 기분에 딱 맞는, 균형 잡힌 한 잔.",
+      altWhy: "밸런스 좋은 데일리 버번"
+    },
+    {
+      id: "turkey101",
+      style: "bourbon",
+      brand: "와일드 터키",
+      name: "와일드 터키 101",
+      en: "Wild Turkey 101 Kentucky Straight Bourbon Whiskey",
+      age: "NAS",
+      abv: "50.5%",
+      origin: "미국",
+      region: "미국 켄터키",
+      type: "켄터키 스트레이트 버번 (1L)",
+      price: "약 3.8~4.9만 원대 (1L)",
+      tier: 1,
+      sweet: 58, peat: 0, spicy: 68, body: 68,
+      serve: ["rocks", "highball", "neat"],
+      serveTip: "도수가 높아 온더락이나 하이볼에서 스파이스가 둥글게 열려요. 니트로 마실 땐 물을 조금 곁들여 보세요.",
+      food: ["bbq", "cheese", "chocolate"],
+      foodTip: "바비큐·육포·짭짤한 안주와 잘 어울려요. 고소한 치즈나 달콤한 다크초콜릿도 좋아요.",
+      notes: "바닐라 · 카라멜 · 오크 · 흑후추. 50.5%의 힘 있는 도수와 호밀의 알싸한 스파이스가 또렷해요.",
+      why: "50.5%의 높은 도수와 호밀의 알싸한 스파이스, 바닐라·카라멜의 단맛이 힘 있게 맞붙는 버번. '드라이·스파이시'하면서 달콤한 버번을 원할 때 가장 만족스러운 선택이에요.",
+      quote: "조금 센 친구가, 더 오래 기억돼요.",
+      altWhy: "도수 높은 스파이시 버번"
+    },
+    {
+      id: "glenfiddich12",
+      style: "speyside",
+      brand: "글렌피딕",
+      name: "글렌피딕 12년",
+      en: "Glenfiddich 12 Year Old Single Malt Scotch Whisky",
+      age: "12년",
+      abv: "40%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 스페이사이드",
+      type: "싱글몰트 스카치",
+      price: "약 7.2~7.5만 원대 (700ml)",
+      tier: 2,
+      sweet: 68, peat: 5, spicy: 22, body: 45,
+      serve: ["neat", "highball", "rocks"],
+      serveTip: "니트로 과일·꿀 향을 먼저 맡고, 하이볼로도 탄산과 만나 산뜻하게 즐기기 좋아요. 온더락은 향을 차분하게 눌러줘요.",
+      food: ["chocolate", "cheese", "none"],
+      foodTip: "화이트초콜릿·견과류나 부드러운 치즈와 잘 어울려요. 안주 없이 향만 음미해도 좋은 한 병.",
+      notes: "서양배 · 버터스카치 · 크림 · 오크. 산뜻한 배 향에 부드러운 단맛이 길게 이어져요.",
+      why: "배·사과 같은 산뜻한 과일 향에 버터스카치와 크림의 부드러움이 겹치는 스페이사이드의 교과서. 첫 싱글몰트로도, 하이볼 베이스로도 두루 무난해요.",
+      quote: "처음 마시는 싱글몰트로, 가장 안전한 선택.",
+      altWhy: "스페이사이드 입문의 교과서"
+    },
+    {
+      id: "glenmorangie10",
+      style: "speyside",
+      brand: "글렌모렌지",
+      name: "글렌모렌지 오리지널 10년",
+      en: "Glenmorangie The Original 10 Years Old Highland Single Malt Scotch Whisky",
+      age: "10년",
+      abv: "40%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 하이랜드",
+      type: "싱글몰트 스카치",
+      price: "약 6.8~6.9만 원대 (700ml)",
+      tier: 2,
+      sweet: 64, peat: 5, spicy: 25, body: 45,
+      serve: ["neat", "highball", "rocks"],
+      serveTip: "니트로 시트러스 향을 확인하고, 하이볼에 레몬 필을 살짝 더하면 상쾌함이 배가 돼요.",
+      food: ["cheese", "none", "chocolate"],
+      foodTip: "크래커에 올린 연한 치즈나 말린 과일과 잘 어울려요. 안주 없이 향을 천천히 맡아도 좋아요.",
+      notes: "오렌지 · 복숭아 · 꿀 · 바닐라. 밝은 과일 향과 꿀이 깔끔하게 이어져요.",
+      why: "오렌지와 복숭아 같은 밝은 과일 향, 꿀과 바닐라의 단맛이 깔끔하게 이어지는 하이랜드 싱글몰트. 산뜻한 과일·꿀 계열을 좋아한다면 가장 편안하게 다가올 한 병이에요.",
+      quote: "햇살 같은 과일 향, 한 모금에 가득.",
+      altWhy: "산뜻한 시트러스·꿀 스타일"
+    },
+    {
+      id: "balvenie12",
+      style: "speyside",
+      brand: "발베니",
+      name: "발베니 12년 더블우드",
+      en: "The Balvenie DoubleWood 12 Year Old Speyside Single Malt Scotch Whisky",
+      age: "12년",
+      abv: "40%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 스페이사이드",
+      type: "싱글몰트 스카치 (더블 우드)",
+      price: "약 9.5~9.9만 원대 (700ml)",
+      tier: 2,
+      sweet: 74, peat: 5, spicy: 30, body: 52,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트가 가장 좋아요. 온더락에서 꿀·시나몬 향이 둥글게 열리고, 하이볼도 은은하게 즐기기 좋아요.",
+      food: ["chocolate", "cheese", "none"],
+      foodTip: "다크초콜릿·견과류와 특히 좋고, 숙성 치즈나 은은한 샤퀴테리와도 잘 맞아요.",
+      notes: "꿀 · 바닐라 · 시나몬 · 셰리 숙성 과일. 버번 오크에 셰리 캐스크 피니시가 달콤함을 더해요.",
+      why: "버번 오크에서 11년, 올로로소 셰리 캐스크에서 9개월 마무리해 꿀·바닐라에 말린 과일과 시나몬이 스며든 밸런스형. 단맛과 드라이함 사이에서 가장 편안한 중간 지점을 보여줘요.",
+      quote: "꿀처럼 달콤하고, 시나몬처럼 따뜻하게.",
+      altWhy: "꿀·시나몬 밸런스의 정석"
+    },
+    {
+      id: "glendronach12",
+      style: "sherry",
+      brand: "더 글렌드로낙",
+      name: "더 글렌드로낙 12년",
+      en: "The Glendronach 12 Year Old Highland Single Malt Scotch Whisky",
+      age: "12년",
+      abv: "43%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 하이랜드",
+      type: "싱글몰트 스카치 (셰리 캐스크)",
+      price: "약 7.8~8.2만 원대 (700ml)",
+      tier: 2,
+      sweet: 82, peat: 5, spicy: 38, body: 72,
+      serve: ["neat", "rocks"],
+      serveTip: "니트로 셰리의 진한 향을 그대로 즐기고, 온더락에서는 초콜릿 같은 달콤함이 조금 더 또렷해져요. 하이볼은 향을 묻히니 추천하지 않아요.",
+      food: ["chocolate", "cheese", "none"],
+      foodTip: "다크초콜릿·호두·아몬드 같은 견과류와 환상의 궁합. 단단한 숙성 치즈와도 좋아요.",
+      notes: "건포도 · 무화과 · 초콜릿 · 진저브레드. PX·올로로소 셰리 캐스크에서 온 진하고 크리미한 단맛이 가득해요.",
+      why: "PX·올로로소 셰리 캐스크에서 12년 숙성해 건포도, 무화과, 초콜릿, 진저브레드 같은 진한 단맛이 가득한 셰리 캐스크의 대표주자. 43% 도수가 풍미를 촘촘하게 받쳐 줘요.",
+      quote: "건포도 한 알, 초콜릿 한 조각을 닮은 잔.",
+      altWhy: "셰리 캐스크 입문의 정석"
+    },
+    {
+      id: "aberlour12",
+      style: "sherry",
+      brand: "아벨라워",
+      name: "아벨라워 12년",
+      en: "Aberlour 12 Year Old Double Cask Matured Speyside Single Malt Scotch Whisky",
+      age: "12년",
+      abv: "40%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 스페이사이드",
+      type: "싱글몰트 스카치 (더블 캐스크)",
+      price: "약 7.4~7.5만 원대 (700ml)",
+      tier: 2,
+      sweet: 76, peat: 4, spicy: 35, body: 55,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트로 꿀·과일 향을, 온더락에서는 초콜릿 같은 단맛이 또렷해져요. 하이볼도 달콤하게 어울려요.",
+      food: ["chocolate", "cheese", "none"],
+      foodTip: "다크초콜릿·견과류나 부드러운 치즈와 좋아요. 안주 없이 과일 향을 음미해도 좋아요.",
+      notes: "꿀 · 배 · 사과 · 초콜릿 · 시나몬. 아메리칸 오크와 올로로소 셰리 캐스크의 균형이 좋아요.",
+      why: "아메리칸 오크와 올로로소 셰리 캐스크에서 12년 숙성해 꿀·배·사과의 과일 향에 초콜릿과 시나몬이 겹치는 달콤한 싱글몰트. 스페이사이드의 산뜻함과 셰리의 단맛을 동시에 원할 때 좋아요.",
+      quote: "달콤함과 산뜻함 사이, 딱 좋은 자리.",
+      altWhy: "과일 + 셰리 밸런스"
+    },
+    {
+      id: "macallan12",
+      style: "sherry",
+      brand: "맥캘란",
+      name: "맥캘란 12년 셰리 오크",
+      en: "The Macallan Sherry Oak 12 Years Old Speyside Single Malt Scotch Whisky",
+      age: "12년",
+      abv: "40%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 스페이사이드",
+      type: "싱글몰트 스카치 (셰리 오크)",
+      price: "약 11.5~13.5만 원대 (700ml)",
+      tier: 3,
+      sweet: 84, peat: 5, spicy: 40, body: 72,
+      serve: ["neat", "rocks"],
+      serveTip: "니트로 천천히, 또는 큰 얼음 하나를 띄운 온더락으로. 물을 몇 방울 떨어뜨리면 향이 한층 부드러워져요.",
+      food: ["chocolate", "cheese", "none"],
+      foodTip: "다크초콜릿·견과류, 건과일, 숙성 치즈와 최고의 궁합. 안주 없이 향만 음미해도 훌륭해요.",
+      notes: "건조 과일 · 스파이스 · 오크 · 셰리 와인. 올로로소 셰리 시즈닝 오크에서 온 풍성한 단맛과 오크 스파이스가 특징이에요.",
+      why: "올로로소 셰리 시즈닝 유러피안·아메리칸 오크에서 12년 숙성한 셰리 오크의 아이콘. 건조 과일과 셰리 와인의 풍성한 단맛, 오크 스파이스가 특별한 날의 한 잔에 어울려요.",
+      quote: "특별한 날엔, 한 잔에 이름값을 하는 위스키.",
+      altWhy: "특별한 날의 셰리 오크 아이콘"
+    },
+    {
+      id: "talisker10",
+      style: "peaty",
+      brand: "탈리스커",
+      name: "탈리스커 10년",
+      en: "Talisker 10 Year Old Single Malt Scotch Whisky",
+      age: "10년",
+      abv: "45.8%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 스카이섬",
+      type: "아일랜드 싱글몰트 스카치",
+      price: "약 6.7~7.7만 원대 (700ml)",
+      tier: 2,
+      sweet: 42, peat: 55, spicy: 60, body: 68,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트로 후추·바다 향을 즐기고, 온더락에서 스모키함이 살짝 부드러워져요. 하이볼로도 해양적인 훈연이 기분 좋게 남아요.",
+      food: ["cheese", "bbq", "none"],
+      foodTip: "짭조름한 육포·숙성 치즈·샤퀴테리와 잘 맞아요. 훈연 향이 구운 고기나 바비큐와도 어울려요.",
+      notes: "바다 소금 · 후추 · 은은한 훈연 · 말린 과일. 해양적인 소금기와 후추 스파이스가 또렷해요.",
+      why: "바다 바람 같은 소금기와 후추 스파이스, 은은한 훈연이 어우러진 스카이섬 싱글몰트. 피트는 강하지 않은데 스파이시함이 또렷해 '은은한 훈연 + 드라이' 취향에 딱이에요.",
+      quote: "바다 바람 한 줌, 잔 안에 담겨 있어요.",
+      altWhy: "은은한 훈연 + 스파이시"
+    },
+    {
+      id: "laphroaig10",
+      style: "peaty",
+      brand: "라프로익",
+      name: "라프로익 10년",
+      en: "Laphroaig 10 Year Old Islay Single Malt Scotch Whisky",
+      age: "10년",
+      abv: "40%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 아일라",
+      type: "아일라 싱글몰트 스카치 (피트)",
+      price: "약 6.8~9.9만 원대 (700ml)",
+      tier: 2,
+      sweet: 35, peat: 92, spicy: 45, body: 75,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트로 향을 천천히 맡고, 온더락에서 매캐함이 둥글어져요. 하이볼로도 훈연 향이 개성 있게 살아남아요.",
+      food: ["cheese", "bbq", "none"],
+      foodTip: "훈연 향은 육포·구운 고기·숙성 치즈와 잘 어울려요. 짭짤한 안주와 함께하면 바다 향이 더 선명해져요.",
+      notes: "요오드 · 바다 소금 · 강한 스모크 · 감귤. 아일라 피트의 정통 개성을 가장 직관적으로 보여줘요.",
+      why: "요오드·병원 약 같은 향과 바다 소금기, 강렬한 스모크가 한 번에 밀려오는 아일라 피트의 대명사. 40%로 부담 없이 피트의 본질을 경험할 수 있어요.",
+      quote: "호불호가 갈려도, 한 번 마시면 잊히지 않아요.",
+      altWhy: "정통 아일라 피트의 기준"
+    },
+    {
+      id: "ardbeg10",
+      style: "peaty",
+      brand: "아드벡",
+      name: "아드벡 10년",
+      en: "Ardbeg 10 Year Old Islay Single Malt Scotch Whisky",
+      age: "10년",
+      abv: "46%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 아일라",
+      type: "아일라 싱글몰트 스카치 (피트)",
+      price: "약 8.9~12.5만 원대 (700ml)",
+      tier: 2,
+      sweet: 32, peat: 95, spicy: 48, body: 78,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트로 강렬한 훈연을 즐기고, 물 몇 방울로 레몬·라임의 산미를 깨워 보세요. 온더락도 좋아요.",
+      food: ["bbq", "cheese", "none"],
+      foodTip: "훈연 향은 바비큐·육포·그릴드 치즈와 잘 맞아요. 달콤한 다크초콜릿도 의외의 궁합을 보여줘요.",
+      notes: "강렬한 피트 · 에스프레소 · 레몬 · 라임. 비냉각 여과 46%로 풍미가 촘촘하게 살아 있어요.",
+      why: "비냉각 여과 46%로 병입해 강렬한 피트와 에스프레소 같은 쌉싸름함, 레몬·라임의 상큼함이 공존하는 한 병. 진한 피트를 좋아하는 입맛에 가장 직관적으로 맞아요.",
+      quote: "훈연은 강하게, 여운은 산뜻하게.",
+      altWhy: "강렬한 피트 마니아의 기본"
+    },
+    {
+      id: "lagavulin16",
+      style: "peaty",
+      brand: "라가불린",
+      name: "라가불린 16년",
+      en: "Lagavulin 16 Year Old Islay Single Malt Scotch Whisky",
+      age: "16년",
+      abv: "43%",
+      origin: "스코틀랜드",
+      region: "스코틀랜드 아일라",
+      type: "아일라 싱글몰트 스카치 (피트)",
+      price: "약 13.8~14.6만 원대 (700ml)",
+      tier: 3,
+      sweet: 45, peat: 88, spicy: 42, body: 82,
+      serve: ["neat", "rocks"],
+      serveTip: "니트로 천천히, 또는 큰 얼음 위에 부어 풍성한 훈연을 천천히 열어 보세요. 물은 몇 방울만.",
+      food: ["cheese", "chocolate", "none"],
+      foodTip: "숙성 치즈·스모크 치즈, 다크초콜릿과 잘 어울려요. 안주 없이 시가 같은 여운을 음미해도 좋아요.",
+      notes: "깊은 훈연 · 바다 김 · 말린 무화과 · 시가. 16년 숙성으로 훈연에 달콤한 여운이 더해져요.",
+      why: "16년 숙성으로 강한 피트에 말린 과일과 달콤한 시가 같은 여운이 더해진 아일라의 클래식. 강렬한 피트를 특별한 날 더 깊고 풍성하게 즐기고 싶을 때 좋아요.",
+      quote: "기다린 만큼 깊어지는, 16년의 훈연.",
+      altWhy: "깊고 풍성한 아일라 클래식"
+    },
+    {
+      id: "jameson",
+      style: "smooth",
+      brand: "제임슨",
+      name: "제임슨",
+      en: "Jameson Irish Whiskey",
+      age: "NAS",
+      abv: "40%",
+      origin: "아일랜드",
+      region: "아일랜드",
+      type: "아이리시 블렌디드",
+      price: "약 3.0~3.5만 원대 (700ml)",
+      tier: 1,
+      sweet: 65, peat: 0, spicy: 22, body: 40,
+      serve: ["highball", "neat", "rocks"],
+      serveTip: "진저에일을 1:2~1:3으로 섞은 제임슨 하이볼이 특히 좋아요. 니트로도 깔끔하고 부드러워요.",
+      food: ["bbq", "cheese", "none"],
+      foodTip: "삼겹살·튀김 같은 기름진 안주나 짭짤한 육포와 부담 없이 어울려요.",
+      notes: "바닐라 · 캐러멜 · 사과 · 견과. 트리플 디스틸레이션으로 알코올 자극이 적고 깔끔해요.",
+      why: "트리플 디스틸레이션으로 부드럽고 깔끔하게 떨어지는 아이리시 위스키의 대표주자. 바닐라·캐러멜의 달콤함과 가벼운 바디가 하이볼과도 찰떡이에요.",
+      quote: "편하게, 부담 없이, 언제나 옳은 한 잔.",
+      altWhy: "가성비 최강 하이볼 베이스"
+    },
+    {
+      id: "toki",
+      style: "smooth",
+      brand: "산토리",
+      name: "산토리 토키",
+      en: "Suntory Whisky Toki",
+      age: "NAS",
+      abv: "43%",
+      origin: "일본",
+      region: "일본",
+      type: "재패니즈 블렌디드",
+      price: "약 3.6~5.5만 원대 (700ml~1L)",
+      tier: 1,
+      sweet: 60, peat: 3, spicy: 25, body: 42,
+      serve: ["highball", "rocks", "neat"],
+      serveTip: "탄산수와 1:2~1:3 하이볼이 가장 대중적으로 좋아요. 온더락에서 꿀 향이 은은하게 열려요.",
+      food: ["bbq", "none", "cheese"],
+      foodTip: "튀김·삼겹살·회 같은 하이볼 안주와 잘 어울려요. 가볍게 향만 음미해도 좋아요.",
+      notes: "꿀 · 시트러스 · 바닐라 · 화이트 오크. 하쿠슈의 산뜻함과 야마자키·치타의 부드러움이 블렌딩됐어요.",
+      why: "하쿠슈의 산뜻함과 야마자키·치타의 부드러움을 블렌딩한 재패니즈 위스키. 꿀·시트러스 향이 깔끔하고 가벼워 하이볼은 물론 니트로도 부담이 없어요.",
+      quote: "깔끔함이 주는, 산뜻한 여운.",
+      altWhy: "깔끔한 재패니즈 하이볼"
+    },
+    {
+      id: "yamazaki12",
+      style: "smooth",
+      brand: "야마자키",
+      name: "야마자키 12년",
+      en: "Yamazaki 12 Year Old Single Malt Japanese Whisky",
+      age: "12년",
+      abv: "43%",
+      origin: "일본",
+      region: "일본",
+      type: "재패니즈 싱글몰트",
+      price: "약 36~40만 원대 (700ml)",
+      tier: 3,
+      sweet: 72, peat: 8, spicy: 35, body: 58,
+      serve: ["neat", "rocks", "highball"],
+      serveTip: "니트로 향을 차분히 즐기고, 온더락에서 과일 향이 둥글게 열려요. 하이볼도 고급스럽게 산뜻해요.",
+      food: ["chocolate", "none", "cheese"],
+      foodTip: "다크초콜릿·견과류나 은은한 치즈와 잘 어울려요. 안주 없이 향의 여운을 길게 음미해도 좋아요.",
+      notes: "복숭아 · 파인애플 · 코코넛 · 생강. 화사한 과일 향에 코코넛·버터의 부드러움, 생강·계피의 긴 여운이 이어져요.",
+      why: "복숭아·파인애플 같은 화사한 과일 향에 코코넛·버터의 부드러움, 생강·계피의 긴 여운이 이어지는 재패니즈 싱글몰트의 아이콘. 부드럽고 정교한 한 병을 특별한 날에.",
+      quote: "정교한 한 잔, 시간을 들일수록 빛나요.",
+      altWhy: "정교한 재패니즈 싱글몰트"
+    },
+    {"id": "jameson-black", "style": "smooth", "brand": "제임슨", "name": "블랙 배럴", "en": "Jameson Black Barrel Irish Whiskey", "age": "NAS", "abv": "40%", "origin": "아일랜드", "region": "아일랜드 더블린", "type": "트리플 디스틸 아이리시 위스키 (더블 차링 캐스크)", "price": "약 5.5~7만 원대 (700ml)", "tier": 2, "sweet": 64, "peat": 0, "spicy": 36, "body": 60, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로 마시면 구운 오크와 토피 향이 또렷해요. 온더락·하이볼도 잘 어울려요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·견과류와 잘 어울리고, 짭조름한 치즈·육포에도 무난해요.", "notes": "바닐라 · 토피 · 구운 오크 · 은은한 향신료", "why": "더블 차링한 버번·셰리 캐스크에서 숙성해 제임슨 특유의 부드러움에 구운 오크와 달콤한 토피가 깊게 얹힌 버전이에요.", "quote": "부드러움을 한 겹 더 구운 한 잔.", "altWhy": "구운 오크의 부드러운 아이리시"},
+    {"id": "tullamore-dew", "style": "smooth", "brand": "털라모어", "name": "D.E.W.", "en": "Tullamore D.E.W. Original Irish Whiskey", "age": "NAS", "abv": "40%", "origin": "아일랜드", "region": "아일랜드 오팔리", "type": "트리플 디스틸 · 트리플 블렌드 아이리시 위스키", "price": "약 3.8~4.6만 원대 (700ml)", "tier": 1, "sweet": 66, "peat": 0, "spicy": 30, "body": 48, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로도 부드럽고 하이볼로도 산뜻해요. 온더락에 얼음을 크게 넣어 천천히 마셔 보세요.", "food": ["cheese", "chocolate", "bbq"], "foodTip": "고다·체다 치즈나 가벼운 육포와 잘 맞아요. 튀김·바비큐에도 부담이 없어요.", "notes": "사과 · 배 · 바닐라 · 시트러스", "why": "몰트·그레인·포트 스틸 세 가지 원액을 모두 트리플 디스틸해 산뜻한 과일향과 부드러운 질감이 특징이에요. 아이리시 입문용으로 부담이 적습니다.", "quote": "가볍고 산뜻한 첫 아이리시.", "altWhy": "가성비 아이리시"},
+    {"id": "monkey-shoulder", "style": "speyside", "brand": "몽키 숄더", "name": "몽키 숄더", "en": "Monkey Shoulder Blended Malt Scotch Whisky", "age": "NAS", "abv": "40%", "origin": "스코틀랜드", "region": "스코틀랜드 스페이사이드", "type": "블렌디드 몰트 스카치", "price": "약 5~6.5만 원대 (700ml)", "tier": 2, "sweet": 62, "peat": 0, "spicy": 38, "body": 52, "serve": ["neat", "rocks", "highball"], "serveTip": "하이볼 베이스로 특히 인기가 많고, 니트·온더락으로도 꿀·오렌지 향이 잘 느껴져요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·견과류와 잘 어울리고, 치즈·바비큐에도 무난해요.", "notes": "오렌지 껍질 · 꿀 · 바닐라 · 은은한 몰트", "why": "스페이사이드의 세 싱글몰트를 블렌딩해 부드럽고 둥근 꿀·오렌지 풍미가 중심이에요. 어떤 자리에나 어울리는 무난한 블렌디드 몰트입니다.", "quote": "어느 자리에나 어울리는 둥근 한 잔.", "altWhy": "부드러운 블렌디드 몰트"},
+    {"id": "glenmorangie-lasanta", "style": "sherry", "brand": "글렌모렌지", "name": "라산타 12년", "en": "Glenmorangie Lasanta 12 Year Old", "age": "12년", "abv": "43%", "origin": "스코틀랜드", "region": "스코틀랜드 하이랜드", "type": "셰리 캐스크 피니시 싱글몰트", "price": "약 8~10만 원대 (700ml)", "tier": 2, "sweet": 72, "peat": 0, "spicy": 40, "body": 60, "serve": ["neat", "rocks"], "serveTip": "니트로 천천히 향을 음미해 보세요. 온더락으로 달콤함이 한층 부드러워져요.", "food": ["chocolate", "cheese"], "foodTip": "다크초콜릿, 건과일, 숙성 치즈와 특히 잘 어울려요.", "notes": "건포도 · 초콜릿 · 토피 · 향신료", "why": "버번 캐스크에서 10년 숙성한 뒤 셰리 캐스크에서 2년 더 익혀 건포도·초콜릿·토피 같은 진한 단맛이 입혀진 싱글몰트예요. 셰리 향 입문으로 좋습니다.", "quote": "진한 단맛이 포근하게 감도는 한 잔.", "altWhy": "셰리 피니시 입문"},
+    {"id": "highland-park-12", "style": "peaty", "brand": "하이랜드 파크", "name": "12년", "en": "Highland Park 12 Year Old Viking Honour", "age": "12년", "abv": "40%", "origin": "스코틀랜드", "region": "스코틀랜드 오크니 제도", "type": "싱글몰트 (은은한 히더 피트)", "price": "약 7~8.5만 원대 (700ml)", "tier": 2, "sweet": 60, "peat": 22, "spicy": 42, "body": 56, "serve": ["neat", "rocks"], "serveTip": "니트로 마시면 꿀·오렌지 향 뒤로 은은한 스모크가 따라와요. 물 몇 방울로 향을 열어도 좋아요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·숙성 치즈와 잘 어울리고, 훈제 고기·바비큐에도 좋아요.", "notes": "꿀 · 오렌지 · 맥아 · 은은한 스모크", "why": "오크니 특유의 은은한 히더 피트와 꿀·오렌지 같은 달콤한 과일향이 균형을 이루는 싱글몰트예요. 스모키함을 처음 접하는 분께 딱 좋은 강도입니다.", "quote": "은은한 연기 위에 달콤함이 번지는 한 잔.", "altWhy": "은은한 피트 입문"},
+    {"id": "laphroaig-quarter-cask", "style": "peaty", "brand": "라프로익", "name": "쿼터 캐스크", "en": "Laphroaig Quarter Cask", "age": "NAS", "abv": "48%", "origin": "스코틀랜드", "region": "스코틀랜드 아일레이", "type": "쿼터 캐스크 숙성 피트 싱글몰트", "price": "약 7~9만 원대 (700ml)", "tier": 2, "sweet": 42, "peat": 88, "spicy": 50, "body": 70, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로도 좋지만 물을 몇 방울 떨어뜨리면 스모크가 부드러워져요. 하이볼로도 진한 개성이 살아 있어요.", "food": ["cheese", "bbq", "chocolate"], "foodTip": "훈제 연어·바비큐, 블루치즈처럼 개성 강한 안주와 잘 어울려요.", "notes": "이탄 스모크 · 요오드 · 바닐라 · 검은 후추", "why": "작은 쿼터 캐스크에서 숙성해 오크와 스모크가 진하게 배어든 라프로익이에요. 도수 48%지만 바닐라 같은 단맛이 받쳐 주어 피트 마니아에게 사랑받습니다.", "quote": "연기와 바다, 그리고 오크의 깊이.", "altWhy": "피트 마니아용"},
+    {"id": "johnnie-walker-black", "style": "smooth", "brand": "조니 워커", "name": "블랙 라벨 12년", "en": "Johnnie Walker Black Label 12 Year Old Blended Scotch Whisky", "age": "12년", "abv": "40%", "origin": "스코틀랜드", "region": "스코틀랜드 (블렌디드)", "type": "블렌디드 스카치", "price": "약 5~6.5만 원대 (700ml)", "tier": 2, "sweet": 58, "peat": 14, "spicy": 40, "body": 54, "serve": ["neat", "rocks", "highball"], "serveTip": "니트·온더락 모두 무난하고, 하이볼로 마시면 스모크가 가볍게 느껴져요.", "food": ["cheese", "chocolate", "bbq"], "foodTip": "치즈·훈제 육류·다크초콜릿과 두루 잘 어울려요.", "notes": "말린 과일 · 바닐라 · 오크 · 은은한 스모크", "why": "40여 종의 몰트와 그레인을 블렌딩한 스테디셀러로, 달콤한 말린 과일·바닐라에 은은한 훈연이 더해져 균형이 좋아요. 식당·바에서 가장 만나기 쉬운 스카치입니다.", "quote": "언제 마셔도 익숙한 클래식.", "altWhy": "국민 블렌디드 스카치"},
+    {"id": "makers-46", "style": "bourbon", "brand": "메이커스 마크", "name": "46", "en": "Maker's 46 Kentucky Straight Bourbon Whisky", "age": "NAS", "abv": "47%", "origin": "미국", "region": "미국 켄터키", "type": "휘티드 버번 (프렌치 오크 스태브 피니시)", "price": "약 6.5~8.5만 원대 (750ml)", "tier": 2, "sweet": 72, "peat": 0, "spicy": 35, "body": 58, "serve": ["neat", "rocks"], "serveTip": "니트로 카라멜·구운 오크 향을 음미해 보세요. 온더락에서도 달콤함이 잘 살아 있어요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·견과류, 숙성 치즈, 바비큐와 잘 어울려요.", "notes": "카라멜 · 바닐라 · 구운 오크 · 계피", "why": "오리지널 메이커스 마크를 프렌치 오크 스태브로 한 번 더 숙성해 카라멜과 바닐라에 구운 오크·계피 향이 더해진 버번이에요. 47%의 도수로 풍미가 한층 진합니다.", "quote": "달콤함에 구운 향을 한 겹 더.", "altWhy": "진한 달콤함의 업그레이드 버번"},
+    {"id": "woodford-double-oak", "style": "bourbon", "brand": "우드포드", "name": "더블 오크", "en": "Woodford Reserve Double Oaked Kentucky Straight Bourbon Whiskey", "age": "NAS", "abv": "43.2%", "origin": "미국", "region": "미국 켄터키", "type": "켄터키 스트레이트 버번 (더블 오크 숙성)", "price": "약 8~10만 원대 (750ml)", "tier": 2, "sweet": 76, "peat": 0, "spicy": 42, "body": 66, "serve": ["neat", "rocks"], "serveTip": "니트로 메이플·토스트 오크 향을 천천히 음미해 보세요. 온더락에서도 진한 단맛이 살아 있어요.", "food": ["chocolate", "cheese", "bbq"], "foodTip": "다크초콜릿·피칸, 숙성 치즈, 달콤짭짤한 바비큐와 잘 어울려요.", "notes": "메이플 · 카라멜 · 바닐라 · 토스트 오크", "why": "두 번 구운 새 오크통에서 추가 숙성해 메이플·카라멜처럼 진한 단맛과 토스트한 오크 향이 가득한 버번이에요. 디저트 같은 풍미를 원할 때 잘 맞습니다.", "quote": "디저트처럼 진한 버번.", "altWhy": "달콤·진한 더블 오크"},
+    {"id": "springbank10", "style": "peaty", "brand": "스프링뱅크", "name": "스프링뱅크 10년", "en": "Springbank 10 Year Old Campbeltown Single Malt Scotch Whisky", "age": "10년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 캠벨타운", "type": "캠벨타운 싱글몰트 (라이트 피트)", "price": "약 22~30만 원대 (700ml)", "tier": 3, "sweet": 54, "peat": 24, "spicy": 36, "body": 58, "serve": ["neat", "rocks"], "serveTip": "물 몇 방울을 떨어뜨린 니트가 가장 좋아요. 오일리한 질감과 짭짤한 바닷바람, 사과·꿀이 천천히 열려요.", "food": ["cheese", "bbq", "chocolate"], "foodTip": "숙성 체다·고다 치즈, 훈제 고기·육포, 다크초콜릿과 잘 어울려요. 짭조름한 안주가 캠벨타운의 짠기를 살려 줘요.", "notes": "사과 · 배 · 꿀 · 짭짤한 바닷바람 · 은은한 피트 · 오일리한 질감. 젖은 흙·밀랍 같은 펑키한 개성 위로 가벼운 훈연이 스쳐 지나가요.", "why": "캠벨타운 특유의 펑키한 개성과 짭짤한 짠기, 사과·꿀의 과실미, 가벼운 피트가 한 잔에 겹쳐진 싱글몰트예요. 46%의 도수에 비냉각 여과라 질감이 오일리하고, ‘은은한 훈연’을 좋아하는 입맛에 특히 잘 맞아요.", "quote": "바닷바람을 머금은, 캠벨타운의 클래식.", "altWhy": "캠벨타운 라이트 피트의 교과서"},
+    {"id": "kilkerran12", "style": "peaty", "brand": "킬커란", "name": "킬커란 12년", "en": "Kilkerran 12 Year Old Campbeltown Single Malt Scotch Whisky", "age": "12년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 캠벨타운", "type": "캠벨타운 싱글몰트 (라이트 피트)", "price": "약 13~17만 원대 (700ml)", "tier": 3, "sweet": 52, "peat": 20, "spicy": 34, "body": 52, "serve": ["neat", "rocks"], "serveTip": "니트로 마시면 레몬 껍질과 꿀, 은은한 훈연이 차례로 올라와요. 온더락에서는 미네랄감이 더 또렷해져요.", "food": ["cheese", "bbq", "chocolate"], "foodTip": "담백한 숙성 치즈, 훈제 연어·육포, 고소한 견과와 잘 어울려요.", "notes": "레몬 껍질 · 꿀 · 보리 · 미네랄 · 은은한 훈연. 젖은 돌 같은 미네랄감과 산뜻한 과실미가 나란히 이어져요.", "why": "캠벨타운 글렌가일 증류소의 12년 싱글몰트로, 가벼운 훈연과 짭짤한 미네랄감이 매력이에요. 레몬·꿀처럼 산뜻한 과실미가 중심이라 피트가 처음인 분도 편하게 즐길 수 있어요.", "quote": "가볍게 스치는 훈연, 산뜻한 캠벨타운.", "altWhy": "가장 산뜻한 캠벨타운 라이트 피트"},
+    {"id": "glenallachie12", "style": "sherry", "brand": "글렌알라키", "name": "글렌알라키 12년", "en": "GlenAllachie 12 Year Old Speyside Single Malt Scotch Whisky", "age": "12년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 스페이사이드", "type": "싱글몰트 스카치 (셰리·버진 오크)", "price": "약 9~12만 원대 (700ml)", "tier": 2, "sweet": 78, "peat": 0, "spicy": 40, "body": 64, "serve": ["neat", "rocks"], "serveTip": "니트로 마시면 건포도·다크초콜릿·버터스카치가 진하게 퍼져요. 온더락에서도 단맛이 뭉개지지 않아요.", "food": ["chocolate", "cheese", "none"], "foodTip": "다크초콜릿·건과일, 숙성 체다 치즈와 잘 어울려요. 46%의 진한 단맛이라 안주 없이도 좋아요.", "notes": "다크초콜릿 · 건포도 · 버터스카치 · 시나몬 · 오크. 셰리 캐스크의 진한 단맛에 스파이스가 한 겹 더해져요.", "why": "셰리 캐스크 중심으로 숙성해 건포도·다크초콜릿·버터스카치 같은 진한 단맛이 풍부한 스페이사이드 싱글몰트예요. 46%의 넉넉한 도수까지 더해져 ‘달콤하고 진한 셰리’를 원할 때 잘 맞아요.", "quote": "달콤함이 진할수록, 오래 기억돼요.", "altWhy": "가성비 좋은 진한 셰리 캐스크"},
+    {"id": "arran10", "style": "speyside", "brand": "아란", "name": "아란 10년", "en": "Arran 10 Year Old Island Single Malt Scotch Whisky", "age": "10년", "abv": "46%", "origin": "스코틀랜드", "region": "스코틀랜드 아란섬", "type": "아란섬 싱글몰트 (논피트)", "price": "약 7~9만 원대 (700ml)", "tier": 2, "sweet": 66, "peat": 0, "spicy": 26, "body": 48, "serve": ["neat", "highball", "rocks"], "serveTip": "니트로 마시면 청사과·시트러스와 꿀이 산뜻하게 열려요. 하이볼로도 과실미가 잘 살아 있어요.", "food": ["cheese", "chocolate", "none"], "foodTip": "고소한 치즈, 화이트 초콜릿·과일 디저트와 잘 어울려요. 안주 없이 향만 음미해도 좋아요.", "notes": "청사과 · 레몬 · 바닐라 · 꿀 · 맑은 과실미. 피트 없이 산뜻한 아란섬의 개성이 그대로 담겨 있어요.", "why": "피트 없이 청사과·시트러스·꿀의 산뜻한 과실미를 중심으로, 46%의 도수로 맑고 깨끗하게 떨어지는 아란섬 싱글몰트예요. 스페이사이드의 과일·꿀 스타일을 좋아하면서 조금 더 또렷한 도수를 원할 때 잘 맞아요.", "quote": "산뜻한 과실미, 46%의 맑은 한 모금.", "altWhy": "논피트 청사과·꿀의 산뜻한 싱글몰트"},
+    {"id": "hibiki-harmony", "style": "smooth", "brand": "산토리", "name": "히비키 하모니", "en": "Suntory Hibiki Japanese Harmony Blended Whisky", "age": "NAS", "abv": "43%", "origin": "일본", "region": "일본 (블렌디드)", "type": "재패니즈 블렌디드", "price": "약 13~18만 원대 (700ml)", "tier": 3, "sweet": 66, "peat": 6, "spicy": 28, "body": 50, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로 마시면 꿀·오렌지 필·미즈나라 오크 향이 부드럽게 이어져요. 온더락이나 하이볼로 가볍게 즐겨도 좋아요.", "food": ["chocolate", "none", "cheese"], "foodTip": "화이트 초콜릿·과일 디저트, 담백한 치즈와 잘 어울려요. 안주 없이 향을 음미하기에도 좋아요.", "notes": "꿀 · 오렌지 필 · 화이트 초콜릿 · 미즈나라 오크 · 옅은 스모크. 여러 증류소의 원액을 부드럽게 블렌딩해 향이 차분하게 이어져요.", "why": "산토리의 여러 증류소 원액을 부드럽게 블렌딩한 재패니즈 블렌디드예요. 꿀·오렌지 필·화이트 초콜릿처럼 달콤하고 둥근 향에 미즈나라 오크의 은은함이 더해져 ‘부드럽고 깔끔한’ 취향에 잘 맞아요.", "quote": "부드러움 속에, 다정한 하모니.", "altWhy": "부드러운 재패니즈 블렌디드"},
+    {"id": "hakushu12", "style": "peaty", "brand": "산토리", "name": "하쿠슈 12년", "en": "Suntory Hakushu 12 Year Old Single Malt Japanese Whisky", "age": "12년", "abv": "43%", "origin": "일본", "region": "일본 (싱글몰트)", "type": "재패니즈 싱글몰트 (라이트 피트)", "price": "약 30~38만 원대 (700ml)", "tier": 3, "sweet": 56, "peat": 24, "spicy": 30, "body": 48, "serve": ["neat", "rocks", "highball"], "serveTip": "니트로 마시면 청사과·허브 향과 옅은 훈연이 산뜻하게 올라와요. 온더락에서는 허브·스모크가 더 또렷해져요.", "food": ["chocolate", "none", "cheese"], "foodTip": "담백한 치즈, 과일 디저트와 잘 어울려요. 안주 없이 향과 옅은 훈연을 음미하기 좋아요.", "notes": "청사과 · 허브 · 레몬 · 옅은 스모크 · 부드러운 오크. 숲을 닮은 산뜻함 위로 은은한 훈연이 스쳐 지나가요.", "why": "하쿠슈 증류소 특유의 산뜻한 허브·청사과 향에 옅은 피트 훈연이 더해진 재패니즈 싱글몰트예요. ‘은은한 훈연은 좋지만 강한 피트는 부담스럽다’는 입맛에 잘 맞아요.", "quote": "숲의 공기를 닮은, 옅은 훈연.", "altWhy": "산뜻한 허브·옅은 훈연의 재패니즈 싱글몰트"}
+  ];
+
+  var ORDER = WHISKEYS.map(function (w) { return w.id; });
+
+  var BY_ID = {};
+  WHISKEYS.forEach(function (w) { BY_ID[w.id] = w; });
+
+  /* ---------------- questions ---------------- */
+  var QUESTIONS = [
+    {
+      q: "위스키잔을 앞에 두고 한 모금 상상해 본다. 코끝을 먼저 사로잡는 향은?",
+      opts: [
+        { t: "달콤한 바닐라·캐러멜 (버번)", s: "달콤한 버번", k: "bourbon" },
+        { t: "진한 건포도·초콜릿 (셰리 캐스크)", s: "진한 셰리", k: "sherry" },
+        { t: "산뜻한 과일·꿀 (스페이사이드)", s: "과일·꿀", k: "speyside" },
+        { t: "강렬한 훈연·바다 (피트·아일리)", s: "피트·아일라", k: "peaty" },
+        { t: "부드럽고 깔끔함 (아이리시·재패니즈)", s: "부드러운 아이리시·재패니즈", k: "smooth" }
+      ]
+    },
+    {
+      q: "단맛과 드라이함 사이, 내 입맛은 어디쯤일까?",
+      opts: [
+        { t: "달달하고 부드러운 쪽", s: "달달·부드러움", k: "sweet" },
+        { t: "밸런스형", s: "밸런스형", k: "balanced" },
+        { t: "드라이하고 스파이시한 쪽", s: "드라이·스파이시", k: "dry" }
+      ]
+    },
+    {
+      q: "피트(스모키·병원 약 냄새)에 대한 나의 태도는?",
+      opts: [
+        { t: "절대 싫음 (0)", s: "피트 0", k: "peat0" },
+        { t: "은은한 훈연 정도는 좋음", s: "은은한 훈연", k: "peatLight" },
+        { t: "강렬한 피트 마니아", s: "강렬한 피트", k: "peatHeavy" }
+      ]
+    },
+    {
+      q: "오늘 이 한 잔은 어떻게 마시고 싶나?",
+      opts: [
+        { t: "스트레이트(니트)", s: "니트", k: "neat" },
+        { t: "온더락(얼음)", s: "온더락", k: "rocks" },
+        { t: "하이볼(탄산수·진저에일)", s: "하이볼", k: "highball" }
+      ]
+    },
+    {
+      q: "이 위스키 곁에 두고 싶은 안주는?",
+      opts: [
+        { t: "다크초콜릿·견과류", s: "다크초콜릿·견과", k: "chocolate" },
+        { t: "육포·치즈·샤퀴테리", s: "육포·치즈", k: "cheese" },
+        { t: "삼겹살·튀김·회 (하이볼과 함께)", s: "삼겹살·튀김·회", k: "bbq" },
+        { t: "안주 없이 향만 음미", s: "안주 없이", k: "nofood" }
+      ]
+    },
+    {
+      q: "오늘 위스키에 쓸 수 있는 예산은?",
+      opts: [
+        { t: "입문·가성비 (3~5만 원대)", s: "3~5만 원대", k: "t1" },
+        { t: "데일리 명품 (6~10만 원대)", s: "6~10만 원대", k: "t2" },
+        { t: "특별한 날 (12만 원 이상)", s: "12만 원 이상", k: "t3" }
+      ]
+    }
+  ];
+
+  var SERVE_LABEL = { neat: "니트", rocks: "온더락", highball: "하이볼" };
+  var FOOD_LABEL = {
+    chocolate: "다크초콜릿·견과류",
+    cheese: "육포·치즈·샤퀴테리",
+    bbq: "삼겹살·튀김·회",
+    none: "안주 없이 향만"
+  };
+
+  var BRAND_EN = {
+    buffalo: "Buffalo Trace", makers: "Maker's Mark", woodford: "Woodford Reserve",
+    turkey101: "Wild Turkey", glenfiddich12: "Glenfiddich", glenmorangie10: "Glenmorangie",
+    balvenie12: "The Balvenie", glendronach12: "The GlenDronach", aberlour12: "Aberlour",
+    macallan12: "The Macallan", talisker10: "Talisker", laphroaig10: "Laphroaig",
+    ardbeg10: "Ardbeg", lagavulin16: "Lagavulin", jameson: "Jameson",
+    toki: "Suntory", yamazaki12: "Yamazaki",
+    "jameson-black": "Jameson", "tullamore-dew": "Tullamore D.E.W.", "monkey-shoulder": "Monkey Shoulder",
+    "glenmorangie-lasanta": "Glenmorangie", "highland-park-12": "Highland Park", "laphroaig-quarter-cask": "Laphroaig",
+    "johnnie-walker-black": "Johnnie Walker", "makers-46": "Maker's Mark", "woodford-double-oak": "Woodford Reserve",
+    springbank10: "Springbank",
+    kilkerran12: "Kilkerran",
+    glenallachie12: "GlenAllachie",
+    arran10: "Arran",
+    "hibiki-harmony": "Hibiki",
+    hakushu12: "Hakushu"
+  };
+
+  var STYLE_ADJ = {
+    bourbon:  { bourbon: 5, speyside: 1.2, smooth: 1.0, sherry: 0.6 },
+    sherry:   { sherry: 5, speyside: 1.5, bourbon: 1.2 },
+    speyside: { speyside: 5, smooth: 1.5, sherry: 1.2, bourbon: 0.8 },
+    peaty:    { peaty: 5, speyside: 0.8 },
+    smooth:   { smooth: 5, speyside: 1.5, bourbon: 1.0 }
+  };
+
+  /* ---------------- scoring ---------------- */
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function q1Score(w, k) {
+    var m = STYLE_ADJ[k] || {};
+    return m[w.style] || 0;
+  }
+
+  function q2Score(w, k) {
+    if (k === "sweet") return clamp(w.sweet / 18, 0, 5);
+    if (k === "balanced") return clamp(5 - Math.abs(w.sweet - 55) / 14, 0, 5);
+    return clamp(((100 - w.sweet) * 0.6 + w.spicy * 0.4) / 12, 0, 5);
+  }
+
+  function q3Score(w, k) {
+    if (k === "peat0") {
+      if (w.peat <= 10) return 5;
+      if (w.peat <= 22) return 3.4;
+      if (w.peat <= 45) return 1.2;
+      return -4;
+    }
+    if (k === "peatLight") {
+      if (w.peat >= 15 && w.peat <= 60) return 5;
+      if (w.peat < 15) return 3.8;
+      if (w.peat <= 78) return 3.0;
+      return 1.0;
+    }
+    if (w.peat >= 80) return 5;
+    if (w.peat >= 60) return 3.6;
+    if (w.peat >= 40) return 2.4;
+    return 0.6;
+  }
+
+  function q4Score(w, k) {
+    var i = w.serve.indexOf(k);
+    if (i === 0) return 5;
+    if (i === 1) return 3.6;
+    if (i === 2) return 2.4;
+    return 0.4;
+  }
+
+  function q5Score(w, k) {
+    var key = k === "nofood" ? "none" : k;
+    var i = w.food.indexOf(key);
+    if (i === 0) return 5;
+    if (i === 1) return 3.6;
+    if (i === 2) return 2.2;
+    return 0.4;
+  }
+
+  function q6Score(w, k) {
+    var t = Number(String(k).replace("t", ""));
+    if (w.tier === t) return 5;
+    if (Math.abs(w.tier - t) === 1) return 2.2;
+    return 0.6;
+  }
+
+  var FACTORS = [q1Score, q2Score, q3Score, q4Score, q5Score, q6Score];
+
+  function scoreAll(ans) {
+    var rows = WHISKEYS.map(function (w, wi) {
+      var parts = [0, 0, 0, 0, 0, 0];
+      var total = 0;
+      for (var qi = 0; qi < FACTORS.length; qi++) {
+        parts[qi] = FACTORS[qi](w, ans[qi]);
+        total += parts[qi];
+      }
+      return { w: w, idx: wi, total: total, parts: parts };
+    });
+    rows.sort(function (a, b) {
+      if (b.total !== a.total) return b.total - a.total;
+      if (b.parts[0] !== a.parts[0]) return b.parts[0] - a.parts[0];
+      if (b.parts[2] !== a.parts[2]) return b.parts[2] - a.parts[2];
+      return a.idx - b.idx;
+    });
+    return rows;
+  }
+
+  function matchPercent(rows) {
+    var top = rows[0].total;
+    if (top <= 0) return 64;
+    return clamp(Math.round(62 + top * 1.22), 64, 99);
+  }
+
+  /* ---------------- element refs ---------------- */
+  var el = {
+    start: document.getElementById("screen-start"),
+    quiz: document.getElementById("screen-quiz"),
+    result: document.getElementById("screen-result"),
+    startBtn: document.getElementById("startBtn"),
+    lastBtn: document.getElementById("lastBtn"),
+    backBtn: document.getElementById("backBtn"),
+    stepNo: document.getElementById("stepNo"),
+    fill: document.getElementById("fill"),
+    stage: document.getElementById("stage"),
+    qLabel: document.getElementById("qLabel"),
+    qText: document.getElementById("qText"),
+    opts: document.getElementById("opts"),
+    quizAdA: document.getElementById("quizAdA"),
+    quizAdB: document.getElementById("quizAdB"),
+    resultAd: document.getElementById("resultAd"),
+    resUse: document.getElementById("resUse"),
+    resIll: document.getElementById("resIll"),
+    resBrand: document.getElementById("resBrand"),
+    resName: document.getElementById("resName"),
+    resEn: document.getElementById("resEn"),
+    resType: document.getElementById("resType"),
+    resAge: document.getElementById("resAge"),
+    resAbv: document.getElementById("resAbv"),
+    resOrigin: document.getElementById("resOrigin"),
+    resMatch: document.getElementById("resMatch"),
+    resChips: document.getElementById("resChips"),
+    resWhy: document.getElementById("resWhy"),
+    resNotes: document.getElementById("resNotes"),
+    resPrice: document.getElementById("resPrice"),
+    gSweet: document.getElementById("gSweet"),
+    gPeat: document.getElementById("gPeat"),
+    gSpicy: document.getElementById("gSpicy"),
+    gBody: document.getElementById("gBody"),
+    vSweet: document.getElementById("vSweet"),
+    vPeat: document.getElementById("vPeat"),
+    vSpicy: document.getElementById("vSpicy"),
+    vBody: document.getElementById("vBody"),
+    resServeBest: document.getElementById("resServeBest"),
+    resServeTip: document.getElementById("resServeTip"),
+    resFoodBest: document.getElementById("resFoodBest"),
+    resFoodTip: document.getElementById("resFoodTip"),
+    altList: document.getElementById("altList"),
+    altTitle: document.getElementById("altTitle"),
+    resQuote: document.getElementById("resQuote"),
+    resSummary: document.getElementById("resSummary"),
+    copyBtn: document.getElementById("copyBtn"),
+    shareBtn: document.getElementById("shareBtn"),
+    retryBtn: document.getElementById("retryBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  var STORE_KEY = "whiskeyMatch.lastResult.v1";
+  var LETTERS = ["A", "B", "C", "D", "E"];
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var idx = 0;
+  var current = null;
+  var advanceTimer = null;
+
+  /* ---------------- helpers ---------------- */
+  function show(screen) {
+    [el.start, el.quiz, el.result].forEach(function (s) { s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function styleIcon(style) { return "#w-" + style; }
+
+  function fullName(w) {
+    return w.name.indexOf(w.brand) === 0 ? w.name : w.brand + " " + w.name;
+  }
+
+  function topServe(w) {
+    return w.serve.slice(0, 2).map(function (k) { return SERVE_LABEL[k]; }).join(" · ");
+  }
+
+  function topFood(w) {
+    return FOOD_LABEL[w.food[0]] || "";
+  }
+
+  function chipsFor(ans) {
+    var out = [];
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var a = ans[i];
+      if (a === null || a === undefined) continue;
+      var opt = QUESTIONS[i].opts[a];
+      if (opt) out.push(opt.s);
+    }
+    return out;
+  }
+
+  function summarize(w, pct, alts) {
+    return [
+      "🥃 나만의 위스키 바텐더 추천 테스트",
+      "오늘의 한 병: " + fullName(w) + " (" + w.en + ")",
+      "· 숙성: " + (w.age === "NAS" ? "NAS (숙성 연수 표기 없음)" : w.age) + " · 도수: " + w.abv + " · " + w.region + " · " + w.type,
+      "· 취향 일치도: " + pct + "%",
+      "",
+      "· 향미: " + w.notes,
+      "· 추천 이유: " + w.why,
+      "· 마시는 법: " + topServe(w) + " — " + w.serveTip,
+      "· 안주 페어링: " + topFood(w) + " — " + w.foodTip,
+      "· 가격대: " + w.price,
+      "· 대안: " + alts.map(function (a) { return fullName(a) + " (" + a.age + " · " + a.abv + ", " + a.price + ")"; }).join(" / "),
+      "",
+      "※ 가격은 2026년 12월 국내 시세 기준, 판매처에 따라 달라질 수 있어요.",
+      "음주는 만 19세 이상부터, 과음은 금물!"
+    ].join("\n");
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------------- start ---------------- */
+  function readLast() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var data = JSON.parse(raw);
+      if (!data || !data.top || !BY_ID[data.top[0]]) return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function paintLastButton() {
+    var last = readLast();
+    if (!last) { el.lastBtn.hidden = true; return; }
+    var t = BY_ID[last.top[0]];
+    el.lastBtn.hidden = false;
+    el.lastBtn.innerHTML = "지난번 추천 다시 보기 · <b>" + t.name + "</b>";
+  }
+
+  el.startBtn.addEventListener("click", function () {
+    startQuiz();
+  });
+
+  el.lastBtn.addEventListener("click", function () {
+    var last = readLast();
+    if (!last) return;
+    renderResult(last.top, last.match || 90, last.answers || []);
+    show(el.result);
+  });
+
+  /* ---------------- quiz ---------------- */
+  function startQuiz() {
+    answers = new Array(QUESTIONS.length).fill(null);
+    idx = 0;
+    renderQuestion();
+    show(el.quiz);
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[idx];
+    el.stepNo.textContent = "Q " + pad(idx + 1) + " / " + pad(QUESTIONS.length);
+    el.qLabel.textContent = "QUESTION " + pad(idx + 1);
+    el.qText.textContent = q.q;
+    el.fill.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el.backBtn.disabled = idx === 0;
+    el.quizAdA.hidden = !(idx === 1 || idx === 2);   // Q2~3
+    el.quizAdB.hidden = !(idx === 4 || idx === 5);   // Q5~6
+
+    el.opts.innerHTML = "";
+    q.opts.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = LETTERS[i];
+      var txt = document.createElement("span");
+      txt.textContent = o.t;
+      b.appendChild(badge);
+      b.appendChild(txt);
+      b.addEventListener("click", function () { pick(i); });
+      el.opts.appendChild(b);
+    });
+
+    var stage = el.stage;
+    stage.classList.remove("anim");
+    void stage.offsetWidth;
+    stage.classList.add("anim");
+  }
+
+  function pick(i) {
+    answers[idx] = i;
+    var nodes = el.opts.querySelectorAll(".opt");
+    for (var k = 0; k < nodes.length; k++) {
+      var on = k === i;
+      nodes[k].classList.toggle("sel", on);
+      nodes[k].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.clearTimeout(advanceTimer);
+    advanceTimer = window.setTimeout(function () {
+      if (idx === QUESTIONS.length - 1) {
+        finish();
+      } else {
+        idx += 1;
+        renderQuestion();
+      }
+    }, 290);
+  }
+
+  el.backBtn.addEventListener("click", function () {
+    if (idx === 0) return;
+    window.clearTimeout(advanceTimer);
+    idx -= 1;
+    renderQuestion();
+  });
+
+  function finish() {
+    var ansKeys = answers.map(function (a, qi) {
+      return QUESTIONS[qi].opts[a] ? QUESTIONS[qi].opts[a].k : null;
+    });
+    var rows = scoreAll(ansKeys);
+    var pct = matchPercent(rows);
+    var top = rows.slice(0, 7).map(function (r) { return r.w.id; });
+    var payload = {
+      top: top,
+      match: pct,
+      answers: answers.slice(),
+      at: new Date().toISOString()
+    };
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+    } catch (e) { /* storage may be blocked; the test still works */ }
+
+    renderResult(top, pct, answers);
+    paintLastButton();
+    show(el.result);
+  }
+
+  /* ---------------- result ---------------- */
+  function setGauge(fillEl, valEl, val) {
+    fillEl.style.width = "0%";
+    valEl.textContent = String(val);
+    window.setTimeout(function () { fillEl.style.width = val + "%"; }, 50);
+  }
+
+  function altHTML(w, i) {
+    var no = (i + 1 < 10 ? "0" : "") + (i + 1);
+    return '<div class="alt">' +
+      '<span class="alt-ico" aria-hidden="true"><svg viewBox="0 0 160 160"><use href="' + styleIcon(w.style) + '" x="-8" y="-10" width="176" height="176"></use></svg></span>' +
+      '<span class="alt-body"><span class="alt-k">Alternative ' + no + '</span>' +
+      '<div class="alt-name">' + fullName(w) + '</div>' +
+      '<div class="alt-spec">' + w.age + ' · ' + w.abv + ' · ' + w.region + ' · ' + w.price + '</div>' +
+      '<div class="alt-why">' + w.altWhy + '</div></span></div>';
+  }
+
+  function renderResult(top, pct, ans) {
+    var w = BY_ID[top[0]];
+    var alts = [];
+    for (var ai = 1; ai < 6; ai++) {
+      var aw = BY_ID[top[ai]] || BY_ID[ORDER[(ai + 1) % ORDER.length]];
+      if (aw && aw.id !== w.id && alts.indexOf(aw) < 0) alts.push(aw);
+    }
+    current = w;
+
+    el.resUse.setAttribute("href", styleIcon(w.style));
+    el.resIll.setAttribute("aria-label", w.name + " 위스키 일러스트");
+    el.resBrand.textContent = (BRAND_EN[w.id] || w.brand) + " · " + w.brand;
+    el.resName.textContent = w.name;
+    el.resEn.textContent = w.en;
+    el.resType.textContent = w.type + " · " + w.region;
+    el.resAge.textContent = w.age;
+    el.resAbv.textContent = w.abv;
+    el.resOrigin.textContent = w.origin;
+    el.resMatch.textContent = String(pct);
+    el.resWhy.textContent = w.why;
+    el.resNotes.textContent = w.notes;
+    el.resPrice.textContent = w.price + " (2026년 12월 국내 판매처 시세 기준, 매장·시즌에 따라 달라질 수 있어요)";
+
+    el.resChips.innerHTML = "";
+    chipsFor(ans || []).forEach(function (label) {
+      var c = document.createElement("span");
+      c.className = "chip";
+      c.textContent = label;
+      el.resChips.appendChild(c);
+    });
+
+    setGauge(el.gSweet, el.vSweet, w.sweet);
+    setGauge(el.gPeat, el.vPeat, w.peat);
+    setGauge(el.gSpicy, el.vSpicy, w.spicy);
+    setGauge(el.gBody, el.vBody, w.body);
+
+    el.resServeBest.textContent = topServe(w);
+    el.resServeTip.textContent = w.serveTip;
+    el.resFoodBest.textContent = topFood(w);
+    el.resFoodTip.textContent = w.foodTip;
+
+    el.altList.innerHTML = alts.map(function (a, i) { return altHTML(a, i); }).join("");
+    if (el.altTitle) el.altTitle.textContent = "이런 한 병도 잘 맞아요 · 추천 " + alts.length + "종";
+
+    el.resQuote.textContent = w.quote;
+    el.resSummary.textContent = summarize(w, pct, alts);
+  }
+
+  el.retryBtn.addEventListener("click", function () {
+    startQuiz();
+  });
+
+  /* ---------------- copy / share ---------------- */
+  function selectSummary() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el.resSummary);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fallbackCopy(msg) {
+    if (!selectSummary()) { toast("요약 박스를 길게 눌러 주세요"); return; }
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    toast(ok ? (msg || "복사했어요!") : "길게 눌러 복사해 주세요");
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg || "복사했어요!"); }, function () { fallbackCopy(msg); });
+    } else {
+      fallbackCopy(msg);
+    }
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!current) return;
+    copyText(el.resSummary.textContent || "", "복사했어요!");
+  });
+
+  el.shareBtn.addEventListener("click", function () {
+    if (!current) return;
+    var text = el.resSummary.textContent || "";
+    if (navigator.share) {
+      navigator.share({ title: "나만의 위스키 바텐더 추천 테스트", text: text }).then(function () {
+        toast("공유 창을 열었어요");
+      }, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(text, "공유 문구를 복사했어요!");
+      });
+    } else {
+      copyText(text, "공유 문구를 복사했어요!");
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  paintLastButton();
+
+  /* 테스트용(노드 점검)에도 쓸 수 있게 순수 함수만 노출 */
+  window.__WHISKEY_MATCH__ = {
+    WHISKEYS: WHISKEYS,
+    QUESTIONS: QUESTIONS,
+    scoreAll: scoreAll,
+    matchPercent: matchPercent,
+    summarize: summarize
+  };
+})();
+</script>
+</body>
+</html>

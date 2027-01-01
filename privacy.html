@@ -3,31 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf3e6">
-<meta name="description" content="코지 테스트 랩(Cozy Test Lab) 개인정보처리방침 — 서버에 개인정보·응답을 수집하거나 저장하지 않으며, 브라우저 로컬 저장소만 사용합니다. 향후 Google AdSense 쿠키 사용 안내를 포함합니다.">
+<meta name="theme-color" content="#F5F7FA">
+<meta name="description" content="코지 테스트 랩(Cozy Test Lab) 개인정보처리방침 — 서버에 개인정보·응답을 수집하거나 저장하지 않으며, 브라우저 로컬 저장소만 사용합니다. Google AdSense 광고 쿠키와 Google Analytics 4(GA4) 이용 안내를 포함합니다.">
 <title>개인정보처리방침 | 코지 테스트 랩</title>
 <style>
   :root{
-    --bg:#faf3e6; --paper:#fffdf7; --paper-2:#faf5ea;
-    --ink:#2c2622; --ink-2:#5f544b; --ink-3:#948779;
-    --brand:#b84a2f; --brand-pale:#fbeadf; --brand-line:rgba(184,74,47,.3);
-    --line:#e8dcc6;
-    --shadow:0 22px 46px -28px rgba(80,50,30,.45), 0 2px 8px rgba(80,50,30,.06);
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --ink:#181B22;
+    --ink-2:#5E6776;
+    --ink-3:#8B93A2;
+    --gold:#5B6CFF;
+    --gold-soft:#4C5FE0;
+    --gold-line:#D9E2FF;
+    --gold-line-soft:rgba(24,27,34,.08);
+    --violet:#7A5CFF;
+    --cyan:#5B6CFF;
+    --ruby:#FF6899;
+    --line:rgba(24,27,34,.10);
+    --shadow:0 14px 34px -26px rgba(24,27,34,.26), 0 1px 2px rgba(24,27,34,.03);
     color-scheme:light;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0; padding:0;}
+  html{
+    margin:0; padding:0;
+    background-color:var(--bg);
+    background-image:radial-gradient(96% 32% at 50% 0%, #EEF3FF 0%, rgba(245,247,250,0) 72%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+  }
   body{
+    margin:0; padding:0;
     min-height:100dvh;
     padding:calc(20px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
-    background-color:var(--bg);
-    background-image:
-      radial-gradient(110% 42% at 50% -6%, #fffaf0 0%, rgba(255,250,240,0) 62%),
-      radial-gradient(rgba(150,110,70,.08) 1px, transparent 1.4px);
-    background-size:auto, 20px 20px;
+    background:transparent;
     color:var(--ink);
     font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    font-size:16px; line-height:1.72; letter-spacing:-0.005em;
+    font-size:16px; line-height:1.72; letter-spacing:-0.01em;
     word-break:keep-all; -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:760px; margin:0 auto;}
@@ -35,98 +47,143 @@
   .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);}
   .logo-mark{width:36px; height:36px; flex:0 0 auto; display:block;}
   .logo-name{display:flex; flex-direction:column; line-height:1.2;}
-  .logo-name b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:18px; color:var(--ink);}
-  .logo-name span{font-family:'Bodoni Moda','Times New Roman',serif; font-size:8.5px; letter-spacing:.24em; color:var(--ink-3); margin-top:2px;}
-  .back{font-size:12.5px; color:var(--ink-2); text-decoration:none; padding:5px 0; white-space:nowrap;}
-  .back:hover{color:var(--brand);}
+  .logo-name b{font-family:'Pretendard',sans-serif; font-weight:800; font-size:18px; color:var(--ink); letter-spacing:-0.03em;}
+  .logo-name span{font-family:'Bodoni Moda','Times New Roman',serif; font-size:8.5px; letter-spacing:.24em; color:var(--gold); margin-top:2px;}
+  .back{font-size:12.5px; font-weight:600; color:var(--ink-2); text-decoration:none; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#FFFFFF; white-space:nowrap; transition:color .18s ease, border-color .18s ease;}
+  .back:hover{color:var(--gold); border-color:rgba(91,108,255,.4);}
 
   .sheet{
     position:relative;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:20px;
+    background:var(--card);
+    border:1px solid rgba(24,27,34,.08);
+    border-radius:24px;
     box-shadow:var(--shadow);
     padding:30px 24px 28px;
     overflow:hidden;
   }
-  .sheet::before{
-    content:""; position:absolute; inset:8px;
-    border:1px solid rgba(184,74,47,.12); border-radius:13px;
-    pointer-events:none;
-  }
-  .inner{position:relative;}
+  .inner{position:relative; z-index:1;}
   .kicker{
-    font-family:'Bodoni Moda','Times New Roman',serif;
-    font-size:10px; letter-spacing:.26em; text-transform:uppercase;
-    color:var(--brand); margin-bottom:8px;
+    font-family:'Pretendard',sans-serif; font-weight:700;
+    font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:10px;
   }
   h1{
-    font-family:'Jua','Pretendard',sans-serif; font-weight:400;
-    font-size:clamp(26px, 5vw, 34px); line-height:1.3; letter-spacing:-0.015em;
-    margin:0 0 6px; color:var(--ink);
+    font-family:'Hahmlet','Nanum Myeongjo','AppleMyungjo',Georgia,serif; font-weight:700;
+    font-size:clamp(26px, 5vw, 34px); line-height:1.38; letter-spacing:-0.025em;
+    margin:0 0 12px; color:var(--ink);
   }
-  .eff{font-size:12px; color:var(--ink-3); margin:0 0 16px;}
-
-  .summary{
-    display:grid; grid-template-columns:1fr; gap:7px;
-    margin:0 0 6px;
-  }
-  @media (min-width: 560px){
-    .summary{grid-template-columns:1fr 1fr;}
-  }
-  .summary .sitem{
-    display:flex; align-items:flex-start; gap:9px;
-    border:1px solid var(--line); border-radius:12px;
-    background:var(--paper-2); padding:10px 12px;
-    font-size:12.5px; line-height:1.55; color:var(--ink-2);
-  }
-  .summary .sitem .mark{
-    flex:0 0 auto; width:20px; height:20px; border-radius:50%;
-    display:grid; place-items:center; margin-top:1px;
-    background:var(--brand); color:#fff8ee; font-size:11px; font-weight:700; line-height:1;
-  }
-  .summary .sitem b{display:block; color:var(--ink); font-weight:700; font-size:12.5px;}
-
+  h1 em{font-style:normal; color:var(--gold);}
+  .eff{margin:0 0 22px; font-size:13px; color:var(--ink-3); line-height:1.6;}
+  .lead{margin:0 0 10px; font-size:16px; line-height:1.86; color:#2B313C;}
+  .lead b{color:var(--ink); font-weight:700;}
   h2{
-    font-family:'Jua','Pretendard',sans-serif; font-weight:400;
-    font-size:18px; letter-spacing:-0.01em; color:var(--ink);
-    margin:26px 0 8px; padding-top:16px; border-top:1px dashed var(--line);
-    display:flex; align-items:center; gap:8px;
+    font-family:'Hahmlet','Nanum Myeongjo',Georgia,serif; font-weight:700;
+    font-size:20px; letter-spacing:-0.02em; color:var(--ink);
+    margin:34px 0 12px; padding-top:22px; border-top:1px solid rgba(24,27,34,.08);
+    display:flex; align-items:center; gap:9px; line-height:1.45;
   }
+  h2 .dot{width:5px; height:5px; border-radius:50%; flex:0 0 auto; background:var(--gold);}
   h2 .num{
-    flex:0 0 auto; width:22px; height:22px; border-radius:7px;
-    display:grid; place-items:center;
-    background:var(--brand-pale); color:var(--brand);
-    font-family:'Bodoni Moda','Times New Roman',serif; font-size:11px;
+    flex:0 0 auto; display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px;
+    border-radius:8px; background:#EEF1FF; color:var(--gold);
+    font-family:'Pretendard',sans-serif; font-size:12px; font-weight:800; letter-spacing:0;
   }
-  p{margin:0 0 10px; font-size:14px; color:var(--ink-2); line-height:1.78;}
-  ul{margin:0 0 10px; padding:0 0 0 18px; font-size:14px; color:var(--ink-2); line-height:1.78;}
-  li{margin-bottom:5px;}
+  p{margin:0 0 14px; font-size:15px; color:#343A46; line-height:1.88;}
+  p b{color:var(--ink);}
+  ul, ol{margin:6px 0 16px; padding:0 0 0 19px; font-size:15px; color:#343A46; line-height:1.82;}
+  li{margin-bottom:7px;}
+  li::marker{color:var(--gold);}
   li b{color:var(--ink); font-weight:700;}
-  a.inline{color:var(--brand); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(184,74,47,.35); word-break:break-all;}
+  a.inline{color:var(--gold); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(91,108,255,.4);}
+
+  .summary{display:grid; gap:8px; margin:0 0 24px;}
+  .sitem{
+    display:flex; align-items:flex-start; gap:10px; padding:12px 14px;
+    border:1px solid rgba(24,27,34,.08); border-radius:14px; background:#F8FAFC;
+    font-size:13.5px; line-height:1.62; color:var(--ink-2);
+  }
+  .sitem b{display:block; margin-bottom:2px; font-size:14px; color:var(--ink);}
+  .mark{flex:0 0 auto; font-weight:800; line-height:1.5; color:var(--gold);}
   .note{
-    background:var(--paper-2); border:1px solid var(--line); border-radius:12px;
-    padding:12px 14px; font-size:13px; line-height:1.72; color:var(--ink-2); margin:0 0 10px;
+    margin:14px 0 20px; padding:14px 16px; border:1px solid rgba(24,27,34,.08); border-radius:14px;
+    background:#F5F7FA; font-size:14px; line-height:1.78; color:#343A46;
   }
   .note b{color:var(--ink);}
+
+  .tlist{display:grid; gap:8px; margin:8px 0 14px;}
+  .titem{
+    display:flex; align-items:center; gap:12px;
+    border:1px solid rgba(24,27,34,.08); border-radius:14px;
+    background:#FFFFFF;
+    padding:11px 14px;
+    text-decoration:none; color:var(--ink);
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .titem:hover{
+    border-color:rgba(91,108,255,.4);
+    transform:translateX(2px);
+    box-shadow:0 10px 24px -18px rgba(91,108,255,.5);
+  }
+  .titem .tico{
+    flex:0 0 auto; width:34px; height:34px; border-radius:11px;
+    display:grid; place-items:center;
+    background:#EEF1FF; color:var(--gold);
+    font-family:'Pretendard',sans-serif; font-size:11.5px; font-weight:800; letter-spacing:0;
+  }
+  .titem .tbody{display:flex; flex-direction:column; min-width:0;}
+  .titem b{font-size:14px; font-weight:600; color:var(--ink); line-height:1.45;}
+  .titem span{font-size:12px; color:var(--ink-2); margin-top:2px; line-height:1.5;}
+  .titem .arr{margin-left:auto; color:var(--gold); font-size:14px;}
+  .titem.new{border-color:#CBD6FF; background:#FBFCFF;}
+  .titem.new .tico{background:#E4E9FF; color:#4C5FE0;}
+  .titem.new .arr{color:#4C5FE0;}
+
+  .rule-box{
+    background:#F8FAFC;
+    border:1px solid rgba(24,27,34,.08); border-radius:16px;
+    padding:14px 16px 12px; margin:10px 0 6px;
+  }
+  .rule-box ul{margin:0; padding-left:17px;}
+  .rule-box li::marker{color:var(--gold);}
+  .contact-box{
+    margin-top:10px; padding:14px 16px;
+    border:1px solid rgba(24,27,34,.08); border-radius:16px;
+    background:#F8FAFC;
+    font-size:14px; color:var(--ink-2); line-height:1.8;
+  }
+  .contact-box b{color:var(--gold);}
   .todo{
     display:inline-block; padding:0 4px;
-    border-bottom:1.5px dashed var(--brand);
-    color:var(--brand); font-weight:700;
+    border-bottom:1.5px dashed var(--ruby);
+    color:var(--ink); font-weight:700;
   }
+  .todo-note{display:block; margin-top:6px; font-size:11.5px; color:var(--ink-3);}
 
   .foot{
-    margin-top:20px; padding-top:16px; border-top:1px solid var(--line);
+    margin-top:26px; padding-top:16px; border-top:1px solid rgba(24,27,34,.08);
     text-align:center; font-size:11.5px; line-height:1.8; color:var(--ink-3);
   }
-  .foot nav{display:flex; justify-content:center; gap:14px; margin:6px 0; flex-wrap:wrap;}
-  .foot nav a{color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(184,74,47,.3);}
-  .foot nav a:hover{color:var(--brand);}
+  .foot nav{display:flex; justify-content:center; gap:4px 14px; margin:6px 0; flex-wrap:wrap;}
+  .foot nav a{color:var(--ink-2); text-decoration:none;}
+  .foot nav a:hover{color:var(--gold);}
+  .foot p{margin:0; font-size:11.5px; color:var(--ink-3); line-height:1.8;}
 
   @media (min-width: 640px){
     .sheet{padding:38px 40px 34px;}
   }
 </style>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="canonical" href="https://jrumj27.github.io/privacy.html">
+<link rel="stylesheet" href="assets/cozy-v2.css">
 </head>
 <body>
 <div class="wrap">
@@ -134,12 +191,14 @@
   <header class="top">
     <a class="logo" href="index.html" aria-label="코지 테스트 랩 홈">
       <svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <rect x="3" y="3" width="42" height="42" rx="13" fill="#b84a2f"/>
-        <path d="M20 13 v7 l-6.5 11 a5 5 0 0 0 4.3 7.5 h8.4 a5 5 0 0 0 4.3 -7.5 L24 20 v-7" fill="none" stroke="#fff6e8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M17.5 27 h13" stroke="#fff6e8" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="22" cy="31.5" r="1.6" fill="#fff6e8"/>
-        <circle cx="26.5" cy="29.5" r="1.3" fill="#fff6e8"/>
-        <path d="M33 12 l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5z" fill="#ffd98a"/>
+        <rect x="3" y="3" width="42" height="42" rx="13" fill="#F1EEFF" stroke="#D9D2FF" stroke-width="1.2"/>
+        <rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="rgba(122,92,255,.22)" stroke-width=".7"/>
+        <circle cx="23" cy="25" r="9.6" fill="#7A5CFF"/>
+        <circle cx="27.6" cy="21.6" r="8.6" fill="#F1EEFF"/>
+        <path d="M30 13.5 l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2z" fill="#7A5CFF"/>
+        <circle cx="15.5" cy="32" r="1.5" fill="#2E96FF"/>
+        <circle cx="26" cy="36" r="1.1" fill="#FF6899"/>
+        <circle cx="14" cy="16" r="1.1" fill="#10B389"/>
       </svg>
       <span class="logo-name">
         <b>코지 테스트 랩</b>
@@ -151,15 +210,15 @@
 
   <main class="sheet">
     <div class="inner">
-      <div class="kicker">Privacy Policy</div>
+      <div class="kicker">✦ Privacy Policy ✦</div>
       <h1>개인정보처리방침</h1>
-      <p class="eff">시행일: 2026년 12월 16일 · 코지 테스트 랩(Cozy Test Lab)</p>
+      <p class="eff">시행일: 2026년 12월 30일 · 코지 테스트 랩(Cozy Test Lab)</p>
 
       <div class="summary" aria-label="핵심 요약">
         <div class="sitem"><span class="mark">✓</span><span><b>개인정보 수집 없음</b>회원가입·로그인·입력 폼이 없어요.</span></div>
         <div class="sitem"><span class="mark">✓</span><span><b>응답은 서버로 전송되지 않음</b>테스트 채점은 브라우저 안에서만 끝나요.</span></div>
         <div class="sitem"><span class="mark">✓</span><span><b>기기 저장소만 사용</b>마지막 결과 한 줄만 내 브라우저에 저장돼요.</span></div>
-        <div class="sitem"><span class="mark">✓</span><span><b>향후 광고 쿠키 안내</b>Google AdSense 도입 시 쿠키 사용 사실을 아래에 안내해요.</span></div>
+        <div class="sitem"><span class="mark">✓</span><span><b>광고·분석 쿠키 안내</b>Google AdSense와 Google Analytics 4가 사용하는 쿠키를 아래에 안내해요.</span></div>
       </div>
 
       <h2><span class="num">1</span>수집하는 개인정보</h2>
@@ -169,6 +228,9 @@
       </p>
       <p>
         테스트 문항에 대한 답변과 결과 계산은 전부 이용자의 기기(브라우저) 안에서 실행되며, 이용자가 결과를 어떻게 선택했는지 운영자가 알 수 있는 구조가 아닙니다.
+      </p>
+      <p>
+        사주·궁합 테스트에 입력하는 생년월일(과 선택 입력인 태어난 시간) 역시 이용자의 브라우저 안에서만 계산에 쓰이고 서버로 전송·저장되지 않으며, 공유용 주소(URL)에도 포함되지 않습니다.
       </p>
 
       <h2><span class="num">2</span>브라우저 로컬 저장소(localStorage) 사용</h2>
@@ -185,26 +247,29 @@
         <b>삭제하는 방법:</b> 브라우저 설정 → 개인정보 및 보안 → 사이트 데이터(또는 쿠키 및 사이트 데이터)에서 이 사이트의 데이터를 삭제하거나, 시크릿(비공개) 창으로 이용하시면 저장되지 않습니다.
       </div>
 
-      <h2><span class="num">3</span>쿠키 및 제3자 광고(Google AdSense) 안내</h2>
+      <h2><span class="num">3</span>쿠키 및 제3자 광고(Google AdSense)·분석(GA4) 안내</h2>
       <p>
-        현재 이 사이트는 광고를 게재하지 않으며, 화면에 표시된 점선 <b>'AD'</b> 박스는 광고가 들어갈 자리만 나타낸 것입니다.
+        코지 테스트 랩은 무료 운영을 위해 <b>Google AdSense</b> 광고를 게재하고 있으며, 방문 통계 분석을 위해 <b>Google Analytics 4(GA4)</b>를 사용합니다. 이를 위해 Google을 포함한 제3자 공급업체가 쿠키(예: DoubleClick 쿠키 등) 또는 이와 유사한 식별자를 사용할 수 있습니다.
       </p>
-      <p>
-        코지 테스트 랩은 무료 운영을 위해 <b>향후 Google AdSense 등 제3자 광고 서비스</b>를 도입할 수 있습니다. 광고가 게재되는 경우, Google을 포함한 제3자 공급업체는 쿠키(예: DoubleClick 쿠키 등)를 사용하여 이용자의 이전 방문 기록을 기반으로 광고를 게재할 수 있습니다.
-      </p>
+      <ul>
+        <li><b>Google AdSense:</b> Google 및 제3자 광고 사업자는 이전 방문 기록을 기반으로 맞춤형 광고를 게재하기 위해 쿠키를 사용할 수 있습니다. 광고가 들어가는 자리에는 광고임을 알 수 있는 안내를 표시합니다.</li>
+        <li><b>Google Analytics 4(GA4):</b> 방문자 수·유입 경로·체류 시간 같은 이용 통계를 익명으로 집계하기 위해 쿠키를 사용합니다. 테스트 문항의 응답 내용과 생년월일 등 입력값은 GA4로 전송되지 않습니다.</li>
+        <li><b>서버 직접 수집 없음:</b> 운영자는 별도의 회원가입·댓글·문의 입력 폼을 운영하지 않으며, 테스트 응답을 서버에 저장하지 않습니다.</li>
+      </ul>
       <ul>
         <li>Google의 광고 쿠키 사용 방침: <a class="inline" href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">https://policies.google.com/technologies/ads</a></li>
         <li>Google 개인정보처리방침: <a class="inline" href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
         <li>맞춤형 광고 설정 해제(광고 설정): <a class="inline" href="https://www.google.com/settings/ads" target="_blank" rel="noopener">https://www.google.com/settings/ads</a></li>
       </ul>
       <p>
-        이용자는 브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다. 다만 쿠키를 거부하면 광고가 이용자의 관심사와 무관하게 표시될 수 있습니다. 그 밖의 제3자 광고 사업자의 쿠키 처리 방식은 해당 사업자의 개인정보처리방침을 참고해 주세요.
+        이용자는 브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다. 다만 쿠키를 거부하면 광고가 이용자의 관심사와 무관하게 표시될 수 있고, 일부 방문 통계 집계가 제한될 수 있습니다. 그 밖의 제3자 광고 사업자의 쿠키 처리 방식은 해당 사업자의 개인정보처리방침을 참고해 주세요.
       </p>
 
       <h2><span class="num">4</span>제3자 제공 및 처리 위탁</h2>
       <p>
         운영자는 이용자의 개인정보를 수집하지 않으므로 제3자에게 제공하거나 처리 업무를 위탁하는 개인정보가 없습니다.
         다만 이 사이트가 GitHub Pages 등 정적 웹 호스팅 서비스를 통해 제공되는 경우, 해당 호스팅 사업자가 서비스 제공 과정에서 접속 기록(IP 주소, 접속 시각, 브라우저 정보 등)을 자체 개인정보처리방침에 따라 처리할 수 있습니다.
+        또한 Google LLC가 광고 게재(AdSense)와 방문 통계(GA4)를 위해 쿠키·접속 기록 등을 자체 개인정보처리방침에 따라 처리할 수 있습니다.
       </p>
 
       <h2><span class="num">5</span>이용자의 권리</h2>
@@ -226,15 +291,17 @@
       <h2><span class="num">8</span>문의처</h2>
       <p>이 개인정보처리방침에 관한 문의는 아래 이메일로 보내 주세요.</p>
       <div class="note">
-        <b>문의 이메일:</b> <span class="todo">[운영자 이메일을 여기에 입력해 주세요]</span><br>
-        <span style="font-size:11.5px; color:var(--ink-3);">사이트를 공개하기 전에 이 자리를 실제 문의 메일 주소로 바꿔 주세요.</span>
+        <b>문의 이메일:</b> <span style="font-weight:700;color:var(--gold-soft)">kathy3377@naver.com</span><br>
+        <span style="font-size:11.5px; color:var(--ink-3);"></span>
       </div>
 
       <footer class="foot">
         <nav aria-label="하단 메뉴">
           <a href="index.html">전체 테스트</a>
+          <a href="guides/index.html">가이드</a>
           <a href="about.html">사이트 소개</a>
           <a href="privacy.html">개인정보처리방침</a>
+          <a href="terms.html">이용약관</a>
         </nav>
         <p>&copy; 2026 Cozy Test Lab · 재미로 보는 가벼운 성향 테스트 모음</p>
       </footer>

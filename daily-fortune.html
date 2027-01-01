@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA">
+<meta name="description" content="12띠·12별자리로 보는 오늘의 운세. 총운 점수와 연애·금전·일·건강 4대 운세, 행운의 시간·컬러·메뉴·귀인, 오늘의 데일리 럭키 미션과 연속 출석까지. 매일 자정에 새로 열리는 오늘의 운세를 원터치로 확인해 보세요.">
+<meta property="og:title" content="오늘의 운세 &amp; 데일리 럭키 미션 | 코지 테스트 랩">
+<meta property="og:description" content="12띠·12별자리로 보는 오늘의 운세. 총운 점수 · 4대 운세 · 행운의 시간·컬러·메뉴·귀인 · 데일리 럭키 미션.">
+<meta property="og:type" content="website">
+<title>오늘의 운세 &amp; 데일리 럭키 미션 | 코지 테스트 랩</title>
+<meta name="google-adsense-account" content="ca-pub-4377727390374183">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4377727390374183" crossorigin="anonymous"></script>
+<style>
+    :root{
+    --bg:#F5F7FA;
+    --card:#FFFFFF;
+    --card-2:#F7F9FE;
+    --ink:#181B22;
+    --ink-2:#5E6776;
+    --ink-3:#8B93A2;
+    --gold:#5B6CFF;
+    --gold-soft:#4C5FE0;
+    --violet:#7A5CFF;
+    --cyan:#10B389;
+    --pink:#FF6899;
+    --line:rgba(24,27,34,.10);
+    --line-gold:rgba(91,108,255,.26);
+    --font-body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-display:'Hahmlet', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+    --font-label:'Bodoni Moda', 'Times New Roman', serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  [hidden]{display:none !important;}
+  html,body{margin:0; padding:0;}
+  body{
+    min-height:100dvh;
+    padding:calc(14px + env(safe-area-inset-top)) 12px calc(34px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:radial-gradient(96% 34% at 50% 0%, #EEF3FF 0%, rgba(245,247,250,0) 72%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px; line-height:1.65; letter-spacing:-0.005em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:480px; margin:0 auto;}
+  .sheet{
+    position:relative;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFE 62%,#F7F9FC 100%);
+    border:1px solid rgba(122,92,255,.24);
+    border-radius:20px;
+    box-shadow:0 18px 44px -30px rgba(24,27,34,.26), 0 1px 2px rgba(24,27,34,.04);
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:""; position:absolute; inset:7px; border-radius:14px;
+    border:1px solid rgba(91,108,255,.1);
+    pointer-events:none;
+  }
+  .inner{position:relative; padding:16px 17px 24px;}
+
+  /* ---------- site nav ---------- */
+  .sitenav{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:0 0 14px; padding-bottom:10px;
+    border-bottom:1px dashed rgba(122,92,255,.22);
+  }
+  .sitenav a{font-size:11.5px; color:var(--ink-2); text-decoration:none; padding:3px 0;}
+  .sitenav a:hover{color:var(--gold);}
+  .sitenav .brand{
+    font-family:var(--font-label); font-size:9px; letter-spacing:.24em;
+    color:var(--ink-3);
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.on{display:block; animation:rise .42s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes rise{from{opacity:0; transform:translateY(9px);} to{opacity:1; transform:none;}}
+  @keyframes pop{0%{opacity:0; transform:scale(.92);} 60%{opacity:1; transform:scale(1.015);} 100%{opacity:1; transform:scale(1);}}
+  @keyframes twinkle{0%,100%{opacity:.35;} 50%{opacity:1;}}
+
+  /* ---------- hero ---------- */
+  .kicker{
+    font-family:var(--font-label); font-size:9.5px; letter-spacing:.26em;
+    text-transform:uppercase; color:rgba(91,108,255,.78);
+  }
+  h1.title{
+    font-family:var(--font-display); font-weight:800;
+    font-size:26px; line-height:1.32; letter-spacing:-0.02em;
+    margin:7px 0 9px; color:var(--ink);
+  }
+  h1.title em{font-style:normal; color:var(--gold); text-shadow:0 0 26px rgba(91,108,255,.4);}
+  .lede{margin:0; font-size:13.5px; line-height:1.72; color:var(--ink-2);}
+  .lede b{color:var(--ink); font-weight:700;}
+  .hero{position:relative; display:flex; justify-content:center; align-items:center; margin:6px 0 -2px;}
+  .hero-card{width:158px; height:158px; display:block; filter:drop-shadow(0 18px 30px rgba(24,27,34,.16));}
+  .hero .tw{animation:twinkle 3.4s ease-in-out infinite;}
+
+  /* ---------- my sign card ---------- */
+  .mycard{
+    margin-top:15px; padding:14px 14px 13px;
+    border:1px solid rgba(91,108,255,.34); border-radius:16px;
+    background:radial-gradient(130% 150% at 0% 0%, rgba(122,92,255,.26), rgba(255,255,255,.92) 62%);
+    box-shadow:0 16px 34px -24px rgba(122,92,255,.9);
+  }
+  .my-kicker{font-family:var(--font-label); font-size:8.5px; letter-spacing:.22em; color:rgba(91,108,255,.85);}
+  .my-row{display:flex; align-items:center; gap:11px; margin:5px 0 11px;}
+  .my-emo{
+    width:44px; height:44px; flex:0 0 auto; display:grid; place-items:center;
+    border-radius:13px; font-size:23px; line-height:1;
+    background:rgba(24,27,34,.06); border:1px solid rgba(24,27,34,.12);
+  }
+  .my-emo.glyph{font-family:var(--font-display); font-size:22px; color:var(--gold);}
+  .my-name{font-family:var(--font-display); font-size:19px; font-weight:800; color:var(--ink); line-height:1.24;}
+  .my-sub{font-size:11.5px; color:var(--ink-3); margin-top:2px;}
+
+  /* ---------- tabs + grid ---------- */
+  .tabs{
+    display:flex; gap:5px; padding:5px; margin:16px 0 10px;
+    border-radius:12px; background:rgba(24,27,34,.045);
+    border:1px solid rgba(122,92,255,.18);
+  }
+  .tab{
+    flex:1; border:0; background:none; cursor:pointer; font-family:inherit;
+    font-size:13px; font-weight:700; color:var(--ink-3);
+    padding:9px 6px; border-radius:9px; transition:color .18s, background .18s, box-shadow .18s;
+  }
+  .tab[aria-selected="true"]{
+    color:#4C5FE0;
+    background:linear-gradient(180deg,#EEF1FF,#E4E9FF);
+    box-shadow:0 0 0 1px rgba(91,108,255,.35), 0 8px 18px -12px rgba(91,108,255,.4);
+  }
+  .pick-hint{font-size:11px; color:var(--ink-3); text-align:center; margin:0 0 9px; line-height:1.55;}
+  .sign-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:7px;}
+  .sign{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:10px 2px 9px; border-radius:12px; cursor:pointer;
+    border:1px solid rgba(24,27,34,.08);
+    background:linear-gradient(180deg, rgba(24,27,34,.05), rgba(24,27,34,.012));
+    color:var(--ink); font-family:inherit;
+    transition:transform .16s ease, border-color .16s ease, background .16s ease;
+  }
+  .sign:active{transform:scale(.97);}
+  .sign:hover{border-color:rgba(122,92,255,.48); background:rgba(122,92,255,.13);}
+  .sign-ico{font-size:22px; line-height:1.12; filter:drop-shadow(0 2px 6px rgba(24,27,34,.16));}
+  .sign.glyph .sign-ico{font-family:var(--font-display); font-size:20px; color:var(--gold-soft);}
+  .sign-ko{font-size:10.5px; color:var(--ink-2); letter-spacing:-0.01em; line-height:1.3;}
+  .sign.mine{
+    border-color:rgba(91,108,255,.62);
+    background:radial-gradient(120% 120% at 50% 0%, rgba(91,108,255,.22), rgba(91,108,255,.04));
+  }
+  .mine-tag{
+    position:absolute; top:-5px; right:-4px;
+    font-family:var(--font-label); font-size:7px; letter-spacing:.12em;
+    background:var(--gold); color:#FFFFFF; padding:1px 4px 2px; border-radius:4px; font-weight:800;
+  }
+
+  /* ---------- ad slot ---------- */
+  .adslot{
+    position:relative; margin:16px 0 2px; padding:15px 12px 14px;
+    border:1.5px dashed rgba(122,92,255,.32); border-radius:11px;
+    background:repeating-linear-gradient(45deg, rgba(122,92,255,.05) 0 6px, rgba(122,92,255,0) 6px 13px);
+    text-align:center;
+  }
+  .adslot .ad-tag{
+    position:absolute; top:-8px; left:11px; padding:0 5px; border-radius:3px;
+    background:#FFFFFF; border:1px solid rgba(122,92,255,.32);
+    font-family:var(--font-label); font-size:8.5px; letter-spacing:.2em;
+    color:rgba(91,108,255,.85); line-height:1.6;
+  }
+  .adslot .ad-txt{font-size:10.5px; color:var(--ink-3); letter-spacing:.01em; line-height:1.6;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:block; width:100%; border:0; cursor:pointer; font-family:inherit;
+    font-size:15px; font-weight:800; letter-spacing:.01em;
+    padding:15px 16px; border-radius:12px;
+    background:linear-gradient(135deg,#6C7BFF 0%,#5B6CFF 52%,#4C5FE0 100%);
+    color:#FFFFFF;
+    box-shadow:0 12px 26px -16px rgba(91,108,255,.5), inset 0 1px 0 rgba(24,27,34,.3);
+    transition:transform .16s ease, box-shadow .16s ease, opacity .16s;
+  }
+  .btn:active{transform:translateY(1px) scale(.995);}
+  .btn.ghost{
+    background:#EEF1FF; color:#4C5FE0;
+    border:1px solid rgba(122,92,255,.42);
+    box-shadow:none; font-weight:700; font-size:13px; padding:12px 12px;
+  }
+  .btn.ghost:active{background:rgba(122,92,255,.18);}
+
+  /* ---------- result head ---------- */
+  .res-top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 8px; margin-bottom:12px;}
+  .res-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 11px 5px 9px; border-radius:99px;
+    border:1px solid rgba(91,108,255,.38); background:rgba(91,108,255,.09);
+    font-size:12px; color:var(--gold-soft); font-weight:700;
+  }
+  .res-badge .b-ico{font-size:14px; line-height:1; color:var(--gold);}
+  .res-badge .b-ico.glyph{font-family:var(--font-display); font-size:16px; color:var(--gold-soft);}
+  .res-date{font-size:10.5px; color:var(--ink-3); white-space:nowrap;}
+  .score-wrap{text-align:center;}
+  .score-ring{position:relative; width:168px; height:168px; margin:0 auto;}
+  .score-ring svg{width:100%; height:100%; display:block;}
+  .ring-bg{fill:none; stroke:rgba(24,27,34,.08); stroke-width:9;}
+  .ring-fg{
+    fill:none; stroke:url(#ringGrad); stroke-width:9; stroke-linecap:round;
+    transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.3,1);
+  }
+  .ring-halo{fill:url(#ringHalo);}
+  .score-mid{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; pointer-events:none;
+  }
+  .score-kicker{font-family:var(--font-label); font-size:8px; letter-spacing:.24em; color:var(--ink-3);}
+  .score-num{
+    font-family:var(--font-display); font-size:46px; font-weight:800; line-height:1.02;
+    color:var(--gold-soft); letter-spacing:-0.03em;
+    text-shadow:0 0 30px rgba(91,108,255,.45);
+  }
+  .score-max{font-size:10px; color:var(--ink-3); margin-top:1px; letter-spacing:.06em;}
+  .verdict{
+    display:inline-block; margin:6px 0 0; padding:3px 11px 4px; border-radius:99px;
+    font-size:10.5px; font-weight:700; letter-spacing:.02em;
+    border:1px solid rgba(16,179,137,.38); background:rgba(16,179,137,.1); color:var(--cyan);
+  }
+  .res-line{
+    font-family:var(--font-display); font-size:16.5px; font-weight:700;
+    line-height:1.58; letter-spacing:-0.01em; color:var(--ink);
+    text-align:center; margin:11px 6px 2px;
+  }
+
+  /* ---------- section label ---------- */
+  .sec-label{
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--font-label); font-size:9px; letter-spacing:.22em;
+    text-transform:uppercase; color:rgba(91,108,255,.72);
+    margin:18px 0 9px;
+  }
+  .sec-label::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(91,108,255,.3), transparent);}
+  .sec-label.plain{margin-top:0;}
+
+  .flow{font-size:13.5px; line-height:1.8; color:var(--ink-2); margin:0;}
+  .flow b{color:var(--gold-soft); font-weight:700;}
+
+  /* ---------- gauges ---------- */
+  .gauge{margin-top:12px;}
+  .gauge:first-of-type{margin-top:2px;}
+  .gauge-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:5px;}
+  .gauge-name{font-size:12.5px; font-weight:700; color:var(--ink); display:flex; align-items:baseline; gap:5px;}
+  .gauge-name i{font-style:normal; font-family:var(--font-label); font-size:8px; letter-spacing:.16em; color:var(--ink-3);}
+  .gauge-val{font-size:10.5px; color:var(--ink-3); display:flex; align-items:baseline; gap:4px;}
+  .gauge-val b{font-size:15px; color:var(--ink); font-family:var(--font-display); letter-spacing:-0.02em;}
+  .gauge-bar{height:7px; border-radius:99px; background:rgba(24,27,34,.07); overflow:hidden;}
+  .gauge-fill{height:100%; width:0; border-radius:99px; transition:width .95s cubic-bezier(.2,.8,.3,1);}
+
+  .warn{
+    margin-top:12px; padding:10px 12px;
+    border-left:2px solid rgba(255,104,153,.65);
+    background:rgba(255,104,153,.07);
+    border-radius:0 11px 11px 0;
+    font-size:12px; line-height:1.66; color:#8A3A55;
+  }
+  .warn b{color:#B03A63; font-weight:700;}
+
+  /* ---------- lucky set ---------- */
+  .lucky{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .lucky-card{
+    border:1px solid rgba(24,27,34,.075); border-radius:13px; padding:10px 11px 11px;
+    background:linear-gradient(180deg, rgba(24,27,34,.055), rgba(24,27,34,.014));
+  }
+  .lucky-k{font-family:var(--font-label); font-size:8px; letter-spacing:.18em; color:rgba(91,108,255,.82);}
+  .lucky-v{
+    margin-top:4px; font-size:13px; font-weight:700; color:var(--ink); line-height:1.42;
+    display:flex; align-items:center; gap:6px;
+  }
+  .lucky-s{font-size:10.5px; color:var(--ink-3); margin-top:3px; line-height:1.5;}
+  .sw{width:12px; height:12px; flex:0 0 auto; border-radius:50%; box-shadow:0 0 0 1px rgba(24,27,34,.28), 0 0 10px currentColor;}
+
+  /* ---------- mission ---------- */
+  .mission{
+    position:relative; overflow:hidden;
+    margin-top:4px; padding:14px 14px 14px; border-radius:16px;
+    border:1px solid rgba(122,92,255,.42);
+    background:
+      radial-gradient(120% 130% at 100% 0%, rgba(122,92,255,.26), rgba(122,92,255,0) 62%),
+      linear-gradient(180deg, rgba(248,249,255,.96), rgba(255,255,255,.96));
+    box-shadow:0 18px 38px -28px rgba(122,92,255,.9);
+  }
+  .mission.done{border-color:rgba(91,108,255,.55); box-shadow:0 18px 38px -26px rgba(91,108,255,.8);}
+  .m-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .m-kicker{font-family:var(--font-label); font-size:8.5px; letter-spacing:.2em; color:rgba(122,92,255,.95);}
+  .mission.done .m-kicker{color:rgba(91,108,255,.95);}
+  .m-day{font-family:var(--font-label); font-size:8px; letter-spacing:.18em; color:var(--ink-3);}
+  .m-body{display:flex; align-items:flex-start; gap:10px; margin:9px 0 0;}
+  .m-ico{
+    flex:0 0 auto; width:38px; height:38px; border-radius:12px;
+    display:grid; place-items:center; font-size:19px; line-height:1;
+    background:rgba(24,27,34,.06); border:1px solid rgba(24,27,34,.1);
+  }
+  .m-txt{font-family:var(--font-display); font-size:15.5px; font-weight:700; line-height:1.52; color:var(--ink);}
+  .m-why{margin:7px 0 12px; font-size:11.5px; line-height:1.62; color:var(--ink-3);}
+  .m-btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    width:100%; cursor:pointer; font-family:inherit;
+    font-size:13.5px; font-weight:800; letter-spacing:.01em;
+    padding:12px 13px; border-radius:11px;
+    border:1px dashed rgba(16,179,137,.5); background:rgba(16,179,137,.09); color:var(--cyan);
+    transition:background .18s ease, color .18s ease, border-color .18s ease, transform .16s ease;
+  }
+  .m-btn:active{transform:scale(.993);}
+  .m-btn.done{
+    border:1px solid rgba(91,108,255,.7); border-style:solid;
+    background:linear-gradient(135deg,#6C7BFF,#5B6CFF); color:#FFFFFF;
+    box-shadow:0 10px 24px -16px rgba(91,108,255,.95);
+  }
+  .m-btn .m-chk{font-size:13px;}
+  .spark{
+    position:absolute; left:50%; top:52%; width:5px; height:5px; border-radius:50%;
+    background:var(--gold); pointer-events:none; opacity:0;
+  }
+  .spark.go{animation:sparkOut .78s ease-out forwards;}
+  @keyframes sparkOut{
+    0%{opacity:1; transform:translate(-50%,-50%) scale(1.1);}
+    100%{opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.15);}
+  }
+
+  /* ---------- streak + countdown ---------- */
+  .meta-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:9px;}
+  .meta-card{
+    border:1px solid rgba(24,27,34,.075); border-radius:13px; padding:10px 11px 11px;
+    background:linear-gradient(180deg, rgba(24,27,34,.05), rgba(24,27,34,.012));
+  }
+  .meta-k{font-family:var(--font-label); font-size:8px; letter-spacing:.18em; color:var(--ink-3);}
+  .meta-v{margin-top:4px; font-size:13px; font-weight:700; color:var(--ink); line-height:1.35;}
+  .meta-v b{font-family:var(--font-display); font-size:19px; color:var(--gold-soft); letter-spacing:-0.02em;}
+  .meta-s{font-size:10px; color:var(--ink-3); margin-top:2px; line-height:1.45;}
+  .cd-time{
+    font-family:var(--font-label); font-size:20px; font-weight:700; letter-spacing:.04em;
+    color:var(--gold-soft); font-variant-numeric:tabular-nums;
+    text-shadow:0 0 18px rgba(91,108,255,.35); margin-top:2px;
+  }
+
+  /* ---------- 7-day flow ---------- */
+  .week-chart{display:flex; align-items:flex-end; gap:6px; height:96px; padding:4px 2px 0;}
+  .wk{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:5px;}
+  .wk-bar{
+    width:100%; border-radius:6px 6px 3px 3px; min-height:7px;
+    background:linear-gradient(180deg, rgba(122,92,255,.8), rgba(122,92,255,.22));
+    transition:height .8s cubic-bezier(.2,.8,.3,1);
+  }
+  .wk.today .wk-bar{background:linear-gradient(180deg,#8B9BFF,#5B6CFF); box-shadow:0 0 16px rgba(91,108,255,.45);}
+  .wk.peak .wk-bar{outline:1px solid rgba(16,179,137,.85); outline-offset:1px;}
+  .wk-lb{font-size:9px; color:var(--ink-3); line-height:1.2; white-space:nowrap;}
+  .wk.today .wk-lb{color:var(--gold); font-weight:800;}
+  .week-note{font-size:11px; color:var(--ink-2); margin:9px 0 0; text-align:center; line-height:1.6;}
+  .week-note b{color:var(--cyan); font-weight:700;}
+
+  /* ---------- actions ---------- */
+  .actions{margin-top:16px;}
+  .action-row{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+  .share-tip{text-align:center; font-size:10.5px; color:var(--ink-3); margin:9px 0 0; line-height:1.55;}
+
+  /* ---------- recs ---------- */
+  .recs{margin-top:18px;}
+  .recs-title{
+    font-family:var(--font-label); font-size:9px; letter-spacing:.2em;
+    text-transform:uppercase; color:rgba(91,108,255,.72);
+    text-align:center; margin-bottom:9px;
+  }
+  .recs-grid{display:grid; gap:8px;}
+  .rec{
+    display:flex; align-items:center; gap:10px;
+    border:1px solid rgba(24,27,34,.08); border-radius:13px;
+    background:linear-gradient(180deg, rgba(24,27,34,.05), rgba(24,27,34,.012));
+    padding:11px 12px; text-decoration:none; color:var(--ink);
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .rec:active{transform:scale(.99);}
+  .rec-ico{
+    flex:0 0 auto; width:36px; height:36px; border-radius:10px;
+    display:grid; place-items:center; font-size:17px;
+    background:rgba(122,92,255,.14); border:1px solid rgba(122,92,255,.28);
+  }
+  .rec-body{display:flex; flex-direction:column; min-width:0;}
+  .rec-body b{font-size:12px; font-weight:700; line-height:1.4; color:var(--ink);}
+  .rec-body span{font-size:10px; color:var(--ink-3); margin-top:2px; line-height:1.45;}
+  .rec-arrow{margin-left:auto; color:var(--gold); font-size:13px; flex:0 0 auto;}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:18px; padding-top:12px;
+    border-top:1px solid rgba(24,27,34,.07);
+    font-size:10px; line-height:1.8; color:var(--ink-3); text-align:center;
+  }
+  .foot b{color:var(--ink-2); font-weight:600;}
+  .foot a{color:var(--ink-2); text-decoration:underline; text-underline-offset:2px; text-decoration-color:rgba(122,92,255,.35);}
+  .foot a:hover{color:var(--gold);}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    max-width:min(88vw, 380px); text-align:center;
+    background:rgba(24,27,34,.96); color:#fff;
+    border:1px solid rgba(122,92,255,.4);
+    font-size:12.5px; padding:9px 16px; border-radius:99px;
+    opacity:0; pointer-events:none;
+    transition:opacity .24s ease, transform .24s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  @media (min-width: 430px){
+    .sign-grid{grid-template-columns:repeat(6,1fr);}
+    .lucky{grid-template-columns:1fr 1fr;}
+  }
+  @media (min-width: 700px){
+    html[data-wide] body{padding-top:30px; padding-bottom:44px;}
+    html[data-wide] .page{max-width:600px;}
+    html[data-wide] .inner{padding:22px 26px 28px;}
+    html[data-wide] h1.title{font-size:30px;}
+    html[data-wide] .hero-card{width:176px; height:176px;}
+    html[data-wide] .sign-grid{grid-template-columns:repeat(6,1fr); gap:9px;}
+    html[data-wide] .sign{padding:12px 2px 11px;}
+    html[data-wide] .sign-ico{font-size:24px;}
+    html[data-wide] .sign-ko{font-size:11.5px;}
+    html[data-wide] .gauges{display:grid; grid-template-columns:1fr 1fr; gap:6px 20px;}
+    html[data-wide] .lucky{grid-template-columns:repeat(4,1fr);}
+    html[data-wide] .lucky-v{font-size:12.5px;}
+    html[data-wide] .recs-grid{grid-template-columns:1fr 1fr;}
+    html[data-wide] .score-ring{width:186px; height:186px;}
+    html[data-wide] .score-num{font-size:52px;}
+    html[data-wide] .m-txt{font-size:16.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important; transition-duration:.001s !important;}
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BS2YC87NZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BS2YC87NZ2');
+</script>
+<link rel="stylesheet" href="assets/cozy-v2.css">
+<link rel="canonical" href="https://jrumj27.github.io/daily-fortune.html">
+</head>
+<body>
+
+<div class="page">
+  <div class="sheet">
+    <div class="inner">
+
+      <nav class="sitenav" aria-label="사이트 메뉴">
+        <a href="index.html">&larr; 전체 테스트 목록</a>
+        <span class="brand">COZY TEST LAB</span>
+      </nav>
+
+      <!-- ================= CHOOSE ================= -->
+      <section class="screen on" id="screen-start">
+        <div class="kicker">Daily Fortune &amp; Lucky Mission</div>
+        <h1 class="title">오늘의 <em>운세</em> &amp;<br>데일리 럭키 미션</h1>
+        <p class="lede">12띠 또는 12별자리 중 편한 쪽을 탭하면<br><b>오늘 하루의 운세</b>가 바로 열려요.</p>
+
+        <div class="hero" aria-hidden="true">
+          <svg class="hero-card" viewBox="0 0 200 200" role="img" aria-label="타로 카드와 초승달">
+            <defs>
+              <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#9f6bff" stop-opacity=".55"/>
+                <stop offset="65%" stop-color="#9f6bff" stop-opacity=".12"/>
+                <stop offset="100%" stop-color="#9f6bff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="cardG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1d1840"/>
+                <stop offset="100%" stop-color="#131126"/>
+              </linearGradient>
+              <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7e4a4"/>
+                <stop offset="52%" stop-color="#e5c158"/>
+                <stop offset="100%" stop-color="#a9822f"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="102" r="88" fill="url(#halo)"/>
+            <circle cx="100" cy="102" r="76" fill="none" stroke="rgba(229,193,88,.26)" stroke-width="1" stroke-dasharray="2 7"/>
+            <circle cx="100" cy="102" r="66" fill="none" stroke="rgba(159,107,255,.22)" stroke-width="1"/>
+            <g transform="rotate(-7 100 102)">
+              <rect x="60" y="26" width="80" height="152" rx="10" fill="url(#cardG)" stroke="url(#goldG)" stroke-width="1.6"/>
+              <rect x="66" y="32" width="68" height="140" rx="6" fill="none" stroke="rgba(229,193,88,.34)" stroke-width=".8"/>
+              <path d="M106 66a26 26 0 1 0 0 52 31 31 0 1 1 0-52z" fill="url(#goldG)"/>
+              <path d="M80 56l1.9 4.6 4.6 1.9-4.6 1.9L80 69l-1.9-4.6L73.5 62.5l4.6-1.9z" fill="#f7e4a4" opacity=".92"/>
+              <path d="M124 122l1.5 3.6 3.6 1.5-3.6 1.5-1.5 3.6-1.5-3.6-3.6-1.5 3.6-1.5z" fill="#3ce6d4" opacity=".85"/>
+              <circle cx="82" cy="118" r="1.7" fill="#f7e4a4" opacity=".7"/>
+              <circle cx="120" cy="58" r="1.4" fill="#3ce6d4" opacity=".8"/>
+              <path d="M100 150h0" stroke="#e5c158"/>
+              <path d="M88 150h24" stroke="rgba(229,193,88,.5)" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M94 157h12" stroke="rgba(229,193,88,.32)" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <path class="tw" d="M34 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f7e4a4" opacity=".85"/>
+            <path class="tw" style="animation-delay:1.2s" d="M168 74l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#3ce6d4" opacity=".8"/>
+            <circle class="tw" style="animation-delay:2.1s" cx="40" cy="140" r="2" fill="#9f6bff"/>
+            <circle class="tw" style="animation-delay:.6s" cx="164" cy="132" r="1.6" fill="#e5c158"/>
+          </svg>
+        </div>
+
+        <!-- MY SIGN (saved) -->
+        <div class="mycard" id="myCard" hidden>
+          <div class="my-kicker">MY SIGN</div>
+          <div class="my-row">
+            <span class="my-emo" id="myEmo">🐭</span>
+            <div>
+              <div class="my-name" id="myName">쥐띠</div>
+              <div class="my-sub" id="mySub">오늘도 왔네요</div>
+            </div>
+          </div>
+          <button class="btn" id="myGo" type="button">오늘 운세 바로 보기</button>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="띠 또는 별자리 선택">
+          <button class="tab" id="tabZodiac" role="tab" aria-selected="true" type="button">12띠</button>
+          <button class="tab" id="tabStar" role="tab" aria-selected="false" type="button">12별자리</button>
+        </div>
+        <p class="pick-hint" id="pickHint">한 번 고르면 다음부터는 원터치로 오늘 운세가 열려요.</p>
+        <div class="sign-grid" id="signGrid" role="group" aria-label="띠 선택"></div>
+
+        <!-- ===== AD 1 ===== -->
+        <div class="adslot">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+      </section>
+
+      <!-- ================= RESULT ================= -->
+      <section class="screen" id="screen-result">
+        <div class="res-top">
+          <span class="res-badge"><span class="b-ico" id="resIco">🐭</span><span id="resName">쥐띠</span></span>
+          <span class="res-date" id="resDate">2026년 12월 16일 수요일</span>
+        </div>
+
+        <div class="score-wrap">
+          <div class="score-ring">
+            <svg viewBox="0 0 168 168" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e5c158"/>
+                  <stop offset="52%" stop-color="#9f6bff"/>
+                  <stop offset="100%" stop-color="#3ce6d4"/>
+                </linearGradient>
+                <radialGradient id="ringHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#9f6bff" stop-opacity=".22"/>
+                  <stop offset="100%" stop-color="#9f6bff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle class="ring-halo" cx="84" cy="84" r="76"/>
+              <circle class="ring-bg" cx="84" cy="84" r="66"/>
+              <circle class="ring-fg" id="ringFg" cx="84" cy="84" r="66" transform="rotate(-90 84 84)" stroke-dasharray="414.7" stroke-dashoffset="414.7"/>
+            </svg>
+            <div class="score-mid">
+              <span class="score-kicker">TODAY</span>
+              <span class="score-num" id="scoreNum">0</span>
+              <span class="score-max">/ 100점</span>
+            </div>
+          </div>
+          <span class="verdict" id="verdict">좋은 흐름</span>
+          <p class="res-line" id="resLine"></p>
+        </div>
+
+        <!-- ===== AD 2 ===== -->
+        <div class="adslot">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <h2 class="sec-label">오늘의 흐름</h2>
+        <p class="flow" id="flowText"></p>
+
+        <h2 class="sec-label">4대 운세</h2>
+        <div class="gauges" id="gauges"></div>
+        <div class="warn" id="warnBox"></div>
+
+        <!-- ===== AD 3 ===== -->
+        <div class="adslot">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <h2 class="sec-label">오늘의 럭키 세트</h2>
+        <div class="lucky" id="lucky"></div>
+
+        <h2 class="sec-label">데일리 럭키 미션</h2>
+        <div class="mission" id="missionCard">
+          <div class="m-head">
+            <span class="m-kicker">DAILY LUCKY MISSION</span>
+            <span class="m-day" id="mDay">TODAY</span>
+          </div>
+          <div class="m-body">
+            <span class="m-ico" id="mIco">☕</span>
+            <div class="m-txt" id="mTxt"></div>
+          </div>
+          <p class="m-why" id="mWhy"></p>
+          <button class="m-btn" id="mBtn" type="button" aria-pressed="false">
+            <span class="m-chk" aria-hidden="true">○</span><span id="mBtnTxt">미션 완료 체크하기</span>
+          </button>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-k">STREAK</div>
+            <div class="meta-v"><b id="streakNum">0</b>일 연속</div>
+            <div class="meta-s" id="totalNum">아직 오늘 미션 전이에요</div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-k">NEXT FORTUNE</div>
+            <div class="cd-time" id="cdTime">00:00:00</div>
+            <div class="meta-s">내일 운세까지 남은 시간</div>
+          </div>
+        </div>
+
+        <!-- ===== AD 4 ===== -->
+        <div class="adslot">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <h2 class="sec-label">앞으로 7일 운세 흐름</h2>
+        <div class="week-chart" id="weekChart" aria-hidden="true"></div>
+        <p class="week-note" id="weekNote"></p>
+
+        <div class="actions">
+          <button class="btn" id="shareBtn" type="button">친구에게 공유하기</button>
+          <div class="action-row">
+            <button class="btn ghost" id="copyBtn" type="button">결과 복사</button>
+            <button class="btn ghost" id="changeBtn" type="button">내 띠 바꾸기</button>
+          </div>
+          <p class="share-tip">미션을 완료하면 연속 출석이 쌓여요. 하루를 건너뛰면 다시 1일부터!</p>
+        </div>
+
+        <!-- ===== AD 5 ===== -->
+        <div class="adslot">
+          <span class="ad-tag">AD</span>
+          <span class="ad-txt">광고 영역 &middot; Google AdSense 배너가 들어갈 자리</span>
+          <!-- ▼ 애드센스 승인 후, 이 자리에 &lt;ins class="adsbygoogle" ...&gt; 광고 코드를 붙여넣으세요 -->
+        </div>
+
+        <div class="recs" aria-label="다른 테스트 추천">
+          <div class="recs-title">다른 테스트도 해보기</div>
+          <div class="recs-grid">
+            <a class="rec" href="saju-2027.html">
+              <span class="rec-ico" aria-hidden="true">🔮</span>
+              <span class="rec-body">
+                <b>2027 사주·오행 신년운세</b>
+                <span>생년월일로 보는 사주팔자와 오행 밸런스</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="rec" href="newyear-fortune.html">
+              <span class="rec-ico" aria-hidden="true">🧧</span>
+              <span class="rec-body">
+                <b>2027 새해 럭키 키워드 &amp; 부적 테스트</b>
+                <span>7문항으로 찾는 내 부적과 행운 포인트</span>
+              </span>
+              <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 테스트 안내 · 해석 포인트 · FAQ (정적 콘텐츠) ===== -->
+<section class="gz" aria-labelledby="gz-title">
+  <span class="gz-kicker">TEST GUIDE · 이 테스트 안내</span>
+  <h2 id="gz-title">오늘의 운세 & 데일리 럭키 미션 — 이 테스트 안내</h2>
+  <p>내 띠(12지)와 별자리만 고르면 매일 달라지는 오늘의 4대 운세(종합·애정·재물·일/학업) 점수와 행운의 메뉴·시간대·색깔, 오늘의 럭키 미션을 알려 주는 데일리 운세예요.</p>
+  <p>날짜를 기준으로 띠·별자리의 오늘 기운을 계산하며, 결과는 기기에만 저장돼요.</p>
+  <p class="gz-extra-text">띠는 태어난 해의 지지, 별자리는 생일에 따른 태양 별자리를 기준으로 해요. 입력한 띠는 서버로 전송되지 않고, 같은 날 다시 열면 오늘의 결과를 그대로 볼 수 있어요. 운세는 재미와 기분 전환을 위한 콘텐츠예요.</p>
+  <h3>해석 포인트</h3>
+  <ul><li>운세 점수는 그날의 간지(일진)와 띠·별자리 상징을 조합한 재미용 지표예요.</li><li>럭키 미션은 작게 실천해 보기 좋은 오늘의 한 가지 행동이에요.</li><li>7일 흐름을 함께 보면 이번 주 기운의 변화를 가늠할 수 있어요.</li></ul>
+  <h3>자주 묻는 질문 (FAQ)</h3>
+  <dl class="gz-faq"><dt>내 띠를 모르면?</dt><dd>태어난 해의 띠를 고르면 돼요. 출생 연도만으로도 알 수 있어요.</dd><dt>운세 점수가 낮게 나왔는데요?</dt><dd>낮은 점수는 쉬어 가라는 신호로 가볍게 받아들이면 돼요.</dd><dt>매일 바뀌나요?</dt><dd>네, 날짜(일진)에 따라 매일 새로 계산돼요.</dd></dl>
+  <div class="gz-links"><a href="guides/2027-jeongmi-year.html">📖 2027년 정미년(붉은 양의 해) 알아보기 <span>가이드 읽기</span></a><a href="guides/east-vs-west-astrology.html">📖 동양 사주와 서양 점성술의 차이 <span>가이드 읽기</span></a></div>
+  <p class="gz-note">이 테스트는 재미와 참고를 위한 콘텐츠이며, 결과는 브라우저 안에서만 계산됩니다.</p>
+</section>
+
+<p class="foot">
+        <b>코지 테스트 랩</b> &middot; 재미로 보는 오늘의 운세 &middot; 응답은 서버에 저장되지 않아요<br>
+        <a href="index.html">전체 테스트</a> &middot; <a href="about.html">사이트 소개</a> &middot; <a href="privacy.html">개인정보처리방침</a> &middot; <a href="guides/index.html">가이드</a> &middot; <a href="terms.html">이용약관</a>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =======================================================================
+     DATA
+     ======================================================================= */
+  var SIGNS = {
+    zodiac: [
+      { key: "rat",     ko: "쥐띠",     emo: "🐭", trait: "재빠른 눈치와 순발력" },
+      { key: "ox",      ko: "소띠",     emo: "🐮", trait: "묵묵히 쌓아 올리는 힘" },
+      { key: "tiger",   ko: "호랑이띠", emo: "🐯", trait: "과감한 결단과 존재감" },
+      { key: "rabbit",  ko: "토끼띠",   emo: "🐰", trait: "부드러운 친화력과 섬세함" },
+      { key: "dragon",  ko: "용띠",     emo: "🐲", trait: "큰 그림을 그리는 기세" },
+      { key: "snake",   ko: "뱀띠",     emo: "🐍", trait: "조용한 관찰과 정확한 타이밍" },
+      { key: "horse",   ko: "말띠",     emo: "🐴", trait: "멈추지 않는 추진력" },
+      { key: "sheep",   ko: "양띠",     emo: "🐑", trait: "따뜻한 공감과 배려" },
+      { key: "monkey",  ko: "원숭이띠", emo: "🐵", trait: "유연한 재치와 응용력" },
+      { key: "rooster", ko: "닭띠",     emo: "🐔", trait: "꼼꼼한 정리와 확실한 마무리" },
+      { key: "dog",     ko: "개띠",     emo: "🐶", trait: "한결같은 의리와 신뢰" },
+      { key: "pig",     ko: "돼지띠",   emo: "🐷", trait: "넉넉한 복과 편안한 기운" }
+    ],
+    star: [
+      { key: "aries",       ko: "양자리",     glyph: "♈", range: "3.21~4.19",  trait: "먼저 뛰어드는 추진력" },
+      { key: "taurus",      ko: "황소자리",   glyph: "♉", range: "4.20~5.20",  trait: "흔들리지 않는 안정감" },
+      { key: "gemini",      ko: "쌍둥이자리", glyph: "♊", range: "5.21~6.21",  trait: "말랑한 아이디어와 대화" },
+      { key: "cancer",      ko: "게자리",     glyph: "♋", range: "6.22~7.22",  trait: "깊은 정과 포근함" },
+      { key: "leo",         ko: "사자자리",   glyph: "♌", range: "7.23~8.22",  trait: "무대를 밝히는 자신감" },
+      { key: "virgo",       ko: "처녀자리",   glyph: "♍", range: "8.23~9.22",  trait: "섬세한 손길과 분석력" },
+      { key: "libra",       ko: "천칭자리",   glyph: "♎", range: "9.23~10.22", trait: "균형 잡힌 미적 감각" },
+      { key: "scorpio",     ko: "전갈자리",   glyph: "♏", range: "10.23~11.22", trait: "한 우물을 파는 집중력" },
+      { key: "sagittarius", ko: "사수자리",   glyph: "♐", range: "11.23~12.21", trait: "지평선을 향한 자유로움" },
+      { key: "capricorn",   ko: "염소자리",   glyph: "♑", range: "12.22~1.19", trait: "꾸준함으로 완성하는 힘" },
+      { key: "aquarius",    ko: "물병자리",   glyph: "♒", range: "1.20~2.18",  trait: "남다른 시선과 아이디어" },
+      { key: "pisces",      ko: "물고기자리", glyph: "♓", range: "2.19~3.20",  trait: "상상력과 다정함" }
+    ]
+  };
+
+  var GAUGES = [
+    { key: "love",   ko: "연애운",        en: "LOVE",   from: "#FF6899", to: "#ffc2d5" },
+    { key: "money",  ko: "금전운",        en: "MONEY",  from: "#5B6CFF", to: "#f7e4a4" },
+    { key: "work",   ko: "일·학업운",     en: "WORK",   from: "#7A5CFF", to: "#c9b0ff" },
+    { key: "health", ko: "컨디션·건강운", en: "HEALTH", from: "#10B389", to: "#9df3e9" }
+  ];
+
+  var LINES = {
+    high: [
+      "밀어붙이는 만큼 돌아오는 날, 욕심 조금은 괜찮아요.",
+      "오늘은 내 편이 되어 주는 날이에요. 하고 싶던 말, 꺼내 보세요.",
+      "막혀 있던 일이 생각보다 쉽게 풀리는 하루.",
+      "누가 봐도 좋은 흐름, 평소보다 한 발 앞서 움직여 보세요.",
+      "작은 결심이 크게 돌아오는 날, 시작이 반쯤은 된 셈이에요.",
+      "기회가 두 번 노크하는 날, 두 번째는 꼭 잡으세요.",
+      "말이 잘 통하고 일이 잘 붙는 날, 사람을 만나면 이득이에요.",
+      "오늘의 나는 생각보다 강해요. 미뤄 둔 일 하나를 끝내 보세요.",
+      "운이 뒤에서 밀어 주는 날, 방향만 틀리지 않으면 됩니다.",
+      "기분 좋은 일이 작게 여러 번 생기는 하루."
+    ],
+    mid: [
+      "무난한 하루, 그 안에 작은 기쁨이 숨어 있어요.",
+      "급할 것 없이 한 걸음씩, 오늘 몫만 해내면 충분해요.",
+      "평소처럼만 해도 반은 성공인 날이에요.",
+      "조금 엇갈려도 크게 틀어지지 않는 하루.",
+      "작은 성취 하나가 하루 전체를 바꿔 놓을 수 있어요.",
+      "누군가의 도움 한 번이면 훌쩍 풀리는 날.",
+      "기대보다 담백하지만, 담백한 게 오래가요.",
+      "오늘은 내 리듬대로 가는 게 가장 좋아요.",
+      "한 번 쉬어 가면 더 잘 굴러가는 하루.",
+      "무리하지 않으면 알찬 하루가 됩니다."
+    ],
+    low: [
+      "조금 천천히 가도 괜찮은 날, 서두르면 놓쳐요.",
+      "작은 일에 마음이 흔들릴 수 있어요. 한 박자 쉬고 반응하세요.",
+      "오늘은 이기는 것보다 지키는 게 이득이에요.",
+      "컨디션이 먼저예요. 잘 챙기면 흐름이 바뀝니다.",
+      "계획이 살짝 어긋나도 괜찮아요. 다시 짜면 돼요.",
+      "말 한마디가 오해가 되기 쉬운 날, 짧게 말하세요.",
+      "욕심을 반만 내려놓으면 오히려 편안한 하루.",
+      "오늘의 운은 저녁에 올라와요. 오후까지는 무리하지 마세요.",
+      "잘 안 풀리는 건 내 탓이 아니에요. 물 흐르듯 넘기세요.",
+      "쉬는 것도 오늘의 할 일이에요."
+    ]
+  };
+
+  var MOOD = {
+    high: ["기회가 눈에 잘 띄는", "흐름이 매끄럽게 이어지는", "자신감이 자연스럽게 붙는", "하고 싶던 일이 잘 풀리는"],
+    mid:  ["무난하게 굴러가는", "작은 성취가 하나씩 쌓이는", "평소 리듬대로 가면 되는", "엇갈려도 크게 틀어지지 않는"],
+    low:  ["조금 천천히 가야 하는", "쉬어 가며 가면 좋은", "한 박자 늦춰도 괜찮은"]
+  };
+
+  var HIGH = {
+    love:   "마음이 통하는 대화가 잘 풀려요. 먼저 한마디 건네 보세요.",
+    money:  "돈이 새는 구멍 하나만 막아도 남는 게 보이는 날이에요.",
+    work:   "집중이 잘 붙어요. 제일 어려운 일을 먼저 배치해 보세요.",
+    health: "몸의 신호가 또렷해요. 잘 챙기면 하루가 훨씬 가벼워져요."
+  };
+
+  var LOW = {
+    love:   "마음이 앞서면 말이 꼬이기 쉬워요. 오늘은 듣는 쪽이 유리해요.",
+    money:  "충동 결제 하나가 하루를 흔들 수 있어요. 장바구니는 내일로 미뤄 두세요.",
+    work:   "집중이 흩어지기 쉬워요. 할 일을 세 개로 줄여 보세요.",
+    health: "무리하면 다음 날로 이어져요. 오늘은 일찍 접는 게 이득이에요."
+  };
+
+  var TIMES = [
+    { label: "아침 6시~8시",   s: 6,  e: 8 },
+    { label: "오전 8시~10시",  s: 8,  e: 10 },
+    { label: "오전 10시~12시", s: 10, e: 12 },
+    { label: "낮 12시~2시",    s: 12, e: 14 },
+    { label: "오후 2시~4시",   s: 14, e: 16 },
+    { label: "오후 4시~6시",   s: 16, e: 18 },
+    { label: "저녁 6시~8시",   s: 18, e: 20 },
+    { label: "밤 8시~10시",    s: 20, e: 22 },
+    { label: "밤 10시~12시",   s: 22, e: 24 }
+  ];
+
+  var COLORS = [
+    { name: "네온 바이올렛", hex: "#9f6bff" },
+    { name: "타로 골드",     hex: "#e5c158" },
+    { name: "미드나잇 시안", hex: "#3ce6d4" },
+    { name: "살구빛",        hex: "#f2a98b" },
+    { name: "라일락",        hex: "#b79cf0" },
+    { name: "딥 그린",       hex: "#3f7d63" },
+    { name: "버터 옐로",     hex: "#f3d97a" },
+    { name: "코랄 레드",     hex: "#ef6a6a" },
+    { name: "아이스 블루",   hex: "#86c7e8" },
+    { name: "오트 베이지",   hex: "#d9c7a7" },
+    { name: "자두빛",        hex: "#7d4a8f" },
+    { name: "모스 그린",     hex: "#7f9a5c" }
+  ];
+
+  var MENUS = [
+    { name: "따뜻한 어묵국", why: "몸을 데우는 국물 한 모금" },
+    { name: "크림 라떼",     why: "달콤함이 필요한 날" },
+    { name: "김치찌개",      why: "든든함이 최고의 행운" },
+    { name: "연어 덮밥",     why: "기운을 채우는 한 그릇" },
+    { name: "잔치국수",      why: "가볍게, 길게 가는 날" },
+    { name: "치킨",          why: "오늘은 참아도 안 되는 맛" },
+    { name: "떡볶이",        why: "매콤함이 스트레스를 밀어내요" },
+    { name: "샌드위치",      why: "가볍게 집중하고 싶은 날" },
+    { name: "카레라이스",    why: "노란 기운이 행운을 부른대요" },
+    { name: "만두",          why: "한 입에 기분 전환" },
+    { name: "된장찌개",      why: "익숙한 맛이 제일 든든" },
+    { name: "파스타",        why: "조금 특별한 저녁" },
+    { name: "붕어빵",        why: "겨울의 작은 사치" },
+    { name: "샐러드",        why: "몸이 가벼워지는 선택" },
+    { name: "규동",          why: "빠르게, 확실하게" },
+    { name: "호떡",          why: "달콤함이 손끝에서 시작" }
+  ];
+
+  var NOBLES = [
+    { name: "말수 적은 동료",       why: "조용히 결정적인 한마디를 건네는 사람" },
+    { name: "오래된 친구",          why: "말하지 않아도 알아주는 사람" },
+    { name: "낯선 선배",            why: "처음인 나에게 길을 알려 줄 사람" },
+    { name: "가족 중 한 사람",      why: "잔소리 속에 답이 있는 사람" },
+    { name: "단골 가게 사장님",     why: "익숙한 자리에서 반가운 소식을 주는 사람" },
+    { name: "동갑내기 후배",        why: "기운을 옮겨 주는 사람" },
+    { name: "같은 팀 동료",         why: "내 빈틈을 채워 주는 사람" },
+    { name: "오랜만에 연락한 사람", why: "끊긴 인연을 이어 주는 사람" },
+    { name: "산책길에서 마주친 이웃", why: "짧은 인사가 운을 여는 사람" },
+    { name: "첫인상이 무뚝뚝한 사람", why: "알고 보면 제일 챙겨 주는 사람" },
+    { name: "온라인에서 만난 사람", why: "멀리서도 힌트를 주는 사람" },
+    { name: "윗사람",               why: "한 번의 조언이 오래 가는 사람" }
+  ];
+
+  var MISSIONS = [
+    { ico: "☕", text: "오후에 따뜻한 차 한 잔 마시며 5분 쉬기",       why: "몸을 데우면 마음도 천천히 풀려요." },
+    { ico: "💌", text: "오래 연락 안 한 사람에게 안부 한 줄 보내기",   why: "먼저 건넨 인사는 오늘의 나를 가볍게 해 줘요." },
+    { ico: "🥬", text: "점심에 채소 반찬 하나 더 고르기",              why: "오후의 컨디션은 점심에 반쯤 결정돼요." },
+    { ico: "📵", text: "자기 전 스마트폰 10분 먼저 내려놓기",          why: "잠들기 전 10분이 내일 아침을 바꿔요." },
+    { ico: "🚶", text: "10분만 산책하고 하늘 한 번 올려다보기",        why: "고개를 들면 생각도 같이 넓어져요." },
+    { ico: "💧", text: "물 한 잔 마시고 어깨 돌리기 3번",              why: "물 한 잔이면 충분한 리셋이 돼요." },
+    { ico: "🧺", text: "안 쓰는 물건 하나 정리하기",                   why: "비운 자리만큼 마음도 넓어져요." },
+    { ico: "🧾", text: "오늘 쓴 돈 한 줄 기록하기",                    why: "기록만 해도 새는 돈이 눈에 보여요." },
+    { ico: "🎧", text: "좋아하는 노래 한 곡 끝까지 듣기",              why: "딴생각 없이 듣는 3분은 진짜 휴식이에요." },
+    { ico: "🪟", text: "창문 5분 열어 환기하기",                       why: "방 공기부터 바꾸면 기분도 바뀌어요." },
+    { ico: "📝", text: "내일 할 일 3개만 적어 두기",                   why: "미리 적어 두면 밤이 편해져요." },
+    { ico: "🪞", text: "거울 보고 칭찬 한마디 하기",                   why: "오늘 하루를 버텨 줄 사람은 결국 나예요." },
+    { ico: "🚪", text: "엘리베이터 대신 계단 한 층",                   why: "한 층의 용기가 생각보다 뿌듯해요." },
+    { ico: "🫧", text: "따뜻한 물로 손 씻으며 10초 숨 고르기",        why: "손끝부터 진정되면 머리도 따라와요." },
+    { ico: "🙏", text: "오늘 고마웠던 사람 한 명 떠올리기",            why: "고마움은 기억만 해도 마음이 데워져요." },
+    { ico: "🍳", text: "냉장고 재료로 한 끼 해 먹기",                  why: "직접 만든 한 끼는 마음까지 채워 줘요." },
+    { ico: "📖", text: "책 5쪽만 읽기",                                why: "5쪽이면 충분해요. 내일 또 5쪽." },
+    { ico: "🗑️", text: "가방 속 영수증 버리기",                       why: "가방이 가벼우면 하루도 가벼워요." },
+    { ico: "🤫", text: "이어폰 빼고 3분 조용히 있기",                  why: "소리를 끄면 생각이 정리돼요." },
+    { ico: "👕", text: "내일 입을 옷 미리 걸어 두기",                  why: "아침의 10분은 밤의 나에게서 빌려오는 거예요." },
+    { ico: "😊", text: "반가운 이모티콘 하나 보내기",                  why: "짧은 인사가 하루의 온도를 올려요." },
+    { ico: "☀️", text: "점심 후 5분 햇빛 쬐기",                       why: "햇빛 5분은 커피 한 잔보다 확실해요." },
+    { ico: "✅", text: "미뤄 둔 작은 연락 하나 처리하기",              why: "미룬 일은 생각보다 5분이면 끝나요." },
+    { ico: "🛒", text: "오늘 사고 싶은 것 하나, 내일로 미루기",        why: "하루만 미뤄도 진짜 원했는지 알 수 있어요." },
+    { ico: "🪙", text: "동전 하나 저금통에 넣기",                      why: "모으는 재미가 지갑보다 마음에 먼저 와요." },
+    { ico: "🖼️", text: "좋아하는 사진 한 장 골라 두기",               why: "좋아하는 걸 곁에 두면 하루가 부드러워져요." },
+    { ico: "👟", text: "신발장 정리하고 한 켤레 정리하기",             why: "나가는 문 앞을 정리하면 마음도 정리돼요." },
+    { ico: "🫖", text: "따뜻한 물로 목을 적시고 심호흡 3번",          why: "긴장은 숨에서부터 풀려요." },
+    { ico: "🌙", text: "잠들기 전 오늘 잘한 일 하나 적기",             why: "잘한 일은 적어 둬야 기억에 남아요." },
+    { ico: "📦", text: "택배 상자 하나 접어서 버리기",                 why: "치운 자리는 눈에 보이는 성취가 돼요." }
+  ];
+
+  var STORE_KEY = "cozyLab.dailyFortune.v1";
+  var WEEK_DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  var RING_C = 2 * Math.PI * 66; /* r=66 */
+
+  /* =======================================================================
+     UTIL
+     ======================================================================= */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function hash32(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  /* mulberry32 seeded PRNG — same seed, same sequence, on every device */
+  function makeRng(seedStr) {
+    var a = hash32(seedStr);
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function josa(word, withBatchim, withoutBatchim) {
+    var ch = word.charCodeAt(word.length - 1);
+    if (ch >= 0xAC00 && ch <= 0xD7A3) return (ch - 0xAC00) % 28 === 0 ? withoutBatchim : withBatchim;
+    return withBatchim;
+  }
+
+  function dayStart(dt) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); }
+  function dateKey(dt) { return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate()); }
+  function addDays(dt, n) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+  function todayKey() { return dateKey(new Date()); }
+
+  function dateLabelKo(dt) {
+    return dt.getFullYear() + "년 " + (dt.getMonth() + 1) + "월 " + dt.getDate() + "일 " + WEEK_DAYS[dt.getDay()] + "요일";
+  }
+  function shortDateKo(dt) { return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일"; }
+
+  function tierOf(score) { return score >= 85 ? "high" : (score >= 72 ? "mid" : "low"); }
+
+  function verdictOf(score) {
+    if (score >= 90) return "최상의 흐름";
+    if (score >= 80) return "좋은 흐름";
+    if (score >= 70) return "무난한 흐름";
+    return "천천히 가는 흐름";
+  }
+
+  function gaugeWord(v) {
+    if (v >= 90) return "최상";
+    if (v >= 80) return "좋음";
+    if (v >= 70) return "무난";
+    if (v >= 60) return "잠잠";
+    return "주의";
+  }
+
+  /* =======================================================================
+     DETERMINISTIC FORTUNE  (date + sign -> same result everywhere)
+     ======================================================================= */
+  function getFortune(type, key, dk) {
+    var rng = makeRng("cozy-daily-fortune|v1|" + dk + "|" + type + "|" + key);
+
+    var score = 60 + Math.floor(rng() * 40);            /* 60 ~ 99 */
+    var tier = tierOf(score);
+
+    var g = {};
+    for (var i = 0; i < GAUGES.length; i++) {
+      var k = GAUGES[i].key;
+      g[k] = clamp(score + Math.round((rng() * 2 - 1) * 20), 45, 99);
+    }
+
+    var line = pick(rng, LINES[tier]);
+    var mood = pick(rng, MOOD[tier]);
+    var time = TIMES[Math.floor(rng() * TIMES.length)];
+    var color = COLORS[Math.floor(rng() * COLORS.length)];
+    var menu = MENUS[Math.floor(rng() * MENUS.length)];
+    var noble = NOBLES[Math.floor(rng() * NOBLES.length)];
+    /* the daily mission is the same for everyone today, whichever sign you pick */
+    var mission = MISSIONS[Math.floor(makeRng("cozy-daily-mission|v1|" + dk)() * MISSIONS.length)];
+
+    /* strongest / weakest gauge (ties resolved by fixed gauge order) */
+    var best = GAUGES[0].key, worst = GAUGES[0].key;
+    for (var j = 1; j < GAUGES.length; j++) {
+      var kj = GAUGES[j].key;
+      if (g[kj] > g[best]) best = kj;
+      if (g[kj] < g[worst]) worst = kj;
+    }
+
+    var sign = findSign(type, key);
+
+    return {
+      dateKey: dk,
+      score: score,
+      tier: tier,
+      gauges: g,
+      line: line,
+      mood: mood,
+      flow: "타고난 " + sign.trait + josa(sign.trait, "이", "가") + " 오늘은 " + mood + " 하루예요. " + HIGH[best],
+      best: best,
+      worst: worst,
+      lucky: { time: time, color: color, menu: menu, noble: noble },
+      mission: mission
+    };
+  }
+
+  function findSign(type, key) {
+    var list = SIGNS[type];
+    if (!list) return null;
+    for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
+
+  function signIcon(s) { return s.emo || s.glyph; }
+
+  /* =======================================================================
+     STORAGE (all wrapped: the page still works with storage blocked)
+     ======================================================================= */
+  var memStore = null; /* fallback for browsers that block localStorage */
+
+  function cloneStore(d) { return JSON.parse(JSON.stringify(d)); }
+
+  function emptyStore() {
+    return { type: null, sign: null, streak: 0, lastDone: null, done: {}, total: 0, firstSeen: null };
+  }
+
+  function readStore() {
+    if (memStore) return cloneStore(memStore);
+    var empty = emptyStore();
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return empty;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return empty;
+      return {
+        type: (d.type === "zodiac" || d.type === "star") ? d.type : null,
+        sign: typeof d.sign === "string" ? d.sign : null,
+        streak: typeof d.streak === "number" ? d.streak : 0,
+        lastDone: typeof d.lastDone === "string" ? d.lastDone : null,
+        done: (d.done && typeof d.done === "object") ? d.done : {},
+        total: typeof d.total === "number" ? d.total : 0,
+        firstSeen: typeof d.firstSeen === "string" ? d.firstSeen : null
+      };
+    } catch (e) { return empty; }
+  }
+
+  function writeStore(d) {
+    memStore = cloneStore(d);
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { /* storage blocked: memory keeps this visit */ }
+  }
+
+  function pruneDone(done) {
+    var cutoff = dateKey(addDays(new Date(), -60));
+    for (var k in done) {
+      if (Object.prototype.hasOwnProperty.call(done, k) && k < cutoff) delete done[k];
+    }
+    return done;
+  }
+
+  /* streak that is actually live (a missed day resets it visually to 0) */
+  function liveStreak(d) {
+    if (!d.lastDone) return 0;
+    var today = todayKey();
+    if (d.lastDone === today) return d.streak;
+    var yesterday = dateKey(addDays(new Date(), -1));
+    if (d.lastDone === yesterday) return d.streak;
+    return 0;
+  }
+
+  /* =======================================================================
+     ELEMENTS
+     ======================================================================= */
+  var el = {
+    start: document.getElementById("screen-start"),
+    result: document.getElementById("screen-result"),
+    myCard: document.getElementById("myCard"),
+    myEmo: document.getElementById("myEmo"),
+    myName: document.getElementById("myName"),
+    mySub: document.getElementById("mySub"),
+    myGo: document.getElementById("myGo"),
+    tabZodiac: document.getElementById("tabZodiac"),
+    tabStar: document.getElementById("tabStar"),
+    pickHint: document.getElementById("pickHint"),
+    signGrid: document.getElementById("signGrid"),
+
+    resIco: document.getElementById("resIco"),
+    resName: document.getElementById("resName"),
+    resDate: document.getElementById("resDate"),
+    scoreNum: document.getElementById("scoreNum"),
+    ringFg: document.getElementById("ringFg"),
+    verdict: document.getElementById("verdict"),
+    resLine: document.getElementById("resLine"),
+    flowText: document.getElementById("flowText"),
+    gauges: document.getElementById("gauges"),
+    warnBox: document.getElementById("warnBox"),
+    lucky: document.getElementById("lucky"),
+    missionCard: document.getElementById("missionCard"),
+    mDay: document.getElementById("mDay"),
+    mIco: document.getElementById("mIco"),
+    mTxt: document.getElementById("mTxt"),
+    mWhy: document.getElementById("mWhy"),
+    mBtn: document.getElementById("mBtn"),
+    mBtnTxt: document.getElementById("mBtnTxt"),
+    streakNum: document.getElementById("streakNum"),
+    totalNum: document.getElementById("totalNum"),
+    cdTime: document.getElementById("cdTime"),
+    weekChart: document.getElementById("weekChart"),
+    weekNote: document.getElementById("weekNote"),
+    shareBtn: document.getElementById("shareBtn"),
+    copyBtn: document.getElementById("copyBtn"),
+    changeBtn: document.getElementById("changeBtn"),
+    toast: document.getElementById("toast")
+  };
+
+  var state = {
+    tab: "zodiac",
+    current: null,      /* { type, key, sign, f, dt } */
+    prevMission: null,  /* for undo */
+    fromLink: false
+  };
+
+  /* =======================================================================
+     UI HELPERS
+     ======================================================================= */
+  function show(screen) {
+    el.start.classList.remove("on");
+    el.result.classList.remove("on");
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    window.clearTimeout(toast._t);
+    toast._t = window.setTimeout(function () { el.toast.classList.remove("show"); }, 2100);
+  }
+
+  /* =======================================================================
+     START SCREEN
+     ======================================================================= */
+  function renderTabs() {
+    el.tabZodiac.setAttribute("aria-selected", state.tab === "zodiac" ? "true" : "false");
+    el.tabStar.setAttribute("aria-selected", state.tab === "star" ? "true" : "false");
+    el.signGrid.setAttribute("aria-label", state.tab === "zodiac" ? "띠 선택" : "별자리 선택");
+  }
+
+  function renderGrid() {
+    var d = readStore();
+    var list = SIGNS[state.tab];
+    var frag = document.createDocumentFragment();
+
+    list.forEach(function (s) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "sign" + (s.glyph && !s.emo ? " glyph" : "");
+      b.setAttribute("data-type", state.tab);
+      b.setAttribute("data-key", s.key);
+      var isMine = d.type === state.tab && d.sign === s.key;
+      if (isMine) b.classList.add("mine");
+      b.setAttribute("aria-label", s.ko + (isMine ? " (내 " + (state.tab === "zodiac" ? "띠" : "별자리") + ")" : "") + " 오늘의 운세 보기");
+
+      var ico = document.createElement("span");
+      ico.className = "sign-ico";
+      ico.textContent = signIcon(s);
+
+      var ko = document.createElement("span");
+      ko.className = "sign-ko";
+      ko.textContent = s.ko;
+
+      b.appendChild(ico);
+      b.appendChild(ko);
+      if (isMine) {
+        var tag = document.createElement("span");
+        tag.className = "mine-tag";
+        tag.textContent = "MY";
+        b.appendChild(tag);
+      }
+      b.addEventListener("click", function () { choose(state.tab, s.key); });
+      frag.appendChild(b);
+    });
+
+    el.signGrid.innerHTML = "";
+    el.signGrid.appendChild(frag);
+  }
+
+  function renderMyCard() {
+    var d = readStore();
+    var s = d.type && d.sign ? findSign(d.type, d.sign) : null;
+    if (!s) { el.myCard.hidden = true; return; }
+
+    el.myCard.hidden = false;
+    el.myEmo.textContent = signIcon(s);
+    el.myEmo.className = "my-emo" + (s.glyph && !s.emo ? " glyph" : "");
+    el.myName.textContent = s.ko;
+
+    var streak = liveStreak(d);
+    var bits = [];
+    if (d.done && d.done[todayKey()]) bits.push("오늘 미션 완료 ✨");
+    else bits.push("오늘 미션 아직이에요");
+    if (streak > 0) bits.push("연속 " + streak + "일째");
+    el.mySub.textContent = bits.join(" · ");
+
+    el.pickHint.textContent = "다른 " + (d.type === "zodiac" ? "띠" : "별자리") + "로 바꾸려면 아래에서 골라 주세요.";
+  }
+
+  function renderStart() {
+    renderTabs();
+    renderGrid();
+    renderMyCard();
+  }
+
+  el.tabZodiac.addEventListener("click", function () {
+    if (state.tab === "zodiac") return;
+    state.tab = "zodiac";
+    renderStart();
+  });
+  el.tabStar.addEventListener("click", function () {
+    if (state.tab === "star") return;
+    state.tab = "star";
+    renderStart();
+  });
+
+  el.myGo.addEventListener("click", function () {
+    var d = readStore();
+    if (!d.type || !d.sign) return;
+    openFortune(d.type, d.sign, { remember: false });
+  });
+
+  /* =======================================================================
+     CHOOSE + OPEN
+     ======================================================================= */
+  function choose(type, key) {
+    openFortune(type, key, { remember: true });
+  }
+
+  function openFortune(type, key, opts) {
+    var sign = findSign(type, key);
+    if (!sign) return;
+
+    if (opts && opts.remember) {
+      var d = readStore();
+      d.type = type;
+      d.sign = key;
+      if (!d.firstSeen) d.firstSeen = todayKey();
+      writeStore(d);
+      renderGrid();
+    }
+
+    renderResult(type, key);
+    show(el.result);
+    updateUrl(type, key);
+  }
+
+  function updateUrl(type, key) {
+    try {
+      if (!window.history || !window.history.replaceState) return;
+      var url = "?type=" + encodeURIComponent(type) + "&sign=" + encodeURIComponent(key);
+      window.history.replaceState(null, "", url);
+    } catch (e) { /* ignore */ }
+  }
+
+  /* =======================================================================
+     RESULT RENDER
+     ======================================================================= */
+  function renderResult(type, key) {
+    var sign = findSign(type, key);
+    if (!sign) return;
+
+    var now = new Date();
+    var dt = dayStart(now);
+    var dk = dateKey(dt);
+    var f = getFortune(type, key, dk);
+
+    state.current = { type: type, key: key, sign: sign, f: f, dt: dt };
+
+    el.resIco.textContent = signIcon(sign);
+    el.resIco.className = "b-ico" + (sign.glyph && !sign.emo ? " glyph" : "");
+    el.resName.textContent = sign.ko;
+    el.resDate.textContent = dateLabelKo(dt);
+
+    /* score ring */
+    var target = Math.round(f.score);
+    el.scoreNum.textContent = String(target);
+    el.ringFg.setAttribute("stroke-dasharray", String(RING_C));
+    el.ringFg.setAttribute("stroke-dashoffset", String(RING_C));
+    /* restart the draw animation */
+    void el.ringFg.getBoundingClientRect();
+    window.setTimeout(function () {
+      el.ringFg.setAttribute("stroke-dashoffset", String(RING_C * (1 - f.score / 100)));
+    }, 60);
+
+    el.verdict.textContent = verdictOf(f.score);
+    el.resLine.textContent = "“" + f.line + "”";
+
+    el.flowText.innerHTML = "";
+    var strong = document.createElement("b");
+    strong.textContent = sign.ko;
+    el.flowText.appendChild(strong);
+    el.flowText.appendChild(document.createTextNode(" · " + f.flow));
+
+    /* gauges */
+    el.gauges.innerHTML = "";
+    GAUGES.forEach(function (g) {
+      var v = f.gauges[g.key];
+      var row = document.createElement("div");
+      row.className = "gauge";
+      row.innerHTML =
+        '<div class="gauge-top">' +
+          '<span class="gauge-name">' + g.ko + '<i>' + g.en + '</i></span>' +
+          '<span class="gauge-val">' + gaugeWord(v) + ' <b>' + v + '</b></span>' +
+        '</div>' +
+        '<div class="gauge-bar" role="progressbar" aria-label="' + g.ko + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + v + '">' +
+          '<div class="gauge-fill" style="background:linear-gradient(90deg,' + g.from + ',' + g.to + ')"></div>' +
+        '</div>';
+      el.gauges.appendChild(row);
+      var fill = row.querySelector(".gauge-fill");
+      window.setTimeout(function () { fill.style.width = v + "%"; }, 80);
+    });
+
+    /* careful point */
+    var wg = GAUGES.filter(function (g) { return g.key === f.worst; })[0];
+    el.warnBox.innerHTML = "";
+    var wb = document.createElement("b");
+    wb.textContent = "주의 포인트 · " + wg.ko;
+    el.warnBox.appendChild(wb);
+    el.warnBox.appendChild(document.createElement("br"));
+    el.warnBox.appendChild(document.createTextNode(LOW[f.worst]));
+
+    /* lucky set */
+    el.lucky.innerHTML = "";
+    el.lucky.appendChild(luckyCard("LUCKY TIME", f.lucky.time.label, timeNote(f.lucky.time), null, "🕰"));
+    el.lucky.appendChild(luckyCard("LUCKY COLOR", f.lucky.color.name, "오늘 눈에 닿게 해 보세요", f.lucky.color.hex, null));
+    el.lucky.appendChild(luckyCard("LUCKY MENU", f.lucky.menu.name, f.lucky.menu.why, null, "🍽"));
+    el.lucky.appendChild(luckyCard("NOBLE PERSON", f.lucky.noble.name, f.lucky.noble.why, null, "🤝"));
+
+    /* mission */
+    renderMissionState();
+    el.mDay.textContent = "TODAY · " + shortDateKo(dt);
+
+    /* streak + countdown */
+    renderStreak();
+
+    /* 7 day chart */
+    renderWeek(type, key, dt);
+
+    /* change button label */
+    el.changeBtn.textContent = "내 " + (type === "zodiac" ? "띠" : "별자리") + " 바꾸기";
+
+    tickCountdown();
+  }
+
+  function luckyCard(kicker, value, sub, colorHex, ico) {
+    var card = document.createElement("div");
+    card.className = "lucky-card";
+
+    var k = document.createElement("div");
+    k.className = "lucky-k";
+    k.textContent = kicker;
+
+    var v = document.createElement("div");
+    v.className = "lucky-v";
+    if (colorHex) {
+      var sw = document.createElement("span");
+      sw.className = "sw";
+      sw.style.background = colorHex;
+      sw.style.color = colorHex;
+      v.appendChild(sw);
+    } else if (ico) {
+      var s = document.createElement("span");
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = ico;
+      v.appendChild(s);
+    }
+    var vt = document.createElement("span");
+    vt.textContent = value;
+    v.appendChild(vt);
+
+    var s2 = document.createElement("div");
+    s2.className = "lucky-s";
+    s2.textContent = sub;
+
+    card.appendChild(k);
+    card.appendChild(v);
+    card.appendChild(s2);
+    return card;
+  }
+
+  function timeNote(time) {
+    var h = new Date().getHours();
+    if (h >= time.e) return "오늘은 지난 시간이에요 · 내일 노려보세요";
+    if (h >= time.s) return "지금이 행운의 시간이에요!";
+    return "이 시간대에 중요한 일을 해 보세요";
+  }
+
+  /* =======================================================================
+     MISSION + STREAK
+     ======================================================================= */
+  function renderMissionState() {
+    var cur = state.current;
+    if (!cur) return;
+    var d = readStore();
+    var today = todayKey();
+    var done = !!d.done[today];
+
+    el.mIco.textContent = cur.f.mission.ico;
+    el.mTxt.textContent = cur.f.mission.text;
+    el.mWhy.textContent = cur.f.mission.why;
+
+    el.mBtn.classList.toggle("done", done);
+    el.mBtn.setAttribute("aria-pressed", done ? "true" : "false");
+    el.missionCard.classList.toggle("done", done);
+
+    var chk = el.mBtn.querySelector(".m-chk");
+    if (done) {
+      chk.textContent = "✓";
+      el.mBtnTxt.textContent = "미션 완료! 오늘 출석 인정";
+    } else {
+      chk.textContent = "○";
+      el.mBtnTxt.textContent = "미션 완료 체크하기";
+    }
+  }
+
+  function renderStreak() {
+    var d = readStore();
+    var streak = liveStreak(d);
+    el.streakNum.textContent = String(streak);
+    if (d.done && d.done[todayKey()]) {
+      el.totalNum.textContent = streak > 0 ? "오늘 출석 완료 · 누적 " + d.total + "회" : "오늘 출석 완료";
+    } else if (streak > 0) {
+      el.totalNum.textContent = "오늘 체크하면 " + (streak + 1) + "일째 · 누적 " + d.total + "회";
+    } else {
+      el.totalNum.textContent = d.total > 0 ? "누적 " + d.total + "회 · 오늘 다시 시작!" : "아직 오늘 미션 전이에요";
+    }
+  }
+
+  el.mBtn.addEventListener("click", function () {
+    var d = readStore();
+    var today = todayKey();
+
+    if (d.done[today]) {
+      /* undo */
+      var prev = state.prevMission;
+      if (prev) {
+        d.streak = prev.streak;
+        d.lastDone = prev.lastDone;
+        d.total = prev.total;
+      }
+      delete d.done[today];
+      writeStore(d);
+      state.prevMission = null;
+      renderMissionState();
+      renderStreak();
+      toast("체크를 풀었어요. 다시 완료하면 출석이 인정돼요.");
+      return;
+    }
+
+    var yesterday = dateKey(addDays(new Date(), -1));
+    state.prevMission = { streak: d.streak, lastDone: d.lastDone, total: d.total };
+
+    d.streak = (d.lastDone === yesterday) ? (d.streak + 1) : 1;
+    d.lastDone = today;
+    d.total = (d.total || 0) + 1;
+    d.done[today] = true;
+    d.done = pruneDone(d.done);
+    writeStore(d);
+
+    renderMissionState();
+    renderStreak();
+    renderMyCard();
+    sparkle(el.missionCard);
+
+    var s = d.streak;
+    toast(s > 1 ? "✨ 미션 완료! 연속 " + s + "일째예요" : "✨ 미션 완료! 1일째 시작이에요");
+  });
+
+  function sparkle(host) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (var i = 0; i < 10; i++) {
+      var sp = document.createElement("span");
+      sp.className = "spark";
+      var ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
+      var dist = 60 + Math.random() * 70;
+      sp.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+      sp.style.setProperty("--dy", Math.sin(ang) * dist * 0.7 + "px");
+      sp.style.background = i % 2 ? "#3ce6d4" : "#e5c158";
+      host.appendChild(sp);
+      (function (node) {
+        window.setTimeout(function () { node.classList.add("go"); }, 10);
+        window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 900);
+      })(sp);
+    }
+  }
+
+  /* =======================================================================
+     7-DAY FLOW
+     ======================================================================= */
+  function renderWeek(type, key, dt) {
+    el.weekChart.innerHTML = "";
+    var scores = [];
+    for (var i = 0; i < 7; i++) {
+      var day = addDays(dt, i);
+      var f = getFortune(type, key, dateKey(day));
+      scores.push({ day: day, score: f.score });
+    }
+
+    var peakIdx = 0;
+    for (var j = 1; j < scores.length; j++) if (scores[j].score > scores[peakIdx].score) peakIdx = j;
+
+    scores.forEach(function (s, i) {
+      var wrap = document.createElement("div");
+      wrap.className = "wk";
+      if (i === 0) wrap.className += " today";
+      if (i === peakIdx) wrap.className += " peak";
+
+      var bar = document.createElement("div");
+      bar.className = "wk-bar";
+      var h = Math.round(14 + ((s.score - 50) / 49) * 86);
+      bar.style.height = clamp(h, 12, 100) + "%";
+      bar.title = s.score + "점";
+
+      var sc = document.createElement("div");
+      sc.className = "wk-sc";
+      sc.textContent = String(s.score);
+
+      var lb = document.createElement("div");
+      lb.className = "wk-lb";
+      lb.textContent = i === 0 ? "오늘" : WEEK_DAYS[s.day.getDay()];
+
+      wrap.appendChild(bar);
+      wrap.appendChild(sc);
+      wrap.appendChild(lb);
+      el.weekChart.appendChild(wrap);
+    });
+
+    var best = scores[peakIdx];
+    if (peakIdx === 0) {
+      el.weekNote.innerHTML = "이번 주 가장 운이 좋은 날이 <b>바로 오늘</b>이에요.";
+    } else {
+      el.weekNote.innerHTML = "앞으로 7일 중 가장 운이 좋은 날은 <b>" +
+        shortDateKo(best.day) + " (" + WEEK_DAYS[best.day.getDay()] + ")</b> · " + best.score + "점";
+    }
+  }
+
+  /* =======================================================================
+     COUNTDOWN (local midnight)
+     ======================================================================= */
+  function tickCountdown() {
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+    var diff = Math.max(0, next.getTime() - now.getTime());
+    var total = Math.floor(diff / 1000);
+    var h = Math.floor(total / 3600);
+    var m = Math.floor((total % 3600) / 60);
+    var s = total % 60;
+    el.cdTime.textContent = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
+
+    /* midnight rollover: new date -> new fortune */
+    if (state.current && state.current.f.dateKey !== todayKey()) {
+      var cur = state.current;
+      state.prevMission = null;
+      renderResult(cur.type, cur.key);
+      renderMyCard();
+      toast("🌙 새 날의 운세가 도착했어요");
+    }
+  }
+
+  window.setInterval(tickCountdown, 1000);
+
+  /* =======================================================================
+     COPY / SHARE
+     ======================================================================= */
+  function shareUrl() {
+    try {
+      var base = window.location.href.split("?")[0].split("#")[0];
+      if (!state.current) return base;
+      return base + "?type=" + encodeURIComponent(state.current.type) + "&sign=" + encodeURIComponent(state.current.key);
+    } catch (e) { return ""; }
+  }
+
+  function buildShareText() {
+    var cur = state.current;
+    if (!cur) return "";
+    var f = cur.f, s = cur.sign;
+    var lines = [];
+    lines.push("🔮 " + dateLabelKo(cur.dt) + " 오늘의 운세");
+    lines.push(signIcon(s) + " " + s.ko + " · 총운 " + f.score + "점");
+    lines.push("");
+    lines.push("“" + f.line + "”");
+    lines.push("");
+    lines.push("연애운 " + f.gauges.love + " · 금전운 " + f.gauges.money + " · 일·학업운 " + f.gauges.work + " · 컨디션 " + f.gauges.health);
+    lines.push("행운의 시간 " + f.lucky.time.label);
+    lines.push("행운의 컬러 " + f.lucky.color.name);
+    lines.push("행운의 메뉴 " + f.lucky.menu.name);
+    lines.push("귀인 " + f.lucky.noble.name);
+    lines.push("");
+    lines.push("오늘의 럭키 미션 " + f.mission.ico + " " + f.mission.text);
+    lines.push("");
+    lines.push(shareUrl());
+    lines.push("코지 테스트 랩 · 오늘의 운세");
+    return lines.join("\n");
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(okMsg || "복사했어요! 붙여넣기만 하면 돼요");
+      }, function () { fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "readonly");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? (okMsg || "복사했어요! 붙여넣기만 하면 돼요") : "길게 눌러 직접 복사해 주세요");
+  }
+
+  el.copyBtn.addEventListener("click", function () {
+    if (!state.current) return;
+    copyText(buildShareText());
+  });
+
+  el.shareBtn.addEventListener("click", function () {
+    if (!state.current) return;
+    var cur = state.current;
+    var title = dateLabelKo(cur.dt) + " " + cur.sign.ko + " 오늘의 운세";
+    var text = buildShareText();
+
+    if (navigator.share) {
+      navigator.share({ title: title, text: text }).then(function () {
+        /* shared */
+      }, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(text, "공유 대신 복사했어요!");
+      });
+    } else {
+      copyText(text, "공유 문구를 복사했어요! 원하는 곳에 붙여넣으세요");
+    }
+  });
+
+  el.changeBtn.addEventListener("click", function () {
+    var d = readStore();
+    if (state.current) {
+      state.tab = d.type || state.current.type;
+    }
+    renderStart();
+    show(el.start);
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    } catch (e) { /* ignore */ }
+  });
+
+  /* =======================================================================
+     BOOT
+     ======================================================================= */
+  function boot() {
+    var d = readStore();
+
+    var qType = null, qSign = null;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      qType = params.get("type");
+      qSign = params.get("sign");
+    } catch (e) { qType = null; qSign = null; }
+
+    var linked = (qType && qSign && findSign(qType, qSign)) ? { type: qType, sign: qSign } : null;
+
+    state.tab = linked ? linked.type : (d.type || "zodiac");
+    renderStart();
+
+    if (linked) {
+      /* opened from a shared link: show that fortune right away */
+      openFortune(linked.type, linked.sign, { remember: false });
+      if (!(d.type === linked.type && d.sign === linked.sign)) {
+        toast("공유받은 " + findSign(linked.type, linked.sign).ko + " 운세를 보고 있어요");
+      }
+    } else {
+      show(el.start);
+    }
+
+    tickCountdown();
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
